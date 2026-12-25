@@ -14,19 +14,33 @@ GogoTab 是一个用原生 JavaScript（ES Modules）、HTML 和 CSS 编写的 C
 
 ## 界面截图
 
-以下截图均使用虚构的演示数据生成。
+以下截图均使用虚构的演示数据生成，尺寸为 **1280×800**，格式为 **24 位 RGB PNG（无透明通道）**，符合 Chrome Web Store 的商店截图规格。
+
+提交商店时建议上传前五张：`dashboard.png`、`edit-tab.png`、`search.png`、`options.png`、`webdav.png`。
 
 ### 标签列表
 
 ![GogoTab 标签列表](img/dashboard.png)
 
-### 空列表
+### 编辑标签页
 
-![GogoTab 空状态](img/empty-state.png)
+![编辑标签页标题和网址](img/edit-tab.png)
+
+### 搜索
+
+![按标题和网址搜索](img/search.png)
 
 ### 设置与数据
 
 ![GogoTab 设置页](img/options.png)
+
+### WebDAV 自动备份
+
+![WebDAV 自动备份设置](img/webdav.png)
+
+### 空列表
+
+![GogoTab 空状态](img/empty-state.png)
 
 ## 安装
 
@@ -96,6 +110,8 @@ GogoTab 是一个用原生 JavaScript（ES Modules）、HTML 和 CSS 编写的 C
 - 底部只显示版本号。
 
 ## 权限与隐私
+
+完整的隐私说明见 [PRIVACY.md](PRIVACY.md)。
 
 | 权限 | 用途 |
 | --- | --- |
