@@ -3,7 +3,7 @@
   "name": "GogoTab",
   "short_name": "GogoTab",
   "version": "1.0.0",
-  "version_name": "v2.20261225.e7e3ee4",
+  "version_name": "v1.20261225.1b0c770",
   "description": "一键收纳当前窗口标签页，释放内存；支持分组、固定、锁定、搜索、回收站、备份导入导出和 WebDAV 自动备份。",
   "minimum_chrome_version": "111",
   "permissions": [
