@@ -190,6 +190,6 @@ v<Action 运行序号>.<UTC+8 编译日期 YYYYMMDD>.<7 位 git commit id>
 - 允许个人学习、研究、业余项目、非营利机构及其他非商业用途；在许可证范围内可以修改和再分发，并需保留许可证条款。
 - **未经作者书面授权，禁止商业使用**，包括把本项目用于商业产品、商业服务或营利活动。如需商业授权，请通过 [GitHub Issues](https://github.com/1018ji/GogoTab/issues) 联系作者。
 
-> 说明：这是**源码公开（source-available）**许可证，不属于 OSI 认可的 open source 许可证。OSI 的开源定义不允许限制商业用途；MIT、Apache-2.0、GPL 等许可证都允许商业使用，因此无法满足「公开源码但禁止商业使用」的要求。
+> 说明：这是**源码公开**（source-available）许可证，不属于 OSI 认可的 open source 许可证。OSI 的开源定义不允许限制商业用途；MIT、Apache-2.0、GPL 等许可证都允许商业使用，因此无法满足「公开源码但禁止商业使用」的要求。
 
 界面中使用的第三方图标：书签图标来自 [Heroicons](https://github.com/tailwindlabs/heroicons)（MIT），方框铅笔图标来自 [Remix Icon](https://github.com/Remix-Design/remixicon)（Apache-2.0）；其余界面图标为项目内联 SVG。
