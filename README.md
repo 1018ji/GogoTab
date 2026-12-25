@@ -9,7 +9,7 @@ GogoTab 是一个用原生 JavaScript（ES Modules）、HTML 和 CSS 编写的 C
 - **许可**：源码公开、禁止商业使用的 [PolyForm Noncommercial 1.0.0](LICENSE)
 
 <!-- VERSION_START -->
-当前版本：[`v1.20261225.1b0c770`](https://github.com/1018ji/GogoTab/commit/1b0c770a5b79de3beec1641e3939a87b1073f4dc) · [下载最新版](https://github.com/1018ji/GogoTab/releases/latest) · [本次发布](https://github.com/1018ji/GogoTab/releases/tag/v1.20261225.1b0c770)
+当前版本：由 Release 构建时写入，请查看 [最新发布](https://github.com/1018ji/GogoTab/releases/latest)。
 <!-- VERSION_END -->
 
 ## 界面截图
@@ -168,8 +168,8 @@ v<Action 运行序号>.<UTC+8 编译日期 YYYYMMDD>.<7 位 git commit id>
 
 - 编译日期取打包发生时 UTC+8 的日历日；例如 UTC+8 的 2026-10-12 编译得到 `v1.20261012.<commit>`。
 - 每次运行序号自动递增；同一天多次发布时日期相同、序号和 commit id 不同。
-- 版本号会同步写入扩展页脚（commit id 对应提交可点击跳转）、`manifest.json` 的 `version_name`、`lib/version.js`、README 和 Release 标题／标签／说明。
-- Release 附件为重新打包的 `GogoTab.zip`；发布成功后，工作流会把版本信息同步回 `main`。
+- 版本号只在构建时写入本次产物：工作区中的 `manifest.json`、`lib/version.js`、README、扩展页脚和 `GogoTab.zip`，以及 Release 标题／标签／说明；构建完成后不会把这些改动 commit 或 push 回仓库，源码保留开发占位。
+- Release 附件为重新打包的 `GogoTab.zip`。
 - 工作流需要由仓库维护者手动触发，不会自行发布。
 - Chrome 的数值型 `version` 字段只接受 0–65535 的整数段，因此 `manifest.json` 的 `version` 仍保留 `1.0.0`；面向用户和 Release 的版本使用上面的 `version_name`。
 

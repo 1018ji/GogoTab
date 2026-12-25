@@ -38,8 +38,13 @@ writeFileSync(
 //    display/release version is carried by `version_name`.
 const manifestPath = path.join(root, 'manifest.json');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-manifest.version_name = version;
-writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+const stampedManifest = {};
+for (const [key, value] of Object.entries(manifest)) {
+  if (key === 'version_name') continue;
+  stampedManifest[key] = value;
+  if (key === 'version') stampedManifest.version_name = version;
+}
+writeFileSync(manifestPath, `${JSON.stringify(stampedManifest, null, 2)}\n`);
 
 // 3. Keep the README's visible version line in sync with the release.
 const readmePath = path.join(root, 'README.md');
