@@ -148,7 +148,7 @@ img/                       README 截图和收款码图片
 tests/                     Node 内置测试运行器测试
 ```
 
-本地存储主要使用 `gogotab_state_v1`（旧版 `tabvault_state_v1` 会在首次启动时自动迁移）和 `gogotab_webdav_v1`。
+本地存储主要使用 `gogotab_state_v1`。
 
 ## 测试
 
