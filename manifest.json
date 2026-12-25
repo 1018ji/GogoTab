@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "GogoTab",
+  "short_name": "GogoTab",
+  "version": "1.0.0",
+  "version_name": "v2.20261225.e7e3ee4",
+  "description": "一键收纳当前窗口标签页，释放内存；支持分组、固定、锁定、搜索、回收站、备份导入导出和 WebDAV 自动备份。",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "tabs",
+    "storage",
+    "unlimitedStorage",
+    "contextMenus",
+    "favicon",
+    "alarms"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "GogoTab：收纳当前标签页",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "open-dashboard": {
+      "suggested_key": {
+        "default": "Alt+Shift+1"
+      },
+      "description": "打开标签列表"
+    },
+    "stash-window": {
+      "suggested_key": {
+        "default": "Alt+Shift+2"
+      },
+      "description": "收纳当前窗口的全部标签页"
+    }
+  }
+}
