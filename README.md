@@ -9,7 +9,7 @@ GogoTab 是一个用原生 JavaScript（ES Modules）、HTML 和 CSS 编写的 C
 - **许可**：源码公开、禁止商业使用的 [PolyForm Noncommercial 1.0.0](LICENSE)
 
 <!-- VERSION_START -->
-当前版本：[`v1.20261225.1b0c770`](https://github.com/1018ji/GogoTab/commit/1b0c770a5b79de3beec1641e3939a87b1073f4dc) · [下载最新版](https://github.com/1018ji/GogoTab/releases/latest) · [本次发布](https://github.com/1018ji/GogoTab/releases/tag/v1.20261225.1b0c770)
+当前版本：[`v2.20261225.a6471b7`](https://github.com/1018ji/GogoTab/commit/a6471b7c416cbc1dbff32ea478ec99adb4737dc6) · [下载最新版](https://github.com/1018ji/GogoTab/releases/latest) · [本次发布](https://github.com/1018ji/GogoTab/releases/tag/v2.20261225.a6471b7)
 <!-- VERSION_END -->
 
 ## 界面截图
