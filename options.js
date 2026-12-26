@@ -8,7 +8,12 @@ import {
 import { parseBackupText } from './lib/import.js';
 import { hydrateStaticIcons, setIcon } from './lib/icons.js';
 import { $, errorMessage, send } from './lib/ui.js';
-import { localizeDataLabel, localizeDocument, t } from './lib/i18n.js';
+import {
+  localizeDataLabel,
+  localizeDocument,
+  setLanguage,
+  t
+} from './lib/i18n.js';
 import {
   WEBDAV_CONFIG_KEY,
   WEBDAV_MAX_INTERVAL_HOURS,
@@ -28,6 +33,7 @@ const els = {
   setNewWindow: $('set-new-window'),
   setBackground: $('set-background'),
   setIconAction: $('set-icon-action'),
+  setLanguage: $('set-language'),
   urlDisplayInputs: [...document.querySelectorAll('input[name="url-display"]')],
   resetSettings: $('reset-settings'),
   importSection: $('import'),
@@ -91,6 +97,7 @@ function syncSettingsUI() {
   els.setNewWindow.checked = settings.groupRestoreNewWindow === true;
   els.setBackground.checked = settings.singleRestoreBackground === true;
   els.setIconAction.value = settings.iconClickAction;
+  els.setLanguage.value = settings.language;
   for (const input of els.urlDisplayInputs) {
     input.checked = input.value === settings.urlDisplay;
   }
@@ -115,6 +122,20 @@ async function saveSetting(key, value) {
     settings = response.settings;
     syncSettingsUI();
     showToast(t('savedToast'), { duration: 1600 });
+  } catch (error) {
+    syncSettingsUI();
+    showToast(errorMessage(error), { tone: 'error', duration: 7000 });
+  }
+}
+
+async function changeLanguage(value) {
+  const language = value === 'zh-CN' ? 'zh-CN' : 'en';
+  if (!settings || language === settings.language) return;
+  try {
+    const response = await send('setSettings', { patch: { language } });
+    settings = response.settings;
+    syncSettingsUI();
+    location.reload();
   } catch (error) {
     syncSettingsUI();
     showToast(errorMessage(error), { tone: 'error', duration: 7000 });
@@ -585,6 +606,7 @@ function wireEvents() {
     input.addEventListener('change', () => void saveSetting(key, input.checked));
   }
   els.setIconAction.addEventListener('change', () => void saveSetting('iconClickAction', els.setIconAction.value));
+  els.setLanguage.addEventListener('change', () => void changeLanguage(els.setLanguage.value));
   for (const input of els.urlDisplayInputs) {
     input.addEventListener('change', () => {
       if (input.checked) void saveSetting('urlDisplay', input.value);
@@ -605,6 +627,11 @@ function wireEvents() {
     if (changes[STORAGE_KEY]) {
       state = sanitizeState(changes[STORAGE_KEY].newValue, Date.now());
       settings = { ...state.settings };
+      if (setLanguage(settings.language)) {
+        localizeDocument();
+        location.reload();
+        return;
+      }
       syncSettingsUI();
       renderStats();
     }
@@ -621,6 +648,11 @@ async function resetSettings() {
     const response = await send('setSettings', { patch: { ...DEFAULT_SETTINGS } });
     settings = response.settings;
     syncSettingsUI();
+    if (setLanguage(settings.language)) {
+      localizeDocument();
+      location.reload();
+      return;
+    }
     showToast(t('resetDoneToast'));
   } catch (error) {
     showToast(errorMessage(error), { tone: 'error', duration: 7000 });
@@ -632,6 +664,8 @@ async function loadOptions() {
     const response = await send('getState');
     state = response.state;
     settings = { ...state.settings };
+    setLanguage(settings.language);
+    localizeDocument();
     syncSettingsUI();
     renderStats();
   } catch (error) {
@@ -639,15 +673,15 @@ async function loadOptions() {
   }
 }
 
-function init() {
+async function init() {
   localizeDocument();
   hydrateStaticIcons();
   wireEvents();
-  void loadOptions();
-  void loadWebdavSettings();
+  await loadOptions();
+  await loadWebdavSettings();
   if (location.hash === '#import') {
     requestAnimationFrame(() => els.importSection.scrollIntoView({ block: 'start' }));
   }
 }
 
-init();
+void init();

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DEFAULT_LANGUAGE, getLanguage, setLanguage, t } from '../lib/i18n.js';
+import { LOCALE_MESSAGES } from '../lib/messages.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => readFileSync(path.join(root, file), 'utf8');
@@ -57,4 +59,28 @@ test('every localized manifest, HTML and JavaScript key exists in both catalogs'
     assert.ok(key in zh, `missing zh_CN message: ${key}`);
   }
   assert.ok(readdirSync(path.join(root, '_locales')).includes('zh_CN'));
+});
+
+test('runtime dictionaries match the Chrome catalogs for both languages', () => {
+  for (const [locale, folder] of [['en', 'en'], ['zh-CN', 'zh_CN']]) {
+    const catalog = loadCatalog(folder);
+    const flat = Object.fromEntries(Object.keys(catalog).map((key) => [key, catalog[key].message]));
+    assert.deepEqual(LOCALE_MESSAGES[locale], flat);
+  }
+});
+
+test('the language selection defaults to English and switches messages at runtime', () => {
+  assert.equal(DEFAULT_LANGUAGE, 'en');
+  setLanguage('en');
+  assert.equal(getLanguage(), 'en');
+  assert.equal(t('save'), 'Save');
+  assert.equal(setLanguage('zh-CN'), true);
+  assert.equal(getLanguage(), 'zh-CN');
+  assert.equal(t('save'), '保存');
+  assert.equal(t('tabsCount', { count: 3 }), '3 个标签页');
+  assert.equal(setLanguage('zh-CN'), false);
+  assert.equal(setLanguage('unknown'), true);
+  assert.equal(getLanguage(), 'en');
+  assert.equal(t('save'), 'Save');
+  assert.equal(t('tabsCount', { count: 3 }), 'Tabs: 3');
 });

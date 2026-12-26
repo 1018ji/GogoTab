@@ -10,7 +10,13 @@ import {
 import { hydrateStaticIcons, iconSpan } from './lib/icons.js';
 import { $, errorMessage, send } from './lib/ui.js';
 import { RELEASE } from './lib/version.js';
-import { localizeDataLabel, localizeDocument, t, uiLocale } from './lib/i18n.js';
+import {
+  getLanguage,
+  localizeDataLabel,
+  localizeDocument,
+  setLanguage,
+  t
+} from './lib/i18n.js';
 
 // ---------------------------------------------------------------------------
 // Tiny DOM helpers
@@ -174,20 +180,30 @@ function showDeleteUndoToast(message, trashId) {
 // Formatting helpers
 // ---------------------------------------------------------------------------
 
-const dateFormatter = new Intl.DateTimeFormat(uiLocale(), {
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-  hour: '2-digit',
-  minute: '2-digit',
-  hour12: false
-});
+const dateFormatters = new Map();
+
+function dateFormatter() {
+  const locale = getLanguage();
+  let formatter = dateFormatters.get(locale);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+    dateFormatters.set(locale, formatter);
+  }
+  return formatter;
+}
 
 function formatDate(timestamp) {
   try {
     const date = new Date(timestamp);
     if (Number.isNaN(date.getTime())) return '';
-    return dateFormatter.format(date);
+    return dateFormatter().format(date);
   } catch {
     return '';
   }
@@ -969,7 +985,13 @@ function wireEvents() {
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== 'local' || !changes[STORAGE_KEY]) return;
-    view.state = sanitizeState(changes[STORAGE_KEY].newValue, Date.now());
+    const nextState = sanitizeState(changes[STORAGE_KEY].newValue, Date.now());
+    const languageChanged = setLanguage(nextState.settings.language);
+    view.state = nextState;
+    if (languageChanged) {
+      localizeDocument();
+      updateVersionTitle();
+    }
     if (view.editingGroupId && !view.state.groups.some((group) => group.id === view.editingGroupId)) {
       view.editingGroupId = null;
     }
@@ -980,6 +1002,9 @@ function wireEvents() {
 async function loadInitialState() {
   try {
     const result = await send('getState');
+    setLanguage(result.state.settings.language);
+    localizeDocument();
+    updateVersionTitle();
     view.state = result.state;
     hideErrorBanner();
     render();
@@ -988,12 +1013,16 @@ async function loadInitialState() {
   }
 }
 
+function updateVersionTitle() {
+  els.appVersion.title = RELEASE.commitId && RELEASE.commitId !== 'dev'
+    ? t('versionCommit', { version: RELEASE.version, commit: RELEASE.commitId })
+    : t('sourceRepo');
+}
+
 localizeDocument();
 els.appVersion.textContent = RELEASE.version;
 els.appVersion.href = RELEASE.commitUrl;
-els.appVersion.title = RELEASE.commitId && RELEASE.commitId !== 'dev'
-  ? t('versionCommit', { version: RELEASE.version, commit: RELEASE.commitId })
-  : t('sourceRepo');
+updateVersionTitle();
 hydrateStaticIcons();
 wireEvents();
 void loadInitialState();

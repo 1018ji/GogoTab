@@ -356,6 +356,12 @@
   "importTitle": {
     "message": "Import backup"
   },
+  "languageDesc": {
+    "message": "English by default. Changes take effect immediately."
+  },
+  "languageTitle": {
+    "message": "Language"
+  },
   "lastBackupAt": {
     "message": "Last backup: {time}"
   },

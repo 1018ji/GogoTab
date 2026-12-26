@@ -72,6 +72,7 @@ test('createInitialState has empty lists and default settings', () => {
   assert.deepEqual(state.settings, DEFAULT_SETTINGS);
   assert.equal(state.settings.iconClickAction, 'stashCurrent');
   assert.equal(state.settings.urlDisplay, 'full');
+  assert.equal(state.settings.language, 'en');
   assert.deepEqual(state.groups, []);
   assert.deepEqual(state.trash, []);
   assert.equal(state.meta.createdAt, NOW);
@@ -557,6 +558,7 @@ test('sanitizeState cleans URLs, ids, settings and timestamps', () => {
   assert.equal(state.settings.dedupeOnStash, false);
   assert.equal(state.settings.skipPinnedTabs, false);
   assert.equal(state.settings.iconClickAction, 'stashCurrent');
+  assert.equal(state.settings.language, 'en');
   assert.equal(state.groups.length, 2);
   assert.equal(state.groups[0].title, 'One');
   assert.equal(state.groups[0].tabs.length, 2);
@@ -601,6 +603,9 @@ test('URL display preference defaults to full and accepts four modes', () => {
   }
   const invalid = sanitizeState({ settings: { urlDisplay: 'short' } }, NOW);
   assert.equal(invalid.settings.urlDisplay, 'full');
+  const language = sanitizeState({ settings: { language: 'zh-CN' } }, NOW);
+  assert.equal(language.settings.language, 'zh-CN');
+  assert.equal(sanitizeState({ settings: { language: 'fr' } }, NOW).settings.language, 'en');
   // Existing saved states that predate this preference get the safe default.
   const older = sanitizeState({ settings: { iconClickAction: 'open' } }, NOW);
   assert.equal(older.settings.urlDisplay, 'full');

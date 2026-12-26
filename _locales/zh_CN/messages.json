@@ -356,6 +356,12 @@
   "importTitle": {
     "message": "导入备份"
   },
+  "languageDesc": {
+    "message": "默认英语，切换后立即生效。"
+  },
+  "languageTitle": {
+    "message": "界面语言"
+  },
   "lastBackupAt": {
     "message": "最近一次备份：{time}"
   },
