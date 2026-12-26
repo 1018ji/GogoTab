@@ -42,9 +42,10 @@
           <div class="setting-row">
             <span class="setting-text">
               <label class="setting-title" for="set-language" data-i18n="languageTitle">界面语言</label>
-              <span class="setting-desc" data-i18n="languageDesc">默认英语，切换后立即生效。</span>
+              <span class="setting-desc" data-i18n="languageDesc">默认跟随浏览器语言；没有匹配的语言时使用英语。</span>
             </span>
             <select id="set-language" class="select">
+              <option value="auto" data-i18n="languageAuto">自动（跟随浏览器）</option>
               <option value="en">English</option>
               <option value="zh-CN">简体中文</option>
             </select>

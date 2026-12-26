@@ -356,8 +356,11 @@
   "importTitle": {
     "message": "导入备份"
   },
+  "languageAuto": {
+    "message": "自动（跟随浏览器）"
+  },
   "languageDesc": {
-    "message": "默认英语，切换后立即生效。"
+    "message": "默认跟随浏览器语言；没有匹配的语言时使用英语。"
   },
   "languageTitle": {
     "message": "界面语言"

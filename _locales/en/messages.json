@@ -356,8 +356,11 @@
   "importTitle": {
     "message": "Import backup"
   },
+  "languageAuto": {
+    "message": "Auto (follow browser)"
+  },
   "languageDesc": {
-    "message": "English by default. Changes take effect immediately."
+    "message": "Follows your browser language by default, falling back to English."
   },
   "languageTitle": {
     "message": "Language"

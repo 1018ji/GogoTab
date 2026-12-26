@@ -11,6 +11,7 @@ import { $, errorMessage, send } from './lib/ui.js';
 import {
   localizeDataLabel,
   localizeDocument,
+  normalizeLanguageSetting,
   setLanguage,
   t
 } from './lib/i18n.js';
@@ -76,6 +77,7 @@ let toastTimer = 0;
 let webdavConfig = sanitizeWebdavConfig();
 let webdavBusy = false;
 let webdavDialogMode = 'enable';
+let reloadRequested = false;
 
 function showToast(message, { tone = 'info', duration = 4200 } = {}) {
   clearTimeout(toastTimer);
@@ -88,6 +90,12 @@ function showToast(message, { tone = 'info', duration = 4200 } = {}) {
 function showErrorBanner(message) {
   els.errorBanner.textContent = message;
   els.errorBanner.hidden = false;
+}
+
+function requestReload() {
+  if (reloadRequested) return;
+  reloadRequested = true;
+  location.reload();
 }
 
 function syncSettingsUI() {
@@ -129,13 +137,16 @@ async function saveSetting(key, value) {
 }
 
 async function changeLanguage(value) {
-  const language = value === 'zh-CN' ? 'zh-CN' : 'en';
+  const language = normalizeLanguageSetting(value);
   if (!settings || language === settings.language) return;
   try {
     const response = await send('setSettings', { patch: { language } });
     settings = response.settings;
     syncSettingsUI();
-    location.reload();
+    if (setLanguage(settings.language)) {
+      localizeDocument();
+      requestReload();
+    }
   } catch (error) {
     syncSettingsUI();
     showToast(errorMessage(error), { tone: 'error', duration: 7000 });
@@ -629,7 +640,7 @@ function wireEvents() {
       settings = { ...state.settings };
       if (setLanguage(settings.language)) {
         localizeDocument();
-        location.reload();
+        requestReload();
         return;
       }
       syncSettingsUI();
@@ -650,7 +661,7 @@ async function resetSettings() {
     syncSettingsUI();
     if (setLanguage(settings.language)) {
       localizeDocument();
-      location.reload();
+      requestReload();
       return;
     }
     showToast(t('resetDoneToast'));
