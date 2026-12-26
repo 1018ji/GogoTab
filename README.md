@@ -9,7 +9,7 @@ GogoTab 是一个 Chrome 标签页收纳扩展。点一下工具栏图标，把�
 界面支持简体中文和英文，默认自动跟随浏览器语言；没有匹配的语言时使用英语，也可以在设置页手动切换。
 
 <!-- VERSION_START -->
-当前版本：[`v2.20261225.a6471b7`](https://github.com/1018ji/GogoTab/commit/a6471b7c416cbc1dbff32ea478ec99adb4737dc6) · [下载最新版](https://github.com/1018ji/GogoTab/releases/latest) · [本次发布](https://github.com/1018ji/GogoTab/releases/tag/v2.20261225.a6471b7)
+当前版本：[`v1.0.1+20261226.accf39d`](https://github.com/1018ji/GogoTab/commit/accf39db35d7f047c4a506ea3ac3f9ed425bacee) · [下载最新版](https://github.com/1018ji/GogoTab/releases/latest) · [本次发布](https://github.com/1018ji/GogoTab/releases/tag/v1.0.1%2B20261226.accf39d)
 <!-- VERSION_END -->
 
 ![GogoTab 标签列表](img/dashboard.png)
