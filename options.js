@@ -9,10 +9,9 @@ import { parseBackupText } from './lib/import.js';
 import { hydrateStaticIcons, setIcon } from './lib/icons.js';
 import { $, errorMessage, send } from './lib/ui.js';
 import {
+  applyLanguageSetting,
   localizeDataLabel,
   localizeDocument,
-  normalizeLanguageSetting,
-  setLanguage,
   t
 } from './lib/i18n.js';
 import {
@@ -34,7 +33,7 @@ const els = {
   setNewWindow: $('set-new-window'),
   setBackground: $('set-background'),
   setIconAction: $('set-icon-action'),
-  setLanguage: $('set-language'),
+  languageSelect: $('set-language'),
   urlDisplayInputs: [...document.querySelectorAll('input[name="url-display"]')],
   resetSettings: $('reset-settings'),
   importSection: $('import'),
@@ -98,6 +97,12 @@ function requestReload() {
   location.reload();
 }
 
+function activateLanguage(setting) {
+  const changed = applyLanguageSetting(setting);
+  if (changed) localizeDocument();
+  return changed;
+}
+
 function syncSettingsUI() {
   if (!settings) return;
   els.setDedupe.checked = settings.dedupeOnStash === true;
@@ -105,7 +110,7 @@ function syncSettingsUI() {
   els.setNewWindow.checked = settings.groupRestoreNewWindow === true;
   els.setBackground.checked = settings.singleRestoreBackground === true;
   els.setIconAction.value = settings.iconClickAction;
-  els.setLanguage.value = settings.language;
+  els.languageSelect.value = settings.language;
   for (const input of els.urlDisplayInputs) {
     input.checked = input.value === settings.urlDisplay;
   }
@@ -137,16 +142,12 @@ async function saveSetting(key, value) {
 }
 
 async function changeLanguage(value) {
-  const language = normalizeLanguageSetting(value);
-  if (!settings || language === settings.language) return;
+  if (!settings || value === settings.language) return;
   try {
-    const response = await send('setSettings', { patch: { language } });
+    const response = await send('setSettings', { patch: { language: value } });
     settings = response.settings;
     syncSettingsUI();
-    if (setLanguage(settings.language)) {
-      localizeDocument();
-      requestReload();
-    }
+    if (activateLanguage(settings.language)) requestReload();
   } catch (error) {
     syncSettingsUI();
     showToast(errorMessage(error), { tone: 'error', duration: 7000 });
@@ -617,7 +618,7 @@ function wireEvents() {
     input.addEventListener('change', () => void saveSetting(key, input.checked));
   }
   els.setIconAction.addEventListener('change', () => void saveSetting('iconClickAction', els.setIconAction.value));
-  els.setLanguage.addEventListener('change', () => void changeLanguage(els.setLanguage.value));
+  els.languageSelect.addEventListener('change', () => void changeLanguage(els.languageSelect.value));
   for (const input of els.urlDisplayInputs) {
     input.addEventListener('change', () => {
       if (input.checked) void saveSetting('urlDisplay', input.value);
@@ -638,8 +639,7 @@ function wireEvents() {
     if (changes[STORAGE_KEY]) {
       state = sanitizeState(changes[STORAGE_KEY].newValue, Date.now());
       settings = { ...state.settings };
-      if (setLanguage(settings.language)) {
-        localizeDocument();
+      if (activateLanguage(settings.language)) {
         requestReload();
         return;
       }
@@ -659,8 +659,7 @@ async function resetSettings() {
     const response = await send('setSettings', { patch: { ...DEFAULT_SETTINGS } });
     settings = response.settings;
     syncSettingsUI();
-    if (setLanguage(settings.language)) {
-      localizeDocument();
+    if (activateLanguage(settings.language)) {
       requestReload();
       return;
     }
@@ -675,8 +674,7 @@ async function loadOptions() {
     const response = await send('getState');
     state = response.state;
     settings = { ...state.settings };
-    setLanguage(settings.language);
-    localizeDocument();
+    activateLanguage(settings.language);
     syncSettingsUI();
     renderStats();
   } catch (error) {

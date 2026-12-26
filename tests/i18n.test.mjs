@@ -4,14 +4,12 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  DEFAULT_LANGUAGE,
   DEFAULT_LANGUAGE_SETTING,
+  FALLBACK_LANGUAGE,
+  applyLanguageSetting,
   getLanguage,
-  getLanguageSetting,
   matchLanguage,
-  normalizeLanguageSetting,
   resolveLanguage,
-  setLanguage,
   t
 } from '../lib/i18n.js';
 import { LOCALE_MESSAGES } from '../lib/messages.js';
@@ -80,32 +78,29 @@ test('runtime dictionaries match the Chrome catalogs for both languages', () => 
 });
 
 test('language settings default to auto, match supported browser locales and switch at runtime', () => {
-  assert.equal(DEFAULT_LANGUAGE, 'en');
+  assert.equal(FALLBACK_LANGUAGE, 'en');
   assert.equal(DEFAULT_LANGUAGE_SETTING, 'auto');
   assert.equal(matchLanguage('en-US'), 'en');
   assert.equal(matchLanguage('zh_CN'), 'zh-CN');
   assert.equal(matchLanguage('zh-Hans-CN'), 'zh-CN');
   assert.equal(matchLanguage('zh-TW'), '');
   assert.equal(matchLanguage('fr-FR'), '');
-  assert.equal(normalizeLanguageSetting('fr'), 'auto');
   assert.equal(resolveLanguage('zh-CN'), 'zh-CN');
   assert.equal(resolveLanguage('en'), 'en');
-  setLanguage('auto');
-  assert.equal(getLanguageSetting(), 'auto');
+  applyLanguageSetting('auto');
   assert.equal(getLanguage(), resolveLanguage('auto'));
-  setLanguage('en');
+  applyLanguageSetting('en');
   assert.equal(getLanguage(), 'en');
   assert.equal(t('save'), 'Save');
-  assert.equal(setLanguage('zh-CN'), true);
+  assert.equal(applyLanguageSetting('zh-CN'), true);
   assert.equal(getLanguage(), 'zh-CN');
   assert.equal(t('save'), '保存');
   assert.equal(t('tabsCount', { count: 3 }), '3 个标签页');
-  assert.equal(setLanguage('zh-CN'), false);
-  setLanguage('en');
-  setLanguage('unknown');
-  assert.equal(getLanguageSetting(), 'auto');
+  assert.equal(applyLanguageSetting('zh-CN'), false);
+  applyLanguageSetting('en');
+  applyLanguageSetting('unknown');
   assert.equal(getLanguage(), resolveLanguage('auto'));
-  setLanguage('en');
+  applyLanguageSetting('en');
   assert.equal(getLanguage(), 'en');
   assert.equal(t('save'), 'Save');
   assert.equal(t('tabsCount', { count: 3 }), 'Tabs: 3');

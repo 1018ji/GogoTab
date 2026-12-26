@@ -41,7 +41,7 @@ import {
   validateWebdavUrl,
   webdavHostPattern
 } from './lib/webdav.js';
-import { errorText, setLanguage, t } from './lib/i18n.js';
+import { applyLanguageSetting, errorText, t } from './lib/i18n.js';
 
 const DASHBOARD_PATH = 'dashboard.html';
 // Toolbar-icon menu only. No 'page' contexts, so the page right-click
@@ -102,7 +102,7 @@ function enqueue(task) {
 async function loadState() {
   const record = await readStoredStateRecord();
   const state = sanitizeState(record.value, Date.now());
-  setLanguage(state.settings.language);
+  applyLanguageSetting(state.settings.language);
   return state;
 }
 
@@ -141,7 +141,7 @@ async function refreshBadge(state) {
 }
 
 async function saveState(state) {
-  const languageChanged = setLanguage(state.settings.language);
+  const languageChanged = applyLanguageSetting(state.settings.language);
   await chrome.storage.local.set({ [STORAGE_KEY]: state });
   if (languageChanged) await setupContextMenus();
   await refreshBadge(state);
@@ -172,7 +172,7 @@ async function ensureInitialState() {
     return state;
   }
   const state = sanitizeState(record.value, Date.now());
-  setLanguage(state.settings.language);
+  applyLanguageSetting(state.settings.language);
   const storedRevision = Number.isInteger(record.value?.meta?.settingsRevision)
     ? record.value.meta.settingsRevision
     : 1;
@@ -808,13 +808,4 @@ chrome.runtime.onStartup.addListener(() => {
   void (async () => {
     await initializeExtension();
   })().catch((error) => console.error('GogoTab startup failed', error));
-});
-
-chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName !== 'local' || !changes[STORAGE_KEY]?.newValue) return;
-  const state = sanitizeState(changes[STORAGE_KEY].newValue, Date.now());
-  if (!setLanguage(state.settings.language)) return;
-  void setupContextMenus()
-    .then(() => refreshBadge(state))
-    .catch((error) => console.error('GogoTab language update failed', error));
 });

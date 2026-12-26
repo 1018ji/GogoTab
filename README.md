@@ -63,7 +63,7 @@ GogoTab 是一个 Chrome 标签页收纳扩展。点一下工具栏图标，把�
 node --test tests/*.test.mjs
 ```
 
-目前有 51 项单元测试。发布使用 `.github/workflows/release.yml`，只能在 GitHub Actions 页面手动触发；工作流会运行测试、打包 `GogoTab.zip` 并发布 Release，发布后再把版本号回写到仓库。
+目前有 53 项单元测试。发布使用 `.github/workflows/release.yml`，只能在 GitHub Actions 页面手动触发，并填写高于当前 `manifest.version` 的三段数字版本号（例如 `1.0.1`）。工作流会运行测试、打包 `GogoTab.zip`，发布完整版本形如 `v1.0.1+20261226.abcdef0` 的 Tag 和 Release，并把版本信息回写到仓库。
 
 ## 赞助
 

@@ -1,19 +1,40 @@
 #!/usr/bin/env node
-// Stamp the release version (action run number + date + commit), update README
-// metadata, write release notes, and package GogoTab.zip for GitHub Releases.
+// Stamp a manually supplied release version with UTC+8 date and commit id,
+// update metadata, write release notes, and package GogoTab.zip.
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { utc8DateStamp } from './release-date.mjs';
+import {
+  buildReleaseTag,
+  compareReleaseVersions,
+  normalizeReleaseVersion
+} from './release-version.mjs';
 
 const root = process.cwd();
 const repository = process.env.GITHUB_REPOSITORY || '1018ji/GogoTab';
-const versionDate = utc8DateStamp(new Date());
-const runNumber = Number(process.env.RUN_NUMBER || process.env.GITHUB_RUN_NUMBER);
-if (!Number.isInteger(runNumber) || runNumber < 1) {
-  throw new Error('缺少有效的 Action 序号（RUN_NUMBER / GITHUB_RUN_NUMBER）');
+const releaseVersion = normalizeReleaseVersion(process.env.RELEASE_VERSION || '');
+if (!releaseVersion) {
+  throw new Error('缺少有效的发布版本（RELEASE_VERSION，例如 1.0.1）');
 }
+const versionDate = utc8DateStamp(new Date());
+
+/** Find a different prior build tag for the same semantic version, if any. */
+function previousTagFor(version, currentTag) {
+  try {
+    const tags = execFileSync(
+      'git',
+      ['tag', '--list', `v${version}`, `v${version}+*`],
+      { cwd: root, encoding: 'utf8' }
+    ).split(/\s+/);
+    return tags.find((item) => item && item !== currentTag) || '';
+  } catch {
+    // Local smoke builds may not have a git repository; manifest version still guards.
+    return '';
+  }
+}
+
 let commit = process.env.COMMIT_SHA || process.env.GITHUB_SHA || '';
 if (!commit) {
   commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
@@ -21,11 +42,28 @@ if (!commit) {
 if (!/^[0-9a-f]{40}$/i.test(commit)) throw new Error(`无法读取有效的 git commit id：${commit}`);
 commit = commit.toLowerCase();
 const shortCommit = commit.slice(0, 7);
-const version = `v${runNumber}.${versionDate}.${shortCommit}`;
+const tag = buildReleaseTag(releaseVersion, versionDate, shortCommit);
+
+// The numeric version controls Chrome upgrades and must only increase.
+const manifestPath = path.join(root, 'manifest.json');
+const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+const currentVersion = normalizeReleaseVersion(manifest.version);
+if (!currentVersion) throw new Error(`manifest.json 的 version 无效：${manifest.version}`);
+if (compareReleaseVersions(releaseVersion, currentVersion) <= 0) {
+  throw new Error(`发布版本 ${releaseVersion} 必须高于当前 manifest.version ${currentVersion}`);
+}
+
+// A same-day rerun on the same commit may update its unfinished release.
+// Reusing the semantic version on another date or commit is not allowed.
+const conflictingTag = previousTagFor(releaseVersion, tag);
+if (conflictingTag) {
+  throw new Error(`版本 ${releaseVersion} 已发布过（${conflictingTag}），请提高版本号`);
+}
+
 const repoUrl = `https://github.com/${repository}`;
 const commitUrl = `${repoUrl}/commit/${commit}`;
-const releaseUrl = `${repoUrl}/releases/tag/${encodeURIComponent(version)}`;
-const metadata = { version, commitId: shortCommit, commitUrl };
+const releaseUrl = `${repoUrl}/releases/tag/${encodeURIComponent(tag)}`;
+const metadata = { version: tag, commitId: shortCommit, commitUrl };
 
 // 1. Runtime metadata used by the extension footer.
 writeFileSync(
@@ -34,16 +72,8 @@ writeFileSync(
   `export const RELEASE = Object.freeze(${JSON.stringify(metadata, null, 2)});\n`
 );
 
-// 2. Chrome's numeric `version` must stay within 0–65535 per part, so the
-//    display/release version is carried by `version_name`.
-const manifestPath = path.join(root, 'manifest.json');
-const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-const stampedManifest = {};
-for (const [key, value] of Object.entries(manifest)) {
-  if (key === 'version_name') continue;
-  stampedManifest[key] = value;
-  if (key === 'version') stampedManifest.version_name = version;
-}
+// 2. Chrome uses the numeric version for upgrades; the full tag is for display.
+const stampedManifest = { ...manifest, version: releaseVersion, version_name: tag };
 writeFileSync(manifestPath, `${JSON.stringify(stampedManifest, null, 2)}\n`);
 
 // 3. Keep the README's visible version line in sync with the release.
@@ -52,7 +82,7 @@ const readme = readFileSync(readmePath, 'utf8');
 const versionBlock = /<!-- VERSION_START -->[\s\S]*?<!-- VERSION_END -->/;
 if (!versionBlock.test(readme)) throw new Error('README.md 缺少 VERSION_START / VERSION_END 标记');
 const versionLine = `<!-- VERSION_START -->\n` +
-  `当前版本：[\`${version}\`](${commitUrl}) · ` +
+  `当前版本：[\`${tag}\`](${commitUrl}) · ` +
   `[下载最新版](${repoUrl}/releases/latest) · ` +
   `[本次发布](${releaseUrl})\n` +
   `<!-- VERSION_END -->`;
@@ -72,12 +102,12 @@ try {
 const notesPath = process.env.RELEASE_NOTES_PATH
   || path.resolve(root, '..', 'GogoTab-release-notes.md');
 const notes = [
-  `## GogoTab ${version}`,
+  `## GogoTab ${tag}`,
   '',
-  `- 版本：\`${version}\``,
+  `- 发布版本：\`${releaseVersion}\``,
+  `- 完整版本：\`${tag}\``,
   `- 提交：[\`${shortCommit}\`](${commitUrl})`,
   `- 编译日期：\`${versionDate}\`（UTC+8）`,
-  `- Action 运行序号：\`${runNumber}\``,
   '',
   '### 下载与安装',
   '',
@@ -106,7 +136,9 @@ if (zip.status !== 0) throw new Error(`zip 打包失败（退出码 ${zip.status
 if (!existsSync(assetPath)) throw new Error('zip 打包后找不到产物');
 
 const outputs = {
-  version,
+  tag,
+  version: releaseVersion,
+  version_date: versionDate,
   commit,
   short_commit: shortCommit,
   commit_url: commitUrl,

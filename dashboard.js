@@ -11,10 +11,10 @@ import { hydrateStaticIcons, iconSpan } from './lib/icons.js';
 import { $, errorMessage, send } from './lib/ui.js';
 import { RELEASE } from './lib/version.js';
 import {
+  applyLanguageSetting,
   getLanguage,
   localizeDataLabel,
   localizeDocument,
-  setLanguage,
   t
 } from './lib/i18n.js';
 
@@ -182,28 +182,24 @@ function showDeleteUndoToast(message, trashId) {
 
 const dateFormatters = new Map();
 
-function dateFormatter() {
-  const locale = getLanguage();
-  let formatter = dateFormatters.get(locale);
-  if (!formatter) {
-    formatter = new Intl.DateTimeFormat(locale, {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    });
-    dateFormatters.set(locale, formatter);
-  }
-  return formatter;
-}
-
 function formatDate(timestamp) {
   try {
     const date = new Date(timestamp);
     if (Number.isNaN(date.getTime())) return '';
-    return dateFormatter().format(date);
+    const language = getLanguage();
+    let formatter = dateFormatters.get(language);
+    if (!formatter) {
+      formatter = new Intl.DateTimeFormat(language, {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+      dateFormatters.set(language, formatter);
+    }
+    return formatter.format(date);
   } catch {
     return '';
   }
@@ -986,7 +982,7 @@ function wireEvents() {
   chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== 'local' || !changes[STORAGE_KEY]) return;
     const nextState = sanitizeState(changes[STORAGE_KEY].newValue, Date.now());
-    const languageChanged = setLanguage(nextState.settings.language);
+    const languageChanged = applyLanguageSetting(nextState.settings.language);
     view.state = nextState;
     if (languageChanged) {
       localizeDocument();
@@ -1002,7 +998,7 @@ function wireEvents() {
 async function loadInitialState() {
   try {
     const result = await send('getState');
-    setLanguage(result.state.settings.language);
+    applyLanguageSetting(result.state.settings.language);
     localizeDocument();
     updateVersionTitle();
     view.state = result.state;
