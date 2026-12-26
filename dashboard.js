@@ -10,6 +10,7 @@ import {
 import { hydrateStaticIcons, iconSpan } from './lib/icons.js';
 import { $, errorMessage, send } from './lib/ui.js';
 import { RELEASE } from './lib/version.js';
+import { localizeDataLabel, localizeDocument, t, uiLocale } from './lib/i18n.js';
 
 // ---------------------------------------------------------------------------
 // Tiny DOM helpers
@@ -161,10 +162,10 @@ function closeModalOnBackdrop(dialog, close) {
 
 function showDeleteUndoToast(message, trashId) {
   showToast(message, {
-    actionLabel: '撤销',
+    actionLabel: t('undo'),
     onAction: async () => {
       await send('restoreTrashEntry', { trashId });
-      showToast('已撤销删除');
+      showToast(t('undoDelete'));
     }
   });
 }
@@ -173,7 +174,7 @@ function showDeleteUndoToast(message, trashId) {
 // Formatting helpers
 // ---------------------------------------------------------------------------
 
-const dateFormatter = new Intl.DateTimeFormat('zh-CN', {
+const dateFormatter = new Intl.DateTimeFormat(uiLocale(), {
   year: 'numeric',
   month: '2-digit',
   day: '2-digit',
@@ -197,7 +198,7 @@ function displayUrl(url, mode = 'truncated') {
   try {
     const parsed = new URL(url);
     if (mode === 'domain') {
-      if (parsed.protocol === 'file:') return '本地文件';
+      if (parsed.protocol === 'file:') return t('dataLocalFile');
       return parsed.hostname || parsed.protocol.replace(':', '');
     }
     if (parsed.protocol === 'file:') return mode === 'full' ? url : url.slice(0, 110);
@@ -263,12 +264,12 @@ async function submitTabEdit() {
   const title = els.tabEditTitleInput.value;
   const url = els.tabEditUrlInput.value.trim();
   if (!url) {
-    showTabEditError('请填写网址');
+    showTabEditError(t('editUrlRequired'));
     els.tabEditUrlInput.focus();
     return;
   }
   if (!isRestorableUrl(url)) {
-    showTabEditError('请输入有效的网址（支持 http://、https://、file://、ftp://）');
+    showTabEditError(t('editUrlInvalid'));
     els.tabEditUrlInput.focus();
     return;
   }
@@ -283,7 +284,7 @@ async function submitTabEdit() {
       url
     });
     els.tabEditDialog.close();
-    showToast('已更新标签页');
+    showToast(t('tabUpdated'));
   } catch (error) {
     showTabEditError(errorMessage(error));
   } finally {
@@ -316,15 +317,17 @@ function computeVisible(state) {
       items.push({ group, tabs: group.tabs, labelMatch: false });
       continue;
     }
-    const label = group.title || '未命名分组';
+    const label = localizeDataLabel(group.title) || t('dataUntitledGroup');
     if (label.toLowerCase().includes(q)) {
       items.push({ group, tabs: group.tabs, labelMatch: true });
       matchedTabs += group.tabs.length;
       continue;
     }
-    const matched = group.tabs.filter(
-      (tab) => tab.title.toLowerCase().includes(q) || tab.url.toLowerCase().includes(q)
-    );
+    const matched = group.tabs.filter((tab) => (
+      localizeDataLabel(tab.title).toLowerCase().includes(q)
+      || tab.title.toLowerCase().includes(q)
+      || tab.url.toLowerCase().includes(q)
+    ));
     if (matched.length > 0) {
       items.push({ group, tabs: matched, labelMatch: false });
       matchedTabs += matched.length;
@@ -341,17 +344,26 @@ function render() {
   const trashTotal = countTrashTabs(state);
   const hasQuery = visible.q.length > 0;
 
-  document.title = total > 0 ? `GogoTab · ${total} 个标签页` : 'GogoTab 标签收纳';
+  document.title = total > 0
+    ? t('pageTitleDashboardCount', { count: total })
+    : t('pageTitleDashboard');
 
   // Header / overview
   if (hasQuery) {
     els.overviewSub.textContent = visible.items.length > 0
-      ? `搜索“${view.query.trim()}”：匹配 ${visible.matchedTabs} 个标签页，来自 ${visible.items.length} 个分组`
-      : `搜索“${view.query.trim()}”：没有匹配结果`;
+      ? t('searchMatch', {
+        query: view.query.trim(),
+        tabs: visible.matchedTabs,
+        groups: visible.items.length
+      })
+      : t('searchNoMatch', { query: view.query.trim() });
   } else if (total > 0) {
-    els.overviewSub.textContent = `共 ${state.groups.length} 个分组、${total} 个标签页 · 点击标题恢复，拖动可整理`;
+    els.overviewSub.textContent = t('overviewStats', {
+      groups: state.groups.length,
+      tabs: total
+    });
   } else {
-    els.overviewSub.textContent = '还没有收纳任何标签页。';
+    els.overviewSub.textContent = t('overviewEmpty');
   }
   els.trashBadge.hidden = trashTotal === 0;
   els.trashBadge.textContent = String(trashTotal);
@@ -360,7 +372,7 @@ function render() {
   els.emptyState.hidden = !(state.groups.length === 0 && !hasQuery);
   els.noResults.hidden = !(hasQuery && visible.items.length === 0);
   els.noResultsText.textContent = hasQuery
-    ? `没有标题、网址或分组名包含“${view.query.trim()}”的已收纳标签页。`
+    ? t('noResultsQuery', { query: view.query.trim() })
     : '';
 
   // Groups
@@ -385,8 +397,8 @@ function renderGroup(group, tabsToShow, { searching }) {
   const chevron = node('button', {
     class: 'icon-btn chevron',
     type: 'button',
-    title: collapsed ? '展开分组' : '折叠分组',
-    'aria-label': collapsed ? '展开分组' : '折叠分组',
+    title: collapsed ? t('expandGroup') : t('collapseGroup'),
+    'aria-label': collapsed ? t('expandGroup') : t('collapseGroup'),
     'aria-expanded': String(!collapsed)
   }, iconSpan('chevron'));
   chevron.addEventListener('click', () => {
@@ -401,9 +413,9 @@ function renderGroup(group, tabsToShow, { searching }) {
       class: 'title-input',
       type: 'text',
       maxlength: '120',
-      placeholder: '给这个分组起个名字',
-      value: group.title,
-      'aria-label': '分组名称'
+      placeholder: t('groupNamePlaceholder'),
+      value: localizeDataLabel(group.title),
+      'aria-label': t('groupNameAria')
     });
     let finished = false;
     const finish = async (save) => {
@@ -439,19 +451,24 @@ function renderGroup(group, tabsToShow, { searching }) {
     const titleButton = node('button', {
       class: 'group-title-btn',
       type: 'button',
-      title: '点击重命名分组'
-    }, group.title ? group.title : node('span', { class: 'untitled' }, '未命名分组'));
+      title: t('renameGroupTitle')
+    }, group.title
+      ? localizeDataLabel(group.title)
+      : node('span', { class: 'untitled' }, t('dataUntitledGroup')));
     titleButton.addEventListener('click', () => startRename(group.id));
     titleRow = node(
       'div',
       { class: 'group-title-row' },
       titleButton,
-      group.locked ? node('span', { class: 'group-badge' }, '已锁定') : null
+      group.locked ? node('span', { class: 'group-badge' }, t('locked')) : null
     );
   }
 
-  const metaParts = [`${group.tabs.length} 个标签页`, `创建于 ${formatDate(group.createdAt)}`];
-  if (pinnedCount > 0) metaParts.push(`${pinnedCount} 个已固定`);
+  const metaParts = [
+    t('tabsCount', { count: group.tabs.length }),
+    t('createdAt', { date: formatDate(group.createdAt) })
+  ];
+  if (pinnedCount > 0) metaParts.push(t('pinnedCount', { count: pinnedCount }));
   const heading = node(
     'div',
     { class: 'group-heading' },
@@ -464,19 +481,19 @@ function renderGroup(group, tabsToShow, { searching }) {
     class: 'icon-btn group-restore-btn',
     type: 'button',
     disabled: !hasRestorable,
-    'aria-label': '还原当前分组',
-    title: '还原当前分组'
+    'aria-label': t('restoreGroup'),
+    title: t('restoreGroup')
   }, iconSpan('restore'));
   restoreButton.addEventListener('click', () => {
     void runButtonAction(restoreButton, async () => {
       const result = await send('restoreGroup', { groupId: group.id });
       if (result.restored === 0) {
-        showToast('这个分组里没有可恢复的标签页');
+        showToast(t('noRestorableTabs'));
         return;
       }
-      let message = `已恢复 ${result.restored} 个标签页`;
+      let message = t('restoredCount', { count: result.restored });
       if (result.kept > 0) {
-        message += `；${result.kept} 个固定/锁定项仍保留在列表中`;
+        message += t('restoredKeptSuffix', { count: result.kept });
       }
       showToast(message);
     });
@@ -485,29 +502,29 @@ function renderGroup(group, tabsToShow, { searching }) {
   const lockButton = node('button', {
     class: `icon-btn${group.locked ? ' is-active' : ''}`,
     type: 'button',
-    title: group.locked ? '解锁当前分组' : '锁定当前分组',
-    'aria-label': group.locked ? '解锁当前分组' : '锁定当前分组',
+    title: group.locked ? t('unlockGroup') : t('lockGroup'),
+    'aria-label': group.locked ? t('unlockGroup') : t('lockGroup'),
     'aria-pressed': String(group.locked)
   }, iconSpan(group.locked ? 'lock' : 'unlock'));
   lockButton.addEventListener('click', () => {
     void runButtonAction(lockButton, async () => {
       const result = await send('toggleLock', { groupId: group.id });
       showToast(result.locked
-        ? '已锁定：恢复本组后条目仍会保留'
-        : '已解锁：恢复本组后条目会从列表移除');
+        ? t('lockedToast')
+        : t('unlockedToast'));
     });
   });
 
   const deleteButton = node('button', {
     class: 'icon-btn is-danger',
     type: 'button',
-    title: '删除当前分组',
-    'aria-label': '删除当前分组'
+    title: t('deleteGroup'),
+    'aria-label': t('deleteGroup')
   }, iconSpan('trash'));
   deleteButton.addEventListener('click', () => {
     void runButtonAction(deleteButton, async () => {
       const result = await send('deleteGroup', { groupId: group.id });
-      showDeleteUndoToast(`已把 ${result.tabCount} 个标签页移入回收站`, result.trashId);
+      showDeleteUndoToast(t('movedTabsToTrash', { count: result.tabCount }), result.trashId);
     });
   });
 
@@ -522,11 +539,11 @@ function renderGroup(group, tabsToShow, { searching }) {
   card.append(node('header', { class: 'group-head' }, chevron, heading, actions));
 
   if (collapsed) {
-    card.append(node('p', { class: 'group-collapsed-note' }, `已折叠 · ${group.tabs.length} 个标签页`));
+    card.append(node('p', { class: 'group-collapsed-note' }, t('collapsedNote', { count: group.tabs.length })));
     return card;
   }
 
-  const list = node('ol', { class: 'tabs', 'aria-label': group.title || '未命名分组' });
+  const list = node('ol', { class: 'tabs', 'aria-label': group.title || t('dataUntitledGroup') });
   for (const tab of tabsToShow) list.append(renderTab(group, tab));
   attachDropTarget(card, list, group);
   card.append(list);
@@ -540,9 +557,10 @@ function renderTab(group, tab) {
     draggable: 'true'
   });
 
+  const tabTitle = localizeDataLabel(tab.title);
   li.append(node('span', {
     class: 'drag-handle',
-    title: '拖动以移动或排序',
+    title: t('dragHint'),
     'aria-hidden': 'true'
   }, iconSpan('grip')));
 
@@ -565,16 +583,16 @@ function renderTab(group, tab) {
   const titleButton = node('button', {
     class: 'tab-title',
     type: 'button'
-  }, tab.title);
+  }, tabTitle);
   titleButton.addEventListener('click', () => {
     void runButtonAction(titleButton, async () => {
       const result = await send('restoreTab', { groupId: group.id, tabId: tab.id });
       if (result.kept) {
         showToast(group.locked
-          ? '已恢复标签页；分组已锁定，条目仍保留在列表中'
-          : '已恢复标签页；固定的条目仍保留在列表中');
+          ? t('restoredLocked')
+          : t('restoredPinned'));
       } else {
-        showToast(result.groupRemoved ? '已恢复标签页，这个分组已清空' : '已恢复标签页');
+        showToast(result.groupRemoved ? t('restoredGroupCleared') : t('restoredTab'));
       }
     });
   });
@@ -590,8 +608,8 @@ function renderTab(group, tab) {
   const editButton = node('button', {
     class: 'icon-btn tab-edit-btn',
     type: 'button',
-    title: '编辑标题和网址',
-    'aria-label': '编辑标题和网址'
+    title: t('editTabTooltip'),
+    'aria-label': t('editTabTooltip')
   }, iconSpan('edit'));
   editButton.addEventListener('click', () => {
     openTabEditDialog(group.id, tab);
@@ -600,27 +618,27 @@ function renderTab(group, tab) {
   const pinButton = node('button', {
     class: `icon-btn pin-button${tab.pinned ? ' is-active' : ''}`,
     type: 'button',
-    title: tab.pinned ? '取消固定当前地址' : '固定当前地址',
-    'aria-label': tab.pinned ? '取消固定当前地址' : '固定当前地址',
+    title: tab.pinned ? t('unpinTab') : t('pinTab'),
+    'aria-label': tab.pinned ? t('unpinTab') : t('pinTab'),
     'aria-pressed': String(tab.pinned)
   }, iconSpan(tab.pinned ? 'pin' : 'pinOutline'));
   pinButton.addEventListener('click', () => {
     void runButtonAction(pinButton, async () => {
       const result = await send('togglePinTab', { groupId: group.id, tabId: tab.id });
-      showToast(result.pinned ? '已固定：恢复后仍保留在列表中' : '已取消固定');
+      showToast(result.pinned ? t('pinnedToast') : t('unpinnedToast'));
     });
   });
 
   const removeButton = node('button', {
     class: 'icon-btn is-danger',
     type: 'button',
-    title: '删除当前地址',
-    'aria-label': '删除当前地址'
+    title: t('deleteTab'),
+    'aria-label': t('deleteTab')
   }, iconSpan('x'));
   removeButton.addEventListener('click', () => {
     void runButtonAction(removeButton, async () => {
       const result = await send('deleteTab', { groupId: group.id, tabId: tab.id });
-      showDeleteUndoToast('已把标签页移入回收站', result.trashId);
+      showDeleteUndoToast(t('movedTabToTrash'), result.trashId);
     });
   });
 
@@ -766,7 +784,7 @@ async function moveDraggedTabToNewGroup(drag) {
       tabId: drag.tabId,
       beforeGroupId: drag.beforeGroupId ?? null
     });
-    showToast('已新建分组');
+    showToast(t('groupCreated'));
   } catch (error) {
     showToast(errorMessage(error), { tone: 'error' });
   }
@@ -821,27 +839,28 @@ function renderTrashDialog() {
   if (!view.state) return;
   const entries = view.state.trash;
   els.trashFootnote.textContent = entries.length > 0
-    ? `共 ${entries.length} 条 · 最多保留最近 100 条`
-    : '最多保留最近 100 条';
+    ? t('trashCount', { count: entries.length })
+    : t('maxHundred');
   els.trashEmpty.disabled = entries.length === 0;
 
   const fragment = document.createDocumentFragment();
   if (entries.length === 0) {
     fragment.append(node('div', { class: 'trash-empty' },
-      node('strong', {}, '回收站是空的'),
-      '删除的分组和标签页会出现在这里，可以随时恢复。'
+      node('strong', {}, t('trashEmptyTitle')),
+      t('trashEmptyDesc')
     ));
     els.trashList.replaceChildren(fragment);
     return;
   }
 
   for (const entry of entries) {
-    const label = trashEntryLabel(entry);
-    const preview = entry.tabs.slice(0, 4).map((tab) => tab.title).join(' · ');
+    const label = localizeDataLabel(trashEntryLabel(entry));
+    const preview = entry.tabs.slice(0, 4).map((tab) => localizeDataLabel(tab.title)).join(' · ');
     const main = node('div', { class: 'trash-item-main' },
       node('h3', { class: 'trash-item-title', title: label }, label),
       node('p', { class: 'trash-item-meta' },
-        `${entry.tabs.length} 个标签页 · 删除于 ${formatDate(entry.deletedAt)}${entry.kind === 'group' ? ' · 分组' : ''}`
+        t('trashMeta', { count: entry.tabs.length, date: formatDate(entry.deletedAt) })
+          + (entry.kind === 'group' ? t('trashGroupSuffix') : '')
       ),
       node('p', { class: 'trash-item-preview' }, preview + (entry.tabs.length > 4 ? ' …' : ''))
     );
@@ -849,25 +868,25 @@ function renderTrashDialog() {
     const restoreButton = node('button', {
       class: 'trash-btn',
       type: 'button',
-      title: '恢复到列表'
-    }, iconSpan('restore'), node('span', {}, '恢复'));
+      title: t('restoreToList')
+    }, iconSpan('restore'), node('span', {}, t('restore')));
     restoreButton.addEventListener('click', () => {
       void runButtonAction(restoreButton, async () => {
         const result = await send('restoreTrashEntry', { trashId: entry.id });
-        showToast(`已恢复 ${result.tabCount} 个标签页到列表`);
+        showToast(t('restoredToList', { count: result.tabCount }));
       });
     });
 
     const deleteButton = node('button', {
       class: 'trash-btn danger',
       type: 'button',
-      title: '彻底删除，无法恢复'
-    }, iconSpan('trash'), node('span', {}, '彻底删除'));
+      title: t('deleteForever')
+    }, iconSpan('trash'), node('span', {}, t('deleteForeverButton')));
     deleteButton.addEventListener('click', () => {
       void runButtonAction(deleteButton, async () => {
-        if (!window.confirm(`彻底删除这 ${entry.tabs.length} 个标签页后无法恢复，确定继续吗？`)) return;
+        if (!window.confirm(t('confirmDeleteEntry', { count: entry.tabs.length }))) return;
         await send('deleteTrashEntry', { trashId: entry.id });
-        showToast('已彻底删除');
+        showToast(t('deletedForever'));
       });
     });
 
@@ -916,9 +935,12 @@ function wireEvents() {
   els.trashEmpty.addEventListener('click', () => {
     void (async () => {
       await runButtonAction(els.trashEmpty, async () => {
-        if (!window.confirm('清空回收站后无法恢复，确定继续吗？')) return;
+        if (!window.confirm(t('confirmEmptyTrash'))) return;
         const result = await send('emptyTrash');
-        showToast(`已清空回收站（${result.removedEntries} 条 · ${result.removedTabs} 个标签页）`);
+        showToast(t('emptiedTrash', {
+          entries: result.removedEntries,
+          tabs: result.removedTabs
+        }));
       });
       // runButtonAction re-enables its button in `finally`; the trash state is
       // authoritative, so re-apply the disabled state after the action ends.
@@ -962,15 +984,16 @@ async function loadInitialState() {
     hideErrorBanner();
     render();
   } catch (error) {
-    showErrorBanner(`加载数据失败：${errorMessage(error)}。请尝试关闭并重新打开本页。`);
+    showErrorBanner(t('loadDataFailed', { detail: errorMessage(error) }));
   }
 }
 
+localizeDocument();
 els.appVersion.textContent = RELEASE.version;
 els.appVersion.href = RELEASE.commitUrl;
 els.appVersion.title = RELEASE.commitId && RELEASE.commitId !== 'dev'
-  ? `查看版本 ${RELEASE.version} 对应的提交 ${RELEASE.commitId}`
-  : 'GogoTab 源码仓库';
+  ? t('versionCommit', { version: RELEASE.version, commit: RELEASE.commitId })
+  : t('sourceRepo');
 hydrateStaticIcons();
 wireEvents();
 void loadInitialState();

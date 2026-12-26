@@ -8,6 +8,7 @@ import {
 import { parseBackupText } from './lib/import.js';
 import { hydrateStaticIcons, setIcon } from './lib/icons.js';
 import { $, errorMessage, send } from './lib/ui.js';
+import { localizeDataLabel, localizeDocument, t } from './lib/i18n.js';
 import {
   WEBDAV_CONFIG_KEY,
   WEBDAV_MAX_INTERVAL_HOURS,
@@ -99,9 +100,12 @@ function renderStats() {
   if (!state) return;
   const active = countActiveTabs(state);
   const trashTabs = countTrashTabs(state);
-  els.statsLine.textContent =
-    `当前列表：${state.groups.length} 个分组 · ${active} 个标签页；` +
-    `回收站：${state.trash.length} 条 · ${trashTabs} 个标签页`;
+  els.statsLine.textContent = t('optionsStats', {
+    groups: state.groups.length,
+    tabs: active,
+    entries: state.trash.length,
+    trashTabs
+  });
   els.exportBackup.disabled = active === 0 && state.trash.length === 0;
 }
 
@@ -110,7 +114,7 @@ async function saveSetting(key, value) {
     const response = await send('setSettings', { patch: { [key]: value } });
     settings = response.settings;
     syncSettingsUI();
-    showToast('已保存', { duration: 1600 });
+    showToast(t('savedToast'), { duration: 1600 });
   } catch (error) {
     syncSettingsUI();
     showToast(errorMessage(error), { tone: 'error', duration: 7000 });
@@ -154,32 +158,39 @@ function makePreviewRow(name, countText, more = false) {
 
 function renderImportPreview(result) {
   const { summary } = result;
-  els.previewKind.textContent = result.sourceLabel || 'JSON 备份';
+  els.previewKind.textContent = localizeDataLabel(result.sourceLabel || 'JSON 备份');
   els.previewSummary.textContent =
-    `${summary.groupCount} 个分组 · ${summary.tabCount} 个标签页` +
+    t('previewSummary', { groups: summary.groupCount, tabs: summary.tabCount }) +
     (summary.trashTabCount > 0
-      ? ` · 回收站 ${summary.trashEntryCount} 条 / ${summary.trashTabCount} 个标签页`
+      ? t('previewTrashSummary', {
+        entries: summary.trashEntryCount,
+        tabs: summary.trashTabCount
+      })
       : '');
 
   els.previewGroups.replaceChildren();
   const groups = result.groups;
   if (groups.length === 0) {
-    els.previewGroups.append(makePreviewRow('没有要加入列表的分组', '', true));
+    els.previewGroups.append(makePreviewRow(t('previewNoGroups'), '', true));
   }
   for (const group of groups.slice(0, 6)) {
     els.previewGroups.append(makePreviewRow(
-      group.title || '未命名分组',
-      `${group.tabs.length} 个标签页`
+      localizeDataLabel(group.title) || t('dataUntitledGroup'),
+      t('tabsCount', { count: group.tabs.length })
     ));
   }
   if (groups.length > 6) {
-    els.previewGroups.append(makePreviewRow(`… 还有 ${groups.length - 6} 个分组`, '', true));
+    els.previewGroups.append(makePreviewRow(
+      t('previewMoreGroups', { count: groups.length - 6 }),
+      '',
+      true
+    ));
   }
 
   if (summary.skippedUnsupported > 0) {
-    els.previewWarning.textContent =
-      `有 ${summary.skippedUnsupported} 个网址不是可恢复的网页类型（例如浏览器内置页、扩展页或格式错误），` +
-      '导入时会跳过这些网址。';
+    els.previewWarning.textContent = t('previewSkipped', {
+      count: summary.skippedUnsupported
+    });
     els.previewWarning.hidden = false;
   } else {
     els.previewWarning.hidden = true;
@@ -205,14 +216,14 @@ async function handleImportFile(file) {
   els.importClear.hidden = !file;
   if (!file) return;
   if (file.size > 25 * 1024 * 1024) {
-    showImportError('文件超过 25 MB，请确认选择的是标签页备份而不是其他文件。');
+    showImportError(t('importFileTooLarge'));
     return;
   }
   let text;
   try {
     text = await file.text();
   } catch (error) {
-    showImportError(`读取文件失败：${errorMessage(error)}`);
+    showImportError(t('importReadFailed', { detail: errorMessage(error) }));
     return;
   }
   let result;
@@ -230,7 +241,7 @@ async function handleImportFile(file) {
 async function confirmImport() {
   if (importBusy || !parsedImport) return;
   const mode = getImportMode();
-  if (mode === 'replace' && !window.confirm('替换现有列表会先清空当前所有分组和回收站，确定继续吗？')) {
+  if (mode === 'replace' && !window.confirm(t('importConfirmReplace'))) {
     return;
   }
   importBusy = true;
@@ -243,12 +254,22 @@ async function confirmImport() {
     });
     let message;
     if (mode === 'replace') {
-      message = `已替换并导入 ${response.addedGroups} 个分组、${response.addedTabs} 个标签页`;
+      message = t('importReplaced', {
+        groups: response.addedGroups,
+        tabs: response.addedTabs
+      });
     } else {
-      message = `已合并导入：新增 ${response.addedGroups} 个分组、${response.addedTabs} 个标签页`;
-      if (response.skippedDuplicates > 0) message += `，跳过已存在的网址 ${response.skippedDuplicates} 个`;
-      if (response.addedTrashEntries > 0) message += `，回收站新增 ${response.addedTrashEntries} 条`;
-      if (response.addedGroups === 0) message += '。没有新增分组，可能这些标签页已经在列表里了。';
+      message = t('importMerged', {
+        groups: response.addedGroups,
+        tabs: response.addedTabs
+      });
+      if (response.skippedDuplicates > 0) {
+        message += t('importSkippedDuplicates', { count: response.skippedDuplicates });
+      }
+      if (response.addedTrashEntries > 0) {
+        message += t('importAddedTrash', { entries: response.addedTrashEntries });
+      }
+      if (response.addedGroups === 0) message += t('importNothingNew');
     }
     showToast(message, { duration: 5200 });
     clearImportSelection();
@@ -289,7 +310,10 @@ async function exportBackup() {
       `${JSON.stringify(backup, null, 2)}\n`,
       'application/json'
     );
-    showToast(`已导出备份：${backup.groups.length} 个分组、${tabCount} 个标签页`);
+    showToast(t('exportedBackup', {
+      groups: backup.groups.length,
+      tabs: tabCount
+    }));
   } catch (error) {
     showToast(errorMessage(error), { tone: 'error', duration: 7000 });
   } finally {
@@ -312,10 +336,10 @@ function fillWebdavForm(config) {
 function renderWebdavStatus(config) {
   const last = formatLocalBackupTime(config.lastBackupAt);
   els.webdavLastBackup.textContent = last
-    ? `最近一次备份：${last}`
-    : '最近一次备份：尚未备份';
+    ? t('lastBackupAt', { time: last })
+    : t('lastBackupNever');
   if (config.lastError) {
-    els.webdavLastError.textContent = `上次备份失败：${config.lastError}`;
+    els.webdavLastError.textContent = t('lastBackupFailed', { detail: config.lastError });
     els.webdavLastError.hidden = false;
   } else {
     els.webdavLastError.textContent = '';
@@ -337,7 +361,10 @@ async function loadWebdavSettings() {
     fillWebdavForm(webdavConfig);
     renderWebdavStatus(webdavConfig);
   } catch (error) {
-    showToast(`读取 WebDAV 设置失败：${errorMessage(error)}`, { tone: 'error', duration: 7000 });
+    showToast(t('webdavConfigReadFailed', { detail: errorMessage(error) }), {
+      tone: 'error',
+      duration: 7000
+    });
   }
 }
 
@@ -372,7 +399,7 @@ function hideWebdavDialogError() {
 
 function setWebdavPasswordVisible(visible) {
   els.webdavPassword.type = visible ? 'text' : 'password';
-  els.webdavPasswordToggle.setAttribute('aria-label', visible ? '隐藏密码' : '显示密码');
+  els.webdavPasswordToggle.setAttribute('aria-label', visible ? t('hidePassword') : t('showPassword'));
   els.webdavPasswordToggle.setAttribute('aria-pressed', String(visible));
   const icon = els.webdavPasswordToggle.querySelector('[data-icon]');
   if (icon) setIcon(icon, visible ? 'eyeOff' : 'eye');
@@ -407,8 +434,8 @@ function openWebdavDialog(mode) {
   fillWebdavForm(webdavConfig);
   setWebdavPasswordVisible(false);
   hideWebdavDialogError();
-  els.webdavDialogTitle.textContent = mode === 'enable' ? '启用自动备份' : '自动备份设置';
-  els.webdavDialogSave.textContent = mode === 'edit' ? '保存修改' : '保存并启用';
+  els.webdavDialogTitle.textContent = mode === 'enable' ? t('webdavDialogEnable') : t('webdavDialogEdit');
+  els.webdavDialogSave.textContent = mode === 'edit' ? t('webdavSaveChanges') : t('webdavSaveEnable');
   els.webdavDialog.showModal();
   requestAnimationFrame(() => els.webdavUrl.focus());
 }
@@ -421,7 +448,7 @@ async function disableWebdavAutoBackup() {
       webdavConfig = sanitizeWebdavConfig(response.config);
       fillWebdavForm(webdavConfig);
       renderWebdavStatus(webdavConfig);
-      showToast('已关闭自动备份');
+      showToast(t('webdavDisabledToast'));
     } catch (error) {
       renderWebdavStatus(webdavConfig);
       showToast(errorMessage(error), { tone: 'error', duration: 7000 });
@@ -433,7 +460,7 @@ async function runImmediateWebdavBackup() {
   try {
     const result = await send('runWebdavBackup');
     await refreshWebdavStatus();
-    showToast(`已备份到 WebDAV：${result.fileName}`, { duration: 5200 });
+    showToast(t('webdavBackedUp', { fileName: result.fileName }), { duration: 5200 });
   } catch (error) {
     try {
       await refreshWebdavStatus();
@@ -448,7 +475,7 @@ async function submitWebdavDialog() {
   hideWebdavDialogError();
   const url = els.webdavUrl.value.trim();
   if (!url) {
-    showWebdavDialogError('地址为必填项，请填写 WebDAV 地址');
+    showWebdavDialogError(t('webdavUrlRequired'));
     els.webdavUrl.focus();
     return;
   }
@@ -465,9 +492,10 @@ async function submitWebdavDialog() {
     interval < WEBDAV_MIN_INTERVAL_HOURS ||
     interval > WEBDAV_MAX_INTERVAL_HOURS
   ) {
-    showWebdavDialogError(
-      `备份间隔请输入 ${WEBDAV_MIN_INTERVAL_HOURS} 到 ${WEBDAV_MAX_INTERVAL_HOURS} 之间的整数小时`
-    );
+    showWebdavDialogError(t('webdavIntervalInvalid', {
+      min: WEBDAV_MIN_INTERVAL_HOURS,
+      max: WEBDAV_MAX_INTERVAL_HOURS
+    }));
     els.webdavInterval.focus();
     return;
   }
@@ -482,13 +510,13 @@ async function submitWebdavDialog() {
       const granted = await chrome.permissions.request({
         origins: [webdavHostPattern(config.url)]
       });
-      if (!granted) throw new Error('未授权访问该 WebDAV 地址，设置未保存');
+      if (!granted) throw new Error(t('webdavPermissionDenied'));
       const response = await send('saveWebdavConfig', { config });
       webdavConfig = sanitizeWebdavConfig(response.config);
       fillWebdavForm(webdavConfig);
       renderWebdavStatus(webdavConfig);
       els.webdavDialog.close();
-      showToast(mode === 'enable' ? '已启用自动备份' : 'WebDAV 设置已保存');
+      showToast(mode === 'enable' ? t('webdavEnabledToast') : t('webdavSavedToast'));
     } catch (error) {
       if (els.webdavDialog.open) {
         showWebdavDialogError(errorMessage(error));
@@ -588,12 +616,12 @@ function wireEvents() {
 }
 
 async function resetSettings() {
-  if (!window.confirm('恢复默认设置？不会删除任何已收纳的标签页。')) return;
+  if (!window.confirm(t('confirmResetSettings'))) return;
   try {
     const response = await send('setSettings', { patch: { ...DEFAULT_SETTINGS } });
     settings = response.settings;
     syncSettingsUI();
-    showToast('已恢复默认设置');
+    showToast(t('resetDoneToast'));
   } catch (error) {
     showToast(errorMessage(error), { tone: 'error', duration: 7000 });
   }
@@ -607,11 +635,12 @@ async function loadOptions() {
     syncSettingsUI();
     renderStats();
   } catch (error) {
-    showErrorBanner(`加载设置失败：${errorMessage(error)}。请刷新本页重试。`);
+    showErrorBanner(t('loadSettingsFailed', { detail: errorMessage(error) }));
   }
 }
 
 function init() {
+  localizeDocument();
   hydrateStaticIcons();
   wireEvents();
   void loadOptions();

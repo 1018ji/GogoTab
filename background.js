@@ -41,6 +41,7 @@ import {
   validateWebdavUrl,
   webdavHostPattern
 } from './lib/webdav.js';
+import { errorText, t } from './lib/i18n.js';
 
 const DASHBOARD_PATH = 'dashboard.html';
 // Toolbar-icon menu only. No 'page' contexts, so the page right-click
@@ -51,10 +52,10 @@ const MENU_IDS = {
   stashOtherWindows: 'gogotab-stash-other-windows',
   open: 'gogotab-open'
 };
-const ACTION_TITLES = {
-  stash: 'GogoTab：收纳当前窗口',
-  stashCurrent: 'GogoTab：收纳当前标签页',
-  open: 'GogoTab：打开首页'
+const ACTION_TITLE_KEYS = {
+  stash: 'actionTitleStash',
+  stashCurrent: 'actionTitleStashCurrent',
+  open: 'actionTitleOpen'
 };
 
 function dashboardUrl() {
@@ -128,9 +129,9 @@ async function refreshBadge(state) {
     // No numeric badge on the toolbar icon: clear any badge left by older builds.
     await chrome.action.setBadgeText({ text: '' });
     const action = state?.settings?.iconClickAction;
-    const emptyTitle = ACTION_TITLES[action] || ACTION_TITLES.stashCurrent;
+    const emptyTitle = t(ACTION_TITLE_KEYS[action] || ACTION_TITLE_KEYS.stashCurrent);
     await chrome.action.setTitle({
-      title: count > 0 ? `GogoTab：已收纳 ${count} 个标签页` : emptyTitle
+      title: count > 0 ? t('actionTitleStashed', { count }) : emptyTitle
     });
   } catch (error) {
     console.warn('GogoTab: badge update failed', error);
@@ -215,7 +216,7 @@ async function saveWebdavConfig(input) {
   }
   const next = sanitizeWebdavConfig(nextInput);
   if (next.url) validateWebdavUrl(next.url);
-  else if (next.enabled) throw new Error('请填写 WebDAV 地址');
+  else if (next.enabled) throw new Error(t('errWebdavMissingUrl'));
   const saved = await writeWebdavConfig(next);
   await syncWebdavAlarm();
   return saved;
@@ -242,7 +243,7 @@ async function performWebdavBackup() {
   const attemptAt = Date.now();
   let fileName = '';
   try {
-    if (!config.url) throw new Error('请先填写 WebDAV 地址');
+    if (!config.url) throw new Error(t('errWebdavMissingUrlConfig'));
     validateWebdavUrl(config.url);
     const originPattern = webdavHostPattern(config.url);
     let granted = false;
@@ -252,7 +253,7 @@ async function performWebdavBackup() {
       granted = false;
     }
     if (!granted) {
-      throw new Error('尚未授权访问该 WebDAV 地址，请在设置页重新保存并允许访问');
+      throw new Error(t('errWebdavPermissionMissing'));
     }
     const state = await enqueue(async () => loadState());
     const backup = buildBackup(state, attemptAt);
@@ -279,7 +280,7 @@ async function performWebdavBackup() {
       lastAttemptAt: doneAt
     };
   } catch (error) {
-    const message = error?.message || String(error);
+    const message = errorText(error);
     await updateWebdavStatus({
       lastAttemptAt: attemptAt,
       lastError: message.slice(0, 500)
@@ -345,7 +346,7 @@ async function openRestoreWindow(urls) {
   try {
     return await chrome.windows.create({ url: urls, focused: true });
   } catch (error) {
-    throw new Error(`无法打开新窗口：${error?.message || error}`);
+    throw new Error(t('errOpenWindow', { detail: error?.message || error }));
   }
 }
 
@@ -387,7 +388,7 @@ async function stashWindowInternal(state, windowId, { activeTabId = null } = {})
   const landingId = addedTabIds.includes(activeTabId) ? activeTabId : addedTabIds[0];
   if (!Number.isInteger(landingId)) {
     // Should not happen because every added tab came from this window.
-    throw new Error('找不到用于展示列表的标签页');
+    throw new Error(t('errLandingTabMissing'));
   }
   // Navigate first: if this fails, state has not been saved yet and tabs stay put.
   await chrome.tabs.update(landingId, { url: dashboardUrl(), active: true });
@@ -459,8 +460,8 @@ async function stashOtherWindowsInternal(state, currentWindowId) {
 async function restoreTabInternal(state, sender, groupId, tabId) {
   const group = findGroup(state, groupId);
   const tab = findTab(group, tabId);
-  if (!group || !tab) throw new Error('该标签页已不在列表中');
-  if (!isRestorableUrl(tab.url)) throw new Error('这个网址无法由扩展恢复');
+  if (!group || !tab) throw new Error(t('errTabGone'));
+  if (!isRestorableUrl(tab.url)) throw new Error(t('errUrlNotRestorable'));
   const now = Date.now();
   const windowId = await resolveWindowId(sender);
   const createProps = {
@@ -485,7 +486,7 @@ async function restoreTabInternal(state, sender, groupId, tabId) {
 /** Runs inside the state queue. */
 async function restoreGroupInternal(state, sender, groupId) {
   const group = findGroup(state, groupId);
-  if (!group) throw new Error('该分组已不存在');
+  if (!group) throw new Error(t('errGroupGone'));
   const { restore, keep } = planGroupRestore(group);
   if (restore.length === 0) {
     return { restored: 0, kept: keep.length, keptPending: keep.length, groupRemoved: false };
@@ -539,7 +540,7 @@ async function handleGetState() {
 async function handleStashWindow(sender) {
   return withState(async (state) => {
     const windowId = await resolveWindowId(sender);
-    if (!Number.isInteger(windowId)) throw new Error('找不到当前窗口');
+    if (!Number.isInteger(windowId)) throw new Error(t('errCurrentWindowMissing'));
     return stashWindowInternal(state, windowId, {
       activeTabId: sender?.tab?.id ?? null
     });
@@ -596,7 +597,7 @@ async function handleMessage(message, sender) {
         const { entry, groupRemoved } = deleteTab(state, message.groupId, message.tabId);
         return {
           trashId: entry.id,
-          title: entry.tabs[0]?.title || '标签页',
+          title: entry.tabs[0]?.title || t('dataUntitledTab'),
           tabCount: 1,
           groupRemoved
         };
@@ -628,7 +629,7 @@ async function handleMessage(message, sender) {
       return mutateState((state) => {
         const mode = message.mode === 'replace' ? 'replace' : 'merge';
         const payload = message.payload;
-        if (!payload || !Array.isArray(payload.groups)) throw new Error('导入数据无效');
+        if (!payload || !Array.isArray(payload.groups)) throw new Error(t('errInvalidImportPayload'));
         const now = Date.now();
         const sanitized = sanitizeState({ groups: payload.groups, trash: payload.trash }, now);
         const result = mode === 'replace'
@@ -645,7 +646,7 @@ async function handleMessage(message, sender) {
     case 'runWebdavBackup':
       return runWebdavBackup();
     default:
-      throw new Error(`未知操作：${String(message.type)}`);
+      throw new Error(t('errUnknownOperation', { type: String(message.type) }));
   }
 }
 
@@ -653,7 +654,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message || typeof message.type !== 'string') return undefined;
   handleMessage(message, sender).then(
     (result) => sendResponse({ ok: true, ...result }),
-    (error) => sendResponse({ ok: false, error: error?.message || String(error) })
+    (error) => sendResponse({ ok: false, error: errorText(error) })
   );
   return true;
 });
@@ -753,9 +754,9 @@ async function setupContextMenus() {
   try {
     await chrome.contextMenus.removeAll();
     for (const [id, title] of [
-      [MENU_IDS.stashTab, '收纳当前标签页'],
-      [MENU_IDS.stashWindow, '收纳本窗口全部标签页'],
-      [MENU_IDS.stashOtherWindows, '收纳其他窗口的全部标签页']
+      [MENU_IDS.stashTab, t('menuStashTab')],
+      [MENU_IDS.stashWindow, t('menuStashWindow')],
+      [MENU_IDS.stashOtherWindows, t('menuStashOtherWindows')]
     ]) {
       chrome.contextMenus.create({ id, title, contexts: ['action'] });
     }
@@ -766,7 +767,7 @@ async function setupContextMenus() {
     });
     chrome.contextMenus.create({
       id: MENU_IDS.open,
-      title: '打开标签列表',
+      title: t('commandOpenDashboard'),
       contexts: ['action']
     });
   } catch (error) {

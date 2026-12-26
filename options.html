@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GogoTab 设置与数据</title>
+    <title data-i18n="pageTitleOptions">GogoTab 设置与数据</title>
     <link rel="icon" type="image/png" href="icons/icon32.png" />
     <link rel="stylesheet" href="common.css" />
     <link rel="stylesheet" href="options.css" />
   </head>
   <body>
     <header class="opt-topbar">
-      <a class="brand" href="dashboard.html" aria-label="GogoTab 列表首页">
+      <a class="brand" href="dashboard.html" data-i18n-aria-label="brandHomeAria" aria-label="GogoTab 列表首页">
         <img src="icons/icon48.png" width="40" height="40" alt="" />
         <span class="brand-text">
           <span class="brand-name">GogoTab</span>
@@ -18,7 +18,7 @@
       </a>
       <a class="btn btn-secondary" href="dashboard.html">
         <span class="ic" data-icon="back"></span>
-        <span>返回标签列表</span>
+        <span data-i18n="backToList">返回标签列表</span>
       </a>
     </header>
 
@@ -27,22 +27,22 @@
 
       <div class="stats-banner">
         <span class="stats-icon"><span class="ic" data-icon="archive"></span></span>
-        <span id="stats-line" class="stats-line">正在读取本地数据…</span>
+        <span id="stats-line" class="stats-line" data-i18n="loadingData">正在读取本地数据…</span>
       </div>
 
       <section class="card section" aria-labelledby="prefs-title">
         <div class="section-head">
           <div>
-            <h2 id="prefs-title">使用偏好</h2>
-            <p>修改后会立即保存，不需要点保存按钮。</p>
+            <h2 id="prefs-title" data-i18n="prefsTitle">使用偏好</h2>
+            <p data-i18n="prefsDesc">修改后会立即保存，不需要点保存按钮。</p>
           </div>
         </div>
 
         <div class="setting-list">
           <label class="setting-row" for="set-dedupe">
             <span class="setting-text">
-              <span class="setting-title">收纳时跳过重复网址</span>
-              <span class="setting-desc">如果网址已经在这个列表里，就不再次加入。</span>
+              <span class="setting-title" data-i18n="setDedupeTitle">收纳时跳过重复网址</span>
+              <span class="setting-desc" data-i18n="setDedupeDesc">如果网址已经在这个列表里，就不再次加入。</span>
             </span>
             <span class="switch">
               <input id="set-dedupe" type="checkbox" role="switch" />
@@ -52,8 +52,8 @@
 
           <label class="setting-row" for="set-skip-pinned">
             <span class="setting-text">
-              <span class="setting-title">收纳时跳过固定标签页</span>
-              <span class="setting-desc">浏览器里已经「固定」的标签页会留在原位，不被收进列表。</span>
+              <span class="setting-title" data-i18n="setSkipPinnedTitle">收纳时跳过固定标签页</span>
+              <span class="setting-desc" data-i18n="setSkipPinnedDesc">浏览器里已经「固定」的标签页会留在原位，不被收进列表。</span>
             </span>
             <span class="switch">
               <input id="set-skip-pinned" type="checkbox" role="switch" />
@@ -63,8 +63,8 @@
 
           <label class="setting-row" for="set-new-window">
             <span class="setting-text">
-              <span class="setting-title">整组恢复时在新窗口打开</span>
-              <span class="setting-desc">关闭后，整组标签页会在当前窗口打开。</span>
+              <span class="setting-title" data-i18n="setNewWindowTitle">整组恢复时在新窗口打开</span>
+              <span class="setting-desc" data-i18n="setNewWindowDesc">关闭后，整组标签页会在当前窗口打开。</span>
             </span>
             <span class="switch">
               <input id="set-new-window" type="checkbox" role="switch" />
@@ -74,8 +74,8 @@
 
           <label class="setting-row" for="set-background">
             <span class="setting-text">
-              <span class="setting-title">单个恢复时在后台打开</span>
-              <span class="setting-desc">打开后仍停留在列表页，方便一次恢复多个标签页。</span>
+              <span class="setting-title" data-i18n="setBackgroundTitle">单个恢复时在后台打开</span>
+              <span class="setting-desc" data-i18n="setBackgroundDesc">打开后仍停留在列表页，方便一次恢复多个标签页。</span>
             </span>
             <span class="switch">
               <input id="set-background" type="checkbox" role="switch" />
@@ -85,49 +85,49 @@
 
           <div class="setting-row">
             <span class="setting-text">
-              <label class="setting-title" for="set-icon-action">点击工具栏图标时</label>
-              <span class="setting-desc">默认只收纳当前标签页；也可以改为收纳当前窗口，或只打开首页。</span>
+              <label class="setting-title" for="set-icon-action" data-i18n="setIconActionTitle">点击工具栏图标时</label>
+              <span class="setting-desc" data-i18n="setIconActionDesc">默认只收纳当前标签页；也可以改为收纳当前窗口，或只打开首页。</span>
             </span>
             <select id="set-icon-action" class="select">
-              <option value="stashCurrent">收纳当前标签页</option>
-              <option value="stash">收纳当前窗口</option>
-              <option value="open">打开首页</option>
+              <option value="stashCurrent" data-i18n="actionStashCurrent">收纳当前标签页</option>
+              <option value="stash" data-i18n="actionStashWindow">收纳当前窗口</option>
+              <option value="open" data-i18n="actionOpenHome">打开首页</option>
             </select>
           </div>
 
           <div class="setting-row setting-row-url">
             <span class="setting-text">
-              <span class="setting-title" id="url-display-title">URL 显示</span>
-              <span class="setting-desc">控制列表中每个标签页标题下方网址的显示形式。</span>
+              <span class="setting-title" id="url-display-title" data-i18n="urlDisplayTitle">URL 显示</span>
+              <span class="setting-desc" data-i18n="urlDisplayDesc">控制列表中每个标签页标题下方网址的显示形式。</span>
             </span>
             <div class="url-display-options" role="radiogroup" aria-labelledby="url-display-title">
-              <label class="url-display-option" title="只显示标题，不显示网址">
+              <label class="url-display-option" data-i18n-title="urlNoneTitle" title="只显示标题，不显示网址">
                 <input type="radio" name="url-display" value="none" />
-                <span class="url-display-pill">无</span>
+                <span class="url-display-pill" data-i18n="urlNone">无</span>
               </label>
-              <label class="url-display-option" title="只显示域名">
+              <label class="url-display-option" data-i18n-title="urlDomainTitle" title="只显示域名">
                 <input type="radio" name="url-display" value="domain" />
-                <span class="url-display-pill">仅域名</span>
+                <span class="url-display-pill" data-i18n="urlDomain">仅域名</span>
               </label>
-              <label class="url-display-option" title="网址过长时省略">
+              <label class="url-display-option" data-i18n-title="urlTruncatedTitle" title="网址过长时省略">
                 <input type="radio" name="url-display" value="truncated" />
-                <span class="url-display-pill">缩略</span>
+                <span class="url-display-pill" data-i18n="urlTruncated">缩略</span>
               </label>
-              <label class="url-display-option" title="显示完整网址，可换行">
+              <label class="url-display-option" data-i18n-title="urlFullTitle" title="显示完整网址，可换行">
                 <input type="radio" name="url-display" value="full" />
-                <span class="url-display-pill">完整</span>
+                <span class="url-display-pill" data-i18n="urlFull">完整</span>
               </label>
             </div>
           </div>
 
           <div class="setting-row">
             <span class="setting-text">
-              <span class="setting-title">恢复默认设置</span>
-              <span class="setting-desc">只重置上面的偏好，不会删除任何已收纳的标签页。</span>
+              <span class="setting-title" data-i18n="resetTitle">恢复默认设置</span>
+              <span class="setting-desc" data-i18n="resetDesc">只重置上面的偏好，不会删除任何已收纳的标签页。</span>
             </span>
             <button id="reset-settings" class="btn btn-secondary btn-reset" type="button">
               <span class="ic" data-icon="restore"></span>
-              <span>恢复默认</span>
+              <span data-i18n="resetButton">恢复默认</span>
             </button>
           </div>
         </div>
@@ -136,40 +136,40 @@
       <section class="card section" id="import" aria-labelledby="import-title">
         <div class="section-head">
           <div>
-            <h2 id="import-title">导入备份</h2>
-            <p>把以前收藏的标签页导入 GogoTab，或者恢复自己的 GogoTab 备份。</p>
+            <h2 id="import-title" data-i18n="importTitle">导入备份</h2>
+            <p data-i18n="importDesc">把以前收藏的标签页导入 GogoTab，或者恢复自己的 GogoTab 备份。</p>
           </div>
         </div>
 
         <div class="section-body">
           <div class="step-block">
-            <div class="step-title"><span class="step-no">1</span>选择备份文件</div>
+            <div class="step-title"><span class="step-no">1</span><span data-i18n="importStepFile">选择备份文件</span></div>
             <input
               id="import-file"
               class="file-input"
               type="file"
               accept=".json,.txt,application/json,text/plain"
             />
-            <p class="hint">
+            <p class="hint" data-i18n-html="importHintHtml">
               支持：GogoTab 备份 JSON、旧版本地备份 JSON（含 <code>items</code> 和
               <code>root</code>）、带 <code>groups</code> 的标签页 JSON，以及每行一个网址的 .txt 文本。
             </p>
           </div>
 
           <fieldset class="step-block mode-fieldset">
-            <legend class="step-title"><span class="step-no">2</span>选择导入方式</legend>
+            <legend class="step-title"><span class="step-no">2</span><span data-i18n="importStepMode">选择导入方式</span></legend>
             <label class="radio-row">
               <input type="radio" name="import-mode" value="merge" checked />
               <span>
-                <strong>合并导入</strong>
-                <small>保留现有列表；已经存在的网址会跳过。</small>
+                <strong data-i18n="importMergeTitle">合并导入</strong>
+                <small data-i18n="importMergeDesc">保留现有列表；已经存在的网址会跳过。</small>
               </span>
             </label>
             <label class="radio-row">
               <input type="radio" name="import-mode" value="replace" />
               <span>
-                <strong>替换现有列表</strong>
-                <small>导入前清空现有的分组和回收站。设置项不受影响。</small>
+                <strong data-i18n="importReplaceTitle">替换现有列表</strong>
+                <small data-i18n="importReplaceDesc">导入前清空现有的分组和回收站。设置项不受影响。</small>
               </span>
             </label>
           </fieldset>
@@ -188,9 +188,9 @@
           <div class="import-actions">
             <button id="import-confirm" class="btn btn-primary" type="button" disabled>
               <span class="ic" data-icon="import"></span>
-              <span>确认导入</span>
+              <span data-i18n="importConfirm">确认导入</span>
             </button>
-            <button id="import-clear" class="btn btn-ghost" type="button" hidden>取消选择</button>
+            <button id="import-clear" class="btn btn-ghost" type="button" hidden data-i18n="importClear">取消选择</button>
           </div>
         </div>
       </section>
@@ -198,15 +198,15 @@
       <section class="card section" aria-labelledby="export-title">
         <div class="section-head">
           <div>
-            <h2 id="export-title">导出备份</h2>
-            <p>备份包含所有分组、固定标签和回收站条目。文件只会下载到你的电脑。</p>
+            <h2 id="export-title" data-i18n="exportTitle">导出备份</h2>
+            <p data-i18n="exportDesc">备份包含所有分组、固定标签和回收站条目。文件只会下载到你的电脑。</p>
           </div>
         </div>
         <div class="section-body">
           <div class="button-row">
             <button id="export-backup" class="btn btn-secondary" type="button">
               <span class="ic" data-icon="download"></span>
-              <span>导出备份</span>
+              <span data-i18n="exportButton">导出备份</span>
             </button>
           </div>
         </div>
@@ -215,8 +215,8 @@
       <section class="card section" aria-labelledby="webdav-title">
         <div class="section-head">
           <div>
-            <h2 id="webdav-title">自动备份</h2>
-            <p>通过 WebDAV 定时推送 GogoTab 备份文件。需要保持 Chrome 运行，且服务器支持 WebDAV 的 PUT 上传。</p>
+            <h2 id="webdav-title" data-i18n="webdavTitle">自动备份</h2>
+            <p data-i18n="webdavDesc">通过 WebDAV 定时推送 GogoTab 备份文件。需要保持 Chrome 运行，且服务器支持 WebDAV 的 PUT 上传。</p>
           </div>
         </div>
         <div class="section-body webdav-body">
@@ -224,15 +224,15 @@
             <label class="webdav-enabled-row" for="webdav-enabled">
               <input id="webdav-enabled" type="checkbox" />
               <span>
-                <strong>启用自动备份</strong>
+                <strong data-i18n="webdavEnable">启用自动备份</strong>
               </span>
             </label>
-            <button id="webdav-edit" class="btn btn-ghost webdav-edit" type="button" hidden>编辑</button>
+            <button id="webdav-edit" class="btn btn-ghost webdav-edit" type="button" hidden data-i18n="webdavEdit">编辑</button>
             <button id="webdav-backup-now" class="btn btn-secondary" type="button" disabled>
               <span class="ic" data-icon="download"></span>
-              <span>立即备份</span>
+              <span data-i18n="webdavBackupNow">立即备份</span>
             </button>
-            <p id="webdav-last-backup" class="webdav-last-backup" aria-live="polite">最近一次备份：尚未备份</p>
+            <p id="webdav-last-backup" class="webdav-last-backup" aria-live="polite" data-i18n="lastBackupNever">最近一次备份：尚未备份</p>
           </div>
           <p id="webdav-last-error" class="webdav-last-error" hidden></p>
         </div>
@@ -243,14 +243,14 @@
     <dialog id="webdav-dialog" class="webdav-dialog" aria-labelledby="webdav-dialog-title">
       <form id="webdav-form" class="webdav-dialog-form" novalidate>
         <div class="webdav-dialog-head">
-          <h2 id="webdav-dialog-title">自动备份设置</h2>
-          <button id="webdav-dialog-close" class="dialog-close" type="button" aria-label="关闭">×</button>
+          <h2 id="webdav-dialog-title" data-i18n="webdavDialogTitle">自动备份设置</h2>
+          <button id="webdav-dialog-close" class="dialog-close" type="button" data-i18n-aria-label="close" aria-label="关闭">×</button>
         </div>
-        <p class="webdav-dialog-desc">填写 WebDAV 目录信息；地址必填，用户名和密码可选。</p>
+        <p class="webdav-dialog-desc" data-i18n="webdavDialogDesc">填写 WebDAV 目录信息；地址必填，用户名和密码可选。</p>
 
         <div class="webdav-dialog-grid">
           <label class="form-field" for="webdav-url">
-            <span class="form-label">地址（必填）</span>
+            <span class="form-label" data-i18n="webdavUrlLabel">地址（必填）</span>
             <input
               id="webdav-url"
               class="text-input"
@@ -262,22 +262,22 @@
             />
           </label>
           <label class="form-field">
-            <span class="form-label">用户名（可选）</span>
+            <span class="form-label" data-i18n="webdavUsernameLabel">用户名（可选）</span>
             <input id="webdav-username" class="text-input" type="text" autocomplete="off" spellcheck="false" />
           </label>
           <div class="form-field">
-            <label class="form-label" for="webdav-password">密码（可选）</label>
+            <label class="form-label" for="webdav-password" data-i18n="webdavPasswordLabel">密码（可选）</label>
             <div class="password-input-wrap">
               <input id="webdav-password" class="text-input password-input" type="password" autocomplete="off" />
-              <button id="webdav-password-toggle" class="password-toggle" type="button" aria-label="显示密码" aria-pressed="false">
+              <button id="webdav-password-toggle" class="password-toggle" type="button" data-i18n-aria-label="showPassword" aria-label="显示密码" aria-pressed="false">
                 <span class="ic" data-icon="eye" aria-hidden="true"></span>
               </button>
             </div>
           </div>
           <label class="form-field" for="webdav-interval">
-            <span class="form-label">备份间隔</span>
+            <span class="form-label" data-i18n="webdavIntervalLabel">备份间隔</span>
             <span class="interval-input-row">
-              <span>每</span>
+              <span data-i18n="every">每</span>
               <input
                 id="webdav-interval"
                 class="text-input interval-number"
@@ -287,9 +287,10 @@
                 step="1"
                 value="24"
                 inputmode="numeric"
+                data-i18n-aria-label="webdavIntervalAria"
                 aria-label="备份间隔小时数"
               />
-              <span>小时</span>
+              <span data-i18n="hours">小时</span>
             </span>
           </label>
         </div>
@@ -297,8 +298,8 @@
         <p id="webdav-dialog-error" class="webdav-dialog-error" role="alert" hidden></p>
 
         <div class="webdav-dialog-actions">
-          <button id="webdav-dialog-cancel" class="btn btn-secondary" type="button">取消</button>
-          <button id="webdav-dialog-save" class="btn btn-primary" type="submit">保存并启用</button>
+          <button id="webdav-dialog-cancel" class="btn btn-secondary" type="button" data-i18n="cancel">取消</button>
+          <button id="webdav-dialog-save" class="btn btn-primary" type="submit" data-i18n="webdavSaveEnable">保存并启用</button>
         </div>
       </form>
     </dialog>

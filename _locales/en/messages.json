@@ -1,0 +1,770 @@
+{
+  "actionDefaultTitle": {
+    "message": "GogoTab: stash current tab"
+  },
+  "actionOpenHome": {
+    "message": "Open home"
+  },
+  "actionStashCurrent": {
+    "message": "Stash current tab"
+  },
+  "actionStashWindow": {
+    "message": "Stash current window"
+  },
+  "actionTitleOpen": {
+    "message": "GogoTab: open dashboard"
+  },
+  "actionTitleStash": {
+    "message": "GogoTab: stash this window"
+  },
+  "actionTitleStashCurrent": {
+    "message": "GogoTab: stash current tab"
+  },
+  "actionTitleStashed": {
+    "message": "GogoTab: stashed tabs ({count})"
+  },
+  "alipay": {
+    "message": "Alipay"
+  },
+  "alipayQrAlt": {
+    "message": "Alipay payment QR code"
+  },
+  "backToList": {
+    "message": "Back to tab list"
+  },
+  "brandHomeAria": {
+    "message": "GogoTab home"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "clearSearch": {
+    "message": "Clear search"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "closeEdit": {
+    "message": "Close editor"
+  },
+  "closeSponsor": {
+    "message": "Close support dialog"
+  },
+  "collapseGroup": {
+    "message": "Collapse group"
+  },
+  "collapsedNote": {
+    "message": "Collapsed · Tabs: {count}"
+  },
+  "commandOpenDashboard": {
+    "message": "Open tab list"
+  },
+  "commandStashWindow": {
+    "message": "Stash all tabs in this window"
+  },
+  "confirmDeleteEntry": {
+    "message": "Permanently delete the selected tabs ({count})? This cannot be undone."
+  },
+  "confirmEmptyTrash": {
+    "message": "Empty the trash? This cannot be undone."
+  },
+  "confirmResetSettings": {
+    "message": "Reset to default settings? Stashed tabs will not be deleted."
+  },
+  "createdAt": {
+    "message": "Created {date}"
+  },
+  "dataDeletedTab": {
+    "message": "Deleted tab"
+  },
+  "dataImportedLinksTitle": {
+    "message": "Imported links"
+  },
+  "dataLegacyTrashTitle": {
+    "message": "Legacy backup trash"
+  },
+  "dataLocalFile": {
+    "message": "Local file"
+  },
+  "dataUntitledGroup": {
+    "message": "Untitled group"
+  },
+  "dataUntitledTab": {
+    "message": "Untitled tab"
+  },
+  "deleteForever": {
+    "message": "Delete permanently; cannot be undone"
+  },
+  "deleteForeverButton": {
+    "message": "Delete permanently"
+  },
+  "deleteGroup": {
+    "message": "Delete group"
+  },
+  "deleteTab": {
+    "message": "Delete this URL"
+  },
+  "deletedForever": {
+    "message": "Deleted permanently"
+  },
+  "dragHint": {
+    "message": "Drag to move or reorder"
+  },
+  "editTabDesc": {
+    "message": "Change the title or URL. Saving updates the list immediately."
+  },
+  "editTabTitle": {
+    "message": "Edit tab"
+  },
+  "editTabTooltip": {
+    "message": "Edit title and URL"
+  },
+  "editUrlInvalid": {
+    "message": "Enter a valid URL (http://, https://, file:// or ftp://)"
+  },
+  "editUrlRequired": {
+    "message": "Enter a URL"
+  },
+  "emptiedTrash": {
+    "message": "Trash emptied — items: {entries} · tabs: {tabs}"
+  },
+  "emptyStateTitle": {
+    "message": "All clear — no tabs stashed yet"
+  },
+  "emptyTrash": {
+    "message": "Empty trash"
+  },
+  "errBackgroundNoResponse": {
+    "message": "The extension background did not respond. Refresh this page and try again."
+  },
+  "errBackgroundUnavailable": {
+    "message": "Cannot connect to the extension background. Reload the extension and try again."
+  },
+  "errBackupMissingGroups": {
+    "message": "The backup file is missing a groups array"
+  },
+  "errBackupNoTabs": {
+    "message": "The backup contains no importable web tabs"
+  },
+  "errCurrentWindowMissing": {
+    "message": "Could not find the current window"
+  },
+  "errEditTabNotFound": {
+    "message": "Tab to edit not found"
+  },
+  "errFileEmpty": {
+    "message": "The file is empty"
+  },
+  "errGroupGone": {
+    "message": "That group no longer exists"
+  },
+  "errGroupNotFound": {
+    "message": "Group not found"
+  },
+  "errInvalidImportPayload": {
+    "message": "The imported data is invalid"
+  },
+  "errInvalidUrl": {
+    "message": "Enter a valid URL (http://, https://, file:// or ftp://)"
+  },
+  "errJsonParse": {
+    "message": "Could not parse JSON: {detail}"
+  },
+  "errLandingTabMissing": {
+    "message": "Could not find a tab to show the list"
+  },
+  "errLegacyMissingItems": {
+    "message": "This is not a valid legacy local backup (missing items array)"
+  },
+  "errLegacyMissingRoot": {
+    "message": "This is not a valid legacy local backup (missing root node)"
+  },
+  "errMoveGroupNotFound": {
+    "message": "Group to move not found"
+  },
+  "errMoveTabNotFound": {
+    "message": "Tab to move not found"
+  },
+  "errNoUrlsInText": {
+    "message": "No importable URLs were found in the text"
+  },
+  "errOpenWindow": {
+    "message": "Could not open a new window: {detail}"
+  },
+  "errOperationFailed": {
+    "message": "Something went wrong"
+  },
+  "errTabGone": {
+    "message": "That tab is no longer in the list"
+  },
+  "errTabNotFound": {
+    "message": "Tab not found"
+  },
+  "errTrashEntryNotFound": {
+    "message": "Trash item not found"
+  },
+  "errUnknownBackup": {
+    "message": "Unrecognized backup format"
+  },
+  "errUnknownJsonBackup": {
+    "message": "Unrecognized JSON backup (expected a GogoTab or legacy local backup)"
+  },
+  "errUnknownOperation": {
+    "message": "Unknown operation: {type}"
+  },
+  "errUrlNotRestorable": {
+    "message": "This URL cannot be restored by the extension"
+  },
+  "errWebdavAuthStatus": {
+    "message": "WebDAV authentication failed; check the username and password (HTTP {status}{detail})"
+  },
+  "errWebdavConnect": {
+    "message": "Could not connect to the WebDAV server: {detail}"
+  },
+  "errWebdavCredentialsInUrl": {
+    "message": "Do not put the username and password in the URL; use the username and password fields instead"
+  },
+  "errWebdavMissingUrl": {
+    "message": "Enter a WebDAV URL"
+  },
+  "errWebdavMissingUrlConfig": {
+    "message": "Enter a WebDAV URL first"
+  },
+  "errWebdavNotFoundStatus": {
+    "message": "WebDAV URL not found (HTTP {status}{detail})"
+  },
+  "errWebdavPermissionMissing": {
+    "message": "Permission to access this WebDAV URL has not been granted. Save the settings again and allow access."
+  },
+  "errWebdavProtocol": {
+    "message": "The WebDAV URL must start with http:// or https://"
+  },
+  "errWebdavQuery": {
+    "message": "The WebDAV URL must not contain ? or # parameters; enter the folder URL"
+  },
+  "errWebdavRemoteDirStatus": {
+    "message": "WebDAV remote folder does not exist (HTTP {status}{detail})"
+  },
+  "errWebdavUploadFailedStatus": {
+    "message": "WebDAV upload failed (HTTP {status}{detail})"
+  },
+  "errWebdavUrlFormat": {
+    "message": "The WebDAV URL is not valid"
+  },
+  "every": {
+    "message": "Every"
+  },
+  "expandGroup": {
+    "message": "Expand group"
+  },
+  "exportButton": {
+    "message": "Export backup"
+  },
+  "exportDesc": {
+    "message": "The backup includes all groups, pinned/locked state, and trash items. It is downloaded only to your computer."
+  },
+  "exportTitle": {
+    "message": "Export backup"
+  },
+  "exportedBackup": {
+    "message": "Backup exported — groups: {groups}, tabs: {tabs}"
+  },
+  "extDescription": {
+    "message": "Stash tabs to free memory. Organize them into groups, pin and lock items, search, recover deleted items, import and export backups, and optionally back up to WebDAV."
+  },
+  "fieldTitle": {
+    "message": "Title"
+  },
+  "fieldUrl": {
+    "message": "URL"
+  },
+  "groupCreated": {
+    "message": "Group created"
+  },
+  "groupNameAria": {
+    "message": "Group name"
+  },
+  "groupNamePlaceholder": {
+    "message": "Name this group"
+  },
+  "groupsAria": {
+    "message": "Stashed tab groups"
+  },
+  "hidePassword": {
+    "message": "Hide password"
+  },
+  "hours": {
+    "message": "hours"
+  },
+  "importAddedTrash": {
+    "message": ", trash items added: {entries}"
+  },
+  "importBackup": {
+    "message": "Import backup"
+  },
+  "importClear": {
+    "message": "Clear selection"
+  },
+  "importConfirm": {
+    "message": "Import"
+  },
+  "importConfirmReplace": {
+    "message": "Replacing the current list will clear all groups and trash. Continue?"
+  },
+  "importDesc": {
+    "message": "Import tabs you saved earlier, or restore your own GogoTab backup."
+  },
+  "importFileTooLarge": {
+    "message": "The file is larger than 25 MB. Make sure you selected a tab backup, not another file."
+  },
+  "importHintHtml": {
+    "message": "Supported: GogoTab backup JSON, legacy local backup JSON (with <code>items</code> and <code>root</code>), tab JSON with a <code>groups</code> array, and .txt files with one URL per line."
+  },
+  "importMergeDesc": {
+    "message": "Keep the existing list and skip URLs that are already there."
+  },
+  "importMergeTitle": {
+    "message": "Merge"
+  },
+  "importMerged": {
+    "message": "Merged — added groups: {groups}, tabs: {tabs}"
+  },
+  "importNothingNew": {
+    "message": ". No groups were added; these tabs may already be in the list."
+  },
+  "importReadFailed": {
+    "message": "Could not read the file: {detail}"
+  },
+  "importReplaceDesc": {
+    "message": "Clear current groups and trash before importing. Settings are kept."
+  },
+  "importReplaceTitle": {
+    "message": "Replace current list"
+  },
+  "importReplaced": {
+    "message": "Replaced the list and imported — groups: {groups}, tabs: {tabs}"
+  },
+  "importSkippedDuplicates": {
+    "message": ", existing URLs skipped: {count}"
+  },
+  "importStepFile": {
+    "message": "Choose a backup file"
+  },
+  "importStepMode": {
+    "message": "Choose import mode"
+  },
+  "importTitle": {
+    "message": "Import backup"
+  },
+  "lastBackupAt": {
+    "message": "Last backup: {time}"
+  },
+  "lastBackupFailed": {
+    "message": "Last backup failed: {detail}"
+  },
+  "lastBackupNever": {
+    "message": "Last backup: never"
+  },
+  "loadDataFailed": {
+    "message": "Failed to load data: {detail}. Try closing and reopening this page."
+  },
+  "loadSettingsFailed": {
+    "message": "Failed to load settings: {detail}. Refresh this page and try again."
+  },
+  "loadingData": {
+    "message": "Loading local data…"
+  },
+  "lockGroup": {
+    "message": "Lock group"
+  },
+  "locked": {
+    "message": "Locked"
+  },
+  "lockedToast": {
+    "message": "Locked: items remain in the list after restoring this group"
+  },
+  "maxHundred": {
+    "message": "Keeps the latest 100 items"
+  },
+  "menuStashOtherWindows": {
+    "message": "Stash all tabs in other windows"
+  },
+  "menuStashTab": {
+    "message": "Stash current tab"
+  },
+  "menuStashWindow": {
+    "message": "Stash all tabs in this window"
+  },
+  "movedTabToTrash": {
+    "message": "Moved tab to Trash"
+  },
+  "movedTabsToTrash": {
+    "message": "Moved tabs to Trash: {count}"
+  },
+  "noRestorableTabs": {
+    "message": "This group has no restorable tabs"
+  },
+  "noResultsDefault": {
+    "message": "Try a shorter keyword or check the URL."
+  },
+  "noResultsQuery": {
+    "message": "No stashed tab has a title, URL, or group name containing “{query}”."
+  },
+  "noResultsTitle": {
+    "message": "No matching tabs"
+  },
+  "optionsAria": {
+    "message": "Settings, import and export"
+  },
+  "optionsStats": {
+    "message": "Current list: groups {groups} · tabs {tabs}; Trash: items {entries} · tabs {trashTabs}"
+  },
+  "overviewEmpty": {
+    "message": "No tabs stashed yet."
+  },
+  "overviewStats": {
+    "message": "Groups: {groups} · Tabs: {tabs} · Click a title to restore; drag to organize"
+  },
+  "pageTitleDashboard": {
+    "message": "GogoTab Tab Stash"
+  },
+  "pageTitleDashboardCount": {
+    "message": "GogoTab · Tabs ({count})"
+  },
+  "pageTitleOptions": {
+    "message": "GogoTab Settings"
+  },
+  "pinTab": {
+    "message": "Pin this URL"
+  },
+  "pinnedCount": {
+    "message": "Pinned: {count}"
+  },
+  "pinnedToast": {
+    "message": "Pinned: remains in the list after restoring"
+  },
+  "prefsDesc": {
+    "message": "Changes are saved immediately."
+  },
+  "prefsTitle": {
+    "message": "Preferences"
+  },
+  "previewMoreGroups": {
+    "message": "… and {count} more"
+  },
+  "previewNoGroups": {
+    "message": "No groups to add to the list"
+  },
+  "previewSkipped": {
+    "message": "Skipped non-restorable URLs: {count}. These include browser pages, extension pages, or malformed URLs."
+  },
+  "previewSummary": {
+    "message": "Groups: {groups} · Tabs: {tabs}"
+  },
+  "previewTrashSummary": {
+    "message": " · Trash: items {entries} / tabs {tabs}"
+  },
+  "renameGroupTitle": {
+    "message": "Click to rename this group"
+  },
+  "resetButton": {
+    "message": "Reset defaults"
+  },
+  "resetDesc": {
+    "message": "Resets the preferences above only; stashed tabs are not deleted."
+  },
+  "resetDoneToast": {
+    "message": "Settings reset to defaults"
+  },
+  "resetTitle": {
+    "message": "Reset to defaults"
+  },
+  "restore": {
+    "message": "Restore"
+  },
+  "restoreGroup": {
+    "message": "Restore group"
+  },
+  "restoreToList": {
+    "message": "Restore to list"
+  },
+  "restoredCount": {
+    "message": "Restored tabs: {count}"
+  },
+  "restoredGroupCleared": {
+    "message": "Tab restored; this group is now empty"
+  },
+  "restoredKeptSuffix": {
+    "message": "; kept pinned or locked items: {count}"
+  },
+  "restoredLocked": {
+    "message": "Tab restored; the group is locked, so the item remains in the list"
+  },
+  "restoredPinned": {
+    "message": "Tab restored; pinned items remain in the list"
+  },
+  "restoredTab": {
+    "message": "Tab restored"
+  },
+  "restoredToList": {
+    "message": "Restored to list · Tabs: {count}"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "savedToast": {
+    "message": "Saved"
+  },
+  "searchAria": {
+    "message": "Search stashed tabs"
+  },
+  "searchMatch": {
+    "message": "Search “{query}”: matches {tabs}, groups {groups}"
+  },
+  "searchNoMatch": {
+    "message": "Search “{query}”: no matches"
+  },
+  "searchPlaceholder": {
+    "message": "Search titles or URLs…"
+  },
+  "setBackgroundDesc": {
+    "message": "Keeps you on the list page so you can restore several tabs in a row."
+  },
+  "setBackgroundTitle": {
+    "message": "Open restored tabs in the background"
+  },
+  "setDedupeDesc": {
+    "message": "Don't add a URL again if it's already in the list."
+  },
+  "setDedupeTitle": {
+    "message": "Skip duplicate URLs when stashing"
+  },
+  "setIconActionDesc": {
+    "message": "Stash just the current tab by default, or stash the whole window / open the list."
+  },
+  "setIconActionTitle": {
+    "message": "When clicking the toolbar icon"
+  },
+  "setNewWindowDesc": {
+    "message": "When off, groups open in the current window."
+  },
+  "setNewWindowTitle": {
+    "message": "Open restored groups in a new window"
+  },
+  "setSkipPinnedDesc": {
+    "message": "Pinned browser tabs stay where they are and aren't stashed."
+  },
+  "setSkipPinnedTitle": {
+    "message": "Skip pinned tabs when stashing"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "shortcutOpenPage": {
+    "message": "Open this page"
+  },
+  "shortcutStashWindow": {
+    "message": "Stash this window"
+  },
+  "shortcuts": {
+    "message": "Shortcuts"
+  },
+  "showPassword": {
+    "message": "Show password"
+  },
+  "sourceGogoTabBackup": {
+    "message": "GogoTab backup"
+  },
+  "sourceGogoTabLegacyBackup": {
+    "message": "GogoTab backup (legacy)"
+  },
+  "sourceGroupsJson": {
+    "message": "Groups JSON"
+  },
+  "sourceJsonBackup": {
+    "message": "JSON backup"
+  },
+  "sourceLegacyLocalBackup": {
+    "message": "Legacy local backup"
+  },
+  "sourceRepo": {
+    "message": "GogoTab source repository"
+  },
+  "sourceUrlText": {
+    "message": "URL text"
+  },
+  "sponsor": {
+    "message": "Sponsor"
+  },
+  "sponsorSub": {
+    "message": "If this extension is useful to you, consider buying the author a coffee."
+  },
+  "sponsorTitle": {
+    "message": "Support GogoTab"
+  },
+  "tabUpdated": {
+    "message": "Tab updated"
+  },
+  "tabsCount": {
+    "message": "Tabs: {count}"
+  },
+  "titlePlaceholder": {
+    "message": "Leave empty to use the site domain"
+  },
+  "trash": {
+    "message": "Trash"
+  },
+  "trashCloseAria": {
+    "message": "Close trash"
+  },
+  "trashCount": {
+    "message": "Items: {count} · keeps the latest 100"
+  },
+  "trashDialogDesc": {
+    "message": "Deleted groups and tabs are kept here and can be restored to the list. Emptying the trash or permanently deleting items cannot be undone."
+  },
+  "trashEmptyDesc": {
+    "message": "Deleted groups and tabs will appear here and can be restored anytime."
+  },
+  "trashEmptyTitle": {
+    "message": "Trash is empty"
+  },
+  "trashGroupSuffix": {
+    "message": " · Group"
+  },
+  "trashMeta": {
+    "message": "Tabs: {count} · Deleted {date}"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "undoDelete": {
+    "message": "Deletion undone"
+  },
+  "unlockGroup": {
+    "message": "Unlock group"
+  },
+  "unlockedToast": {
+    "message": "Unlocked: items are removed from the list after restoring this group"
+  },
+  "unpinTab": {
+    "message": "Unpin this URL"
+  },
+  "unpinnedToast": {
+    "message": "Unpinned"
+  },
+  "urlDisplayDesc": {
+    "message": "Choose how URLs appear under tab titles in the list."
+  },
+  "urlDisplayTitle": {
+    "message": "URL display"
+  },
+  "urlDomain": {
+    "message": "Domain only"
+  },
+  "urlDomainTitle": {
+    "message": "Show only the domain"
+  },
+  "urlFull": {
+    "message": "Full"
+  },
+  "urlFullTitle": {
+    "message": "Show the full URL, wrapping as needed"
+  },
+  "urlNone": {
+    "message": "None"
+  },
+  "urlNoneTitle": {
+    "message": "Show only the title"
+  },
+  "urlTruncated": {
+    "message": "Shortened"
+  },
+  "urlTruncatedTitle": {
+    "message": "Shorten long URLs"
+  },
+  "versionCommit": {
+    "message": "View the commit for version {version} ({commit})"
+  },
+  "viewGithubAria": {
+    "message": "Open the GogoTab repository on GitHub (new tab)"
+  },
+  "webdavBackedUp": {
+    "message": "Backed up to WebDAV: {fileName}"
+  },
+  "webdavBackupNow": {
+    "message": "Back up now"
+  },
+  "webdavConfigReadFailed": {
+    "message": "Could not read WebDAV settings: {detail}"
+  },
+  "webdavDesc": {
+    "message": "Periodically upload GogoTab backups over WebDAV. Chrome must be running and the server must support WebDAV PUT."
+  },
+  "webdavDialogDesc": {
+    "message": "Enter your WebDAV folder details. URL is required; username and password are optional."
+  },
+  "webdavDialogEdit": {
+    "message": "Automatic backup settings"
+  },
+  "webdavDialogEnable": {
+    "message": "Enable automatic backup"
+  },
+  "webdavDialogTitle": {
+    "message": "Automatic backup settings"
+  },
+  "webdavDisabledToast": {
+    "message": "Automatic backup turned off"
+  },
+  "webdavEdit": {
+    "message": "Edit"
+  },
+  "webdavEnable": {
+    "message": "Enable automatic backup"
+  },
+  "webdavEnabledToast": {
+    "message": "Automatic backup enabled"
+  },
+  "webdavIntervalAria": {
+    "message": "Backup interval in hours"
+  },
+  "webdavIntervalInvalid": {
+    "message": "Enter a whole number of hours between {min} and {max}."
+  },
+  "webdavIntervalLabel": {
+    "message": "Backup interval"
+  },
+  "webdavPasswordLabel": {
+    "message": "Password (optional)"
+  },
+  "webdavPermissionDenied": {
+    "message": "Access to this WebDAV URL was not granted. Settings were not saved."
+  },
+  "webdavSaveChanges": {
+    "message": "Save changes"
+  },
+  "webdavSaveEnable": {
+    "message": "Save and enable"
+  },
+  "webdavSavedToast": {
+    "message": "WebDAV settings saved"
+  },
+  "webdavTitle": {
+    "message": "Automatic backup"
+  },
+  "webdavUrlLabel": {
+    "message": "URL (required)"
+  },
+  "webdavUrlRequired": {
+    "message": "URL is required. Enter a WebDAV URL."
+  },
+  "webdavUsernameLabel": {
+    "message": "Username (optional)"
+  },
+  "wechat": {
+    "message": "WeChat"
+  },
+  "wechatQrAlt": {
+    "message": "WeChat payment QR code"
+  }
+}
