@@ -270,7 +270,7 @@
     "message": "Backup exported — groups: {groups}, tabs: {tabs}"
   },
   "extDescription": {
-    "message": "Stash tabs to free memory. Organize them into groups, pin and lock items, search, recover deleted items, import and export backups, and optionally back up to WebDAV."
+    "message": "Stash tabs to free memory, organize groups, search, recover deleted tabs, import/export, and back up to WebDAV."
   },
   "fieldTitle": {
     "message": "Title"

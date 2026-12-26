@@ -33,6 +33,8 @@ test('Chinese and English locale catalogs have matching messages and placeholder
     const tokens = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
     assert.deepEqual(tokens(enMessage), tokens(zhMessage), `${key} placeholder mismatch`);
   }
+  assert.ok([...zh.extDescription.message].length <= 132, 'zh_CN manifest description exceeds Chrome limit');
+  assert.ok([...en.extDescription.message].length <= 132, 'en manifest description exceeds Chrome limit');
 });
 
 test('every localized manifest, HTML and JavaScript key exists in both catalogs', () => {
