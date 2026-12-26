@@ -6,6 +6,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { utc8DateStamp } from './release-date.mjs';
+import { stageRuntimeExtension } from './release-package.mjs';
 import {
   buildReleaseTag,
   compareReleaseVersions,
@@ -111,26 +112,25 @@ const notes = [
   '',
   '### 下载与安装',
   '',
-  '下载附件 `GogoTab.zip`，解压后在 Chrome 打开 `chrome://extensions`，开启开发者模式，点击“加载已解压的扩展程序”，选择解压后的 `GogoTab/` 目录。',
+  '下载 `GogoTab.zip`：解压后在 Chrome 打开 `chrome://extensions`，开启开发者模式，点击“加载已解压的扩展程序”，选择解压后的 `GogoTab/` 目录。',
+  '',
+  '如果 Release 同时提供 `GogoTab.crx`，也可以直接拖入 `chrome://extensions` 安装；这是自行签名的安装包，如果 Chrome 拒绝安装，请改用 ZIP。',
   ''
 ];
 if (commitSubject) notes.push('### 本次提交', '', commitSubject, '');
 writeFileSync(notesPath, `${notes.join('\n')}\n`);
 
-// 5. Package the whole source tree (including docs/tests) under GogoTab/.
+// 5. Package only extension runtime files under GogoTab/.
+const { stageRoot, extensionDir } = stageRuntimeExtension(root);
 const assetPath = process.env.RELEASE_ZIP_PATH
   || path.resolve(root, '..', 'GogoTab.zip');
+const crxPath = process.env.RELEASE_CRX_PATH
+  || path.resolve(root, '..', 'GogoTab.crx');
 rmSync(assetPath, { force: true });
-const folder = path.basename(root);
-const zip = spawnSync('zip', [
-  '-rq',
-  assetPath,
-  folder,
-  '-x',
-  `${folder}/.git/*`,
-  '*.DS_Store',
-  `${folder}/GogoTab.zip`
-], { cwd: path.dirname(root), stdio: 'inherit' });
+const zip = spawnSync('zip', ['-rq', assetPath, 'GogoTab'], {
+  cwd: stageRoot,
+  stdio: 'inherit'
+});
 if (zip.error) throw zip.error;
 if (zip.status !== 0) throw new Error(`zip 打包失败（退出码 ${zip.status}）`);
 if (!existsSync(assetPath)) throw new Error('zip 打包后找不到产物');
@@ -144,6 +144,8 @@ const outputs = {
   commit_url: commitUrl,
   release_url: releaseUrl,
   asset_path: assetPath,
+  crx_path: crxPath,
+  extension_dir: extensionDir,
   notes_path: notesPath
 };
 if (process.env.GITHUB_OUTPUT) {
