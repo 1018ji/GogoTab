@@ -6,11 +6,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const locales = ['en', 'zh-CN'];
+const locales = ['en', 'zh-CN', 'zh-TW', 'ja', 'de', 'ko'];
 const messages = {};
 
 for (const locale of locales) {
-  const folder = locale === 'zh-CN' ? 'zh_CN' : locale;
+  const folder = locale.replace('-', '_');
   const catalog = JSON.parse(readFileSync(path.join(root, '_locales', folder, 'messages.json'), 'utf8'));
   const flat = {};
   for (const key of Object.keys(catalog).sort()) flat[key] = catalog[key].message;

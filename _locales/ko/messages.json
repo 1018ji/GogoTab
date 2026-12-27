@@ -1,0 +1,779 @@
+{
+  "actionDefaultTitle": {
+    "message": "GogoTab: 현재 탭 보관"
+  },
+  "actionOpenHome": {
+    "message": "홈 열기"
+  },
+  "actionStashCurrent": {
+    "message": "현재 탭 보관"
+  },
+  "actionStashWindow": {
+    "message": "현재 창 보관"
+  },
+  "actionTitleOpen": {
+    "message": "GogoTab: 홈 열기"
+  },
+  "actionTitleStash": {
+    "message": "GogoTab: 이 창 보관"
+  },
+  "actionTitleStashCurrent": {
+    "message": "GogoTab: 현재 탭 보관"
+  },
+  "actionTitleStashed": {
+    "message": "GogoTab: 탭 {count}개 보관됨"
+  },
+  "alipay": {
+    "message": "Alipay"
+  },
+  "alipayQrAlt": {
+    "message": "Alipay 결제 QR 코드"
+  },
+  "backToList": {
+    "message": "탭 목록으로 돌아가기"
+  },
+  "brandHomeAria": {
+    "message": "GogoTab 홈"
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "clearSearch": {
+    "message": "검색 지우기"
+  },
+  "close": {
+    "message": "닫기"
+  },
+  "closeEdit": {
+    "message": "편집 닫기"
+  },
+  "closeSponsor": {
+    "message": "후원 창 닫기"
+  },
+  "collapseGroup": {
+    "message": "그룹 접기"
+  },
+  "collapsedNote": {
+    "message": "접힘 · 탭: {count}개"
+  },
+  "commandOpenDashboard": {
+    "message": "탭 목록 열기"
+  },
+  "commandStashWindow": {
+    "message": "현재 창의 모든 탭 보관"
+  },
+  "confirmDeleteEntry": {
+    "message": "선택한 탭 {count}개를 영구 삭제할까요? 이 작업은 되돌릴 수 없습니다."
+  },
+  "confirmEmptyTrash": {
+    "message": "휴지통을 비울까요? 이 작업은 되돌릴 수 없습니다."
+  },
+  "confirmResetSettings": {
+    "message": "설정을 기본값으로 되돌릴까요? 보관한 탭은 삭제되지 않습니다."
+  },
+  "createdAt": {
+    "message": "생성: {date}"
+  },
+  "dataDeletedTab": {
+    "message": "삭제된 탭"
+  },
+  "dataImportedLinksTitle": {
+    "message": "가져온 링크"
+  },
+  "dataLegacyTrashTitle": {
+    "message": "이전 백업 휴지통"
+  },
+  "dataLocalFile": {
+    "message": "로컬 파일"
+  },
+  "dataUntitledGroup": {
+    "message": "제목 없는 그룹"
+  },
+  "dataUntitledTab": {
+    "message": "제목 없는 탭"
+  },
+  "deleteForever": {
+    "message": "영구 삭제, 되돌릴 수 없음"
+  },
+  "deleteForeverButton": {
+    "message": "영구 삭제"
+  },
+  "deleteGroup": {
+    "message": "그룹 삭제"
+  },
+  "deleteTab": {
+    "message": "이 URL 삭제"
+  },
+  "deletedForever": {
+    "message": "영구 삭제했습니다"
+  },
+  "dragHint": {
+    "message": "드래그하여 이동하거나 정렬"
+  },
+  "editTabDesc": {
+    "message": "제목이나 URL을 변경합니다. 저장하면 목록이 즉시 업데이트됩니다."
+  },
+  "editTabTitle": {
+    "message": "탭 편집"
+  },
+  "editTabTooltip": {
+    "message": "제목과 URL 편집"
+  },
+  "editUrlInvalid": {
+    "message": "유효한 URL(http://, https://, file://, ftp://)을 입력하세요"
+  },
+  "editUrlRequired": {
+    "message": "URL을 입력하세요"
+  },
+  "emptiedTrash": {
+    "message": "휴지통을 비웠습니다 — 항목 {entries}개 · 탭 {tabs}개"
+  },
+  "emptyStateTitle": {
+    "message": "보관한 탭이 없습니다"
+  },
+  "emptyTrash": {
+    "message": "휴지통 비우기"
+  },
+  "errBackgroundNoResponse": {
+    "message": "확장 프로그램 백그라운드가 응답하지 않습니다. 이 페이지를 새로 고침한 후 다시 시도하세요."
+  },
+  "errBackgroundUnavailable": {
+    "message": "확장 프로그램 백그라운드에 연결할 수 없습니다. 확장 프로그램을 다시 로드한 후 시도하세요."
+  },
+  "errBackupMissingGroups": {
+    "message": "백업 파일에 groups 배열이 없습니다"
+  },
+  "errBackupNoTabs": {
+    "message": "백업에 가져올 수 있는 웹 탭이 없습니다"
+  },
+  "errCurrentWindowMissing": {
+    "message": "현재 창을 찾을 수 없습니다"
+  },
+  "errEditTabNotFound": {
+    "message": "편집할 탭을 찾을 수 없습니다"
+  },
+  "errFileEmpty": {
+    "message": "파일이 비어 있습니다"
+  },
+  "errGroupGone": {
+    "message": "이 그룹은 더 이상 존재하지 않습니다"
+  },
+  "errGroupNotFound": {
+    "message": "그룹을 찾을 수 없습니다"
+  },
+  "errInvalidImportPayload": {
+    "message": "가져온 데이터가 올바르지 않습니다"
+  },
+  "errInvalidUrl": {
+    "message": "유효한 URL(http://, https://, file://, ftp://)을 입력하세요"
+  },
+  "errJsonParse": {
+    "message": "JSON 구문을 분석하지 못했습니다: {detail}"
+  },
+  "errLandingTabMissing": {
+    "message": "목록을 표시할 탭을 찾을 수 없습니다"
+  },
+  "errLegacyMissingItems": {
+    "message": "올바른 이전 로컬 백업이 아닙니다(items 배열 없음)"
+  },
+  "errLegacyMissingRoot": {
+    "message": "올바른 이전 로컬 백업이 아닙니다(root 노드 없음)"
+  },
+  "errMoveGroupNotFound": {
+    "message": "이동할 그룹을 찾을 수 없습니다"
+  },
+  "errMoveTabNotFound": {
+    "message": "이동할 탭을 찾을 수 없습니다"
+  },
+  "errNoUrlsInText": {
+    "message": "텍스트에서 가져올 URL을 찾지 못했습니다"
+  },
+  "errOpenWindow": {
+    "message": "새 창을 열지 못했습니다: {detail}"
+  },
+  "errOperationFailed": {
+    "message": "작업에 실패했습니다"
+  },
+  "errTabGone": {
+    "message": "이 탭은 더 이상 목록에 없습니다"
+  },
+  "errTabNotFound": {
+    "message": "탭을 찾을 수 없습니다"
+  },
+  "errTrashEntryNotFound": {
+    "message": "휴지통 항목을 찾을 수 없습니다"
+  },
+  "errUnknownBackup": {
+    "message": "백업 형식을 인식할 수 없습니다"
+  },
+  "errUnknownJsonBackup": {
+    "message": "JSON 백업 형식을 인식할 수 없습니다(GogoTab 또는 이전 로컬 백업 필요)"
+  },
+  "errUnknownOperation": {
+    "message": "알 수 없는 작업: {type}"
+  },
+  "errUrlNotRestorable": {
+    "message": "이 URL은 확장 프로그램에서 복원할 수 없습니다"
+  },
+  "errWebdavAuthStatus": {
+    "message": "WebDAV 인증 실패; 사용자 이름과 비밀번호를 확인하세요(HTTP {status}{detail})"
+  },
+  "errWebdavConnect": {
+    "message": "WebDAV 서버에 연결할 수 없습니다: {detail}"
+  },
+  "errWebdavCredentialsInUrl": {
+    "message": "URL에 사용자 이름과 비밀번호를 넣지 말고 각각의 입력란에 입력하세요"
+  },
+  "errWebdavMissingUrl": {
+    "message": "WebDAV URL을 입력하세요"
+  },
+  "errWebdavMissingUrlConfig": {
+    "message": "먼저 WebDAV URL을 입력하세요"
+  },
+  "errWebdavNotFoundStatus": {
+    "message": "WebDAV URL을 찾을 수 없습니다(HTTP {status}{detail})"
+  },
+  "errWebdavPermissionMissing": {
+    "message": "이 WebDAV URL에 대한 접근이 허용되지 않았습니다. 설정 페이지에서 다시 저장하고 접근을 허용하세요"
+  },
+  "errWebdavProtocol": {
+    "message": "WebDAV URL은 http:// 또는 https://로 시작해야 합니다"
+  },
+  "errWebdavQuery": {
+    "message": "WebDAV URL에 ? 또는 # 매개변수를 넣지 말고 폴더 URL을 입력하세요"
+  },
+  "errWebdavRemoteDirStatus": {
+    "message": "WebDAV 원격 폴더가 없습니다(HTTP {status}{detail})"
+  },
+  "errWebdavUploadFailedStatus": {
+    "message": "WebDAV 업로드 실패(HTTP {status}{detail})"
+  },
+  "errWebdavUrlFormat": {
+    "message": "WebDAV URL 형식이 올바르지 않습니다"
+  },
+  "every": {
+    "message": "매"
+  },
+  "expandGroup": {
+    "message": "그룹 펼치기"
+  },
+  "exportButton": {
+    "message": "백업 내보내기"
+  },
+  "exportDesc": {
+    "message": "백업에는 모든 그룹, 고정 및 잠금 상태, 휴지통 항목이 포함됩니다. 파일은 이 컴퓨터에만 다운로드됩니다."
+  },
+  "exportTitle": {
+    "message": "백업 내보내기"
+  },
+  "exportedBackup": {
+    "message": "백업 내보내기 완료 — 그룹 {groups}개 · 탭 {tabs}개"
+  },
+  "extDescription": {
+    "message": "클릭 한 번으로 탭을 보관해 메모리를 절약하세요. 그룹 정리, 검색, 고정·잠금, 휴지통, 백업 가져오기·내보내기, WebDAV 자동 백업을 지원합니다."
+  },
+  "fieldTitle": {
+    "message": "제목"
+  },
+  "fieldUrl": {
+    "message": "URL"
+  },
+  "groupCreated": {
+    "message": "새 그룹을 만들었습니다"
+  },
+  "groupNameAria": {
+    "message": "그룹 이름"
+  },
+  "groupNamePlaceholder": {
+    "message": "그룹 이름을 입력하세요"
+  },
+  "groupsAria": {
+    "message": "보관한 탭 그룹"
+  },
+  "hidePassword": {
+    "message": "비밀번호 숨기기"
+  },
+  "hours": {
+    "message": "시간"
+  },
+  "importAddedTrash": {
+    "message": ", 휴지통에 {entries}개 추가"
+  },
+  "importBackup": {
+    "message": "백업 가져오기"
+  },
+  "importClear": {
+    "message": "선택 해제"
+  },
+  "importConfirm": {
+    "message": "가져오기"
+  },
+  "importConfirmReplace": {
+    "message": "현재 목록을 교체하면 모든 그룹과 휴지통이 비워집니다. 계속할까요?"
+  },
+  "importDesc": {
+    "message": "이전에 저장한 탭을 GogoTab으로 가져오거나 GogoTab 백업을 복원하세요."
+  },
+  "importFileTooLarge": {
+    "message": "파일이 25MB를 넘습니다. 다른 파일이 아닌 탭 백업을 선택하세요."
+  },
+  "importHintHtml": {
+    "message": "지원 형식: GogoTab 백업 JSON, 이전 로컬 백업 JSON(<code>items</code> 및 <code>root</code> 포함), <code>groups</code> 배열이 있는 탭 JSON, 한 줄에 URL 하나씩 있는 .txt 파일."
+  },
+  "importMergeDesc": {
+    "message": "기존 목록을 유지하고 이미 있는 URL은 건너뜁니다."
+  },
+  "importMergeTitle": {
+    "message": "병합"
+  },
+  "importMerged": {
+    "message": "병합 완료 — 그룹 {groups}개, 탭 {tabs}개 추가"
+  },
+  "importNothingNew": {
+    "message": ". 추가된 그룹이 없습니다. 이미 목록에 있는 탭일 수 있습니다."
+  },
+  "importReadFailed": {
+    "message": "파일을 읽지 못했습니다: {detail}"
+  },
+  "importReplaceDesc": {
+    "message": "가져오기 전에 현재 그룹과 휴지통을 비웁니다. 설정은 유지됩니다."
+  },
+  "importReplaceTitle": {
+    "message": "현재 목록 교체"
+  },
+  "importReplaced": {
+    "message": "목록을 교체하고 가져왔습니다 — 그룹 {groups}개 · 탭 {tabs}개"
+  },
+  "importSkippedDuplicates": {
+    "message": ", 기존 URL {count}개 건너뜀"
+  },
+  "importStepFile": {
+    "message": "백업 파일 선택"
+  },
+  "importStepMode": {
+    "message": "가져오기 방식 선택"
+  },
+  "importTitle": {
+    "message": "백업 가져오기"
+  },
+  "languageAuto": {
+    "message": "자동(브라우저 따름)"
+  },
+  "languageDesc": {
+    "message": "기본값은 브라우저 언어를 따르며, 일치하는 언어가 없으면 영어를 사용합니다."
+  },
+  "languageTitle": {
+    "message": "인터페이스 언어"
+  },
+  "lastBackupAt": {
+    "message": "마지막 백업: {time}"
+  },
+  "lastBackupFailed": {
+    "message": "마지막 백업 실패: {detail}"
+  },
+  "lastBackupNever": {
+    "message": "마지막 백업: 없음"
+  },
+  "loadDataFailed": {
+    "message": "데이터를 불러오지 못했습니다: {detail}. 이 페이지를 닫고 다시 열어 보세요."
+  },
+  "loadSettingsFailed": {
+    "message": "설정을 불러오지 못했습니다: {detail}. 페이지를 새로 고침해 보세요."
+  },
+  "loadingData": {
+    "message": "로컬 데이터를 불러오는 중…"
+  },
+  "lockGroup": {
+    "message": "그룹 잠금"
+  },
+  "locked": {
+    "message": "잠김"
+  },
+  "lockedToast": {
+    "message": "잠김: 이 그룹을 복원해도 항목이 목록에 남습니다"
+  },
+  "maxHundred": {
+    "message": "최근 100개까지 보관"
+  },
+  "menuStashOtherWindows": {
+    "message": "다른 창의 모든 탭 보관"
+  },
+  "menuStashTab": {
+    "message": "현재 탭 보관"
+  },
+  "menuStashWindow": {
+    "message": "이 창의 모든 탭 보관"
+  },
+  "movedTabToTrash": {
+    "message": "탭을 휴지통으로 이동했습니다"
+  },
+  "movedTabsToTrash": {
+    "message": "탭을 휴지통으로 이동했습니다: {count}개"
+  },
+  "noRestorableTabs": {
+    "message": "이 그룹에 복원할 수 있는 탭이 없습니다"
+  },
+  "noResultsDefault": {
+    "message": "더 짧은 검색어를 입력하거나 URL을 확인해 보세요."
+  },
+  "noResultsQuery": {
+    "message": "제목·URL·그룹 이름에서 “{query}”와 일치하는 보관 탭이 없습니다."
+  },
+  "noResultsTitle": {
+    "message": "일치하는 탭이 없습니다"
+  },
+  "optionsAria": {
+    "message": "설정, 가져오기 및 내보내기"
+  },
+  "optionsStats": {
+    "message": "현재 목록: 그룹 {groups}개 · 탭 {tabs}개; 휴지통: 항목 {entries}개 · 탭 {trashTabs}개"
+  },
+  "overviewEmpty": {
+    "message": "아직 보관한 탭이 없습니다."
+  },
+  "overviewStats": {
+    "message": "그룹 {groups}개 · 탭 {tabs}개 · 제목을 클릭하면 복원, 드래그하면 정리됩니다"
+  },
+  "pageTitleDashboard": {
+    "message": "GogoTab 탭 보관"
+  },
+  "pageTitleDashboardCount": {
+    "message": "GogoTab · 탭 {count}개"
+  },
+  "pageTitleOptions": {
+    "message": "GogoTab 설정"
+  },
+  "pinTab": {
+    "message": "이 URL 고정"
+  },
+  "pinnedCount": {
+    "message": "고정: {count}개"
+  },
+  "pinnedToast": {
+    "message": "고정됨: 복원 후에도 목록에 남습니다"
+  },
+  "prefsDesc": {
+    "message": "변경 사항은 즉시 저장됩니다."
+  },
+  "prefsTitle": {
+    "message": "환경설정"
+  },
+  "previewMoreGroups": {
+    "message": "… 외 {count}개 그룹"
+  },
+  "previewNoGroups": {
+    "message": "목록에 추가할 그룹이 없습니다"
+  },
+  "previewSkipped": {
+    "message": "복원할 수 없는 URL {count}개를 건너뜁니다. 브라우저 페이지, 확장 프로그램 페이지 또는 잘못된 URL이 포함됩니다."
+  },
+  "previewSummary": {
+    "message": "그룹: {groups}개 · 탭: {tabs}개"
+  },
+  "previewTrashSummary": {
+    "message": " · 휴지통 항목 {entries}개 / 탭 {tabs}개"
+  },
+  "renameGroupTitle": {
+    "message": "클릭하여 그룹 이름 바꾸기"
+  },
+  "resetButton": {
+    "message": "기본값으로 되돌리기"
+  },
+  "resetDesc": {
+    "message": "위의 설정만 기본값으로 되돌립니다. 보관한 탭은 삭제되지 않습니다."
+  },
+  "resetDoneToast": {
+    "message": "설정을 기본값으로 되돌렸습니다"
+  },
+  "resetTitle": {
+    "message": "기본값으로 되돌리기"
+  },
+  "restore": {
+    "message": "복원"
+  },
+  "restoreGroup": {
+    "message": "그룹 복원"
+  },
+  "restoreToList": {
+    "message": "목록으로 복원"
+  },
+  "restoredCount": {
+    "message": "탭을 복원했습니다: {count}개"
+  },
+  "restoredGroupCleared": {
+    "message": "탭을 복원했습니다. 이 그룹은 이제 비었습니다"
+  },
+  "restoredKeptSuffix": {
+    "message": "; 고정되거나 잠긴 항목 {count}개가 목록에 남아 있습니다"
+  },
+  "restoredLocked": {
+    "message": "탭을 복원했습니다. 그룹이 잠겨 있어 항목이 목록에 남아 있습니다"
+  },
+  "restoredPinned": {
+    "message": "탭을 복원했습니다. 고정된 항목은 목록에 남아 있습니다"
+  },
+  "restoredTab": {
+    "message": "탭을 복원했습니다"
+  },
+  "restoredToList": {
+    "message": "목록으로 복원했습니다 · 탭 {count}개"
+  },
+  "save": {
+    "message": "저장"
+  },
+  "savedToast": {
+    "message": "저장했습니다"
+  },
+  "searchAria": {
+    "message": "보관한 탭 검색"
+  },
+  "searchMatch": {
+    "message": "“{query}” 검색: 탭 {tabs}개, 그룹 {groups}개 일치"
+  },
+  "searchNoMatch": {
+    "message": "“{query}” 검색: 일치하는 항목 없음"
+  },
+  "searchPlaceholder": {
+    "message": "제목 또는 URL 검색…"
+  },
+  "setBackgroundDesc": {
+    "message": "복원해도 목록 페이지에 남아 여러 탭을 연이어 복원할 수 있습니다."
+  },
+  "setBackgroundTitle": {
+    "message": "복원한 탭을 백그라운드에서 열기"
+  },
+  "setDedupeDesc": {
+    "message": "목록에 이미 있는 URL은 다시 추가하지 않습니다."
+  },
+  "setDedupeTitle": {
+    "message": "보관할 때 중복 URL 건너뛰기"
+  },
+  "setIconActionDesc": {
+    "message": "기본값은 현재 탭만 보관합니다. 현재 창 전체를 보관하거나 홈을 열도록 바꿀 수 있습니다."
+  },
+  "setIconActionTitle": {
+    "message": "도구 모음 아이콘 클릭 시"
+  },
+  "setNewWindowDesc": {
+    "message": "끄면 그룹이 현재 창에서 열립니다."
+  },
+  "setNewWindowTitle": {
+    "message": "그룹을 복원할 때 새 창에서 열기"
+  },
+  "setSkipPinnedDesc": {
+    "message": "브라우저에서 고정한 탭은 그대로 두고 보관하지 않습니다."
+  },
+  "setSkipPinnedTitle": {
+    "message": "보관할 때 고정된 탭 건너뛰기"
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "shortcutOpenPage": {
+    "message": "이 페이지 열기"
+  },
+  "shortcutStashWindow": {
+    "message": "이 창 보관"
+  },
+  "shortcuts": {
+    "message": "단축키"
+  },
+  "showPassword": {
+    "message": "비밀번호 표시"
+  },
+  "sourceGogoTabBackup": {
+    "message": "GogoTab 백업"
+  },
+  "sourceGogoTabLegacyBackup": {
+    "message": "GogoTab 백업(이전 형식)"
+  },
+  "sourceGroupsJson": {
+    "message": "그룹 JSON"
+  },
+  "sourceJsonBackup": {
+    "message": "JSON 백업"
+  },
+  "sourceLegacyLocalBackup": {
+    "message": "이전 로컬 백업"
+  },
+  "sourceRepo": {
+    "message": "GogoTab 소스 저장소"
+  },
+  "sourceUrlText": {
+    "message": "URL 텍스트"
+  },
+  "sponsor": {
+    "message": "후원"
+  },
+  "sponsorSub": {
+    "message": "GogoTab이 도움이 되었다면 작성자에게 커피 한 잔을 대접해 주세요."
+  },
+  "sponsorTitle": {
+    "message": "GogoTab 후원"
+  },
+  "tabUpdated": {
+    "message": "탭을 업데이트했습니다"
+  },
+  "tabsCount": {
+    "message": "탭: {count}개"
+  },
+  "titlePlaceholder": {
+    "message": "비워 두면 사이트 도메인을 사용합니다"
+  },
+  "trash": {
+    "message": "휴지통"
+  },
+  "trashCloseAria": {
+    "message": "휴지통 닫기"
+  },
+  "trashCount": {
+    "message": "항목: {count}개 · 최근 100개까지 보관"
+  },
+  "trashDialogDesc": {
+    "message": "삭제한 그룹과 탭은 먼저 여기에 저장되며 목록으로 복원할 수 있습니다. 휴지통을 비우거나 영구 삭제하면 되돌릴 수 없습니다."
+  },
+  "trashEmptyDesc": {
+    "message": "삭제한 그룹과 탭이 여기에 표시되며 언제든지 복원할 수 있습니다."
+  },
+  "trashEmptyTitle": {
+    "message": "휴지통이 비어 있습니다"
+  },
+  "trashGroupSuffix": {
+    "message": " · 그룹"
+  },
+  "trashMeta": {
+    "message": "탭: {count}개 · 삭제: {date}"
+  },
+  "undo": {
+    "message": "실행 취소"
+  },
+  "undoDelete": {
+    "message": "삭제를 되돌렸습니다"
+  },
+  "unlockGroup": {
+    "message": "그룹 잠금 해제"
+  },
+  "unlockedToast": {
+    "message": "잠금 해제: 이 그룹을 복원하면 항목이 목록에서 제거됩니다"
+  },
+  "unpinTab": {
+    "message": "이 URL 고정 해제"
+  },
+  "unpinnedToast": {
+    "message": "고정을 해제했습니다"
+  },
+  "urlDisplayDesc": {
+    "message": "목록의 탭 제목 아래에 URL을 표시하는 방식을 선택합니다."
+  },
+  "urlDisplayTitle": {
+    "message": "URL 표시"
+  },
+  "urlDomain": {
+    "message": "도메인만"
+  },
+  "urlDomainTitle": {
+    "message": "도메인만 표시"
+  },
+  "urlFull": {
+    "message": "전체"
+  },
+  "urlFullTitle": {
+    "message": "전체 URL 표시, 필요하면 줄바꿈"
+  },
+  "urlNone": {
+    "message": "없음"
+  },
+  "urlNoneTitle": {
+    "message": "제목만 표시하고 URL은 표시하지 않음"
+  },
+  "urlTruncated": {
+    "message": "축약"
+  },
+  "urlTruncatedTitle": {
+    "message": "긴 URL 줄이기"
+  },
+  "versionCommit": {
+    "message": "버전 {version}의 커밋 보기({commit})"
+  },
+  "viewGithubAria": {
+    "message": "GitHub에서 GogoTab 저장소 열기(새 탭)"
+  },
+  "webdavBackedUp": {
+    "message": "WebDAV에 백업했습니다: {fileName}"
+  },
+  "webdavBackupNow": {
+    "message": "지금 백업"
+  },
+  "webdavConfigReadFailed": {
+    "message": "WebDAV 설정을 불러오지 못했습니다: {detail}"
+  },
+  "webdavDesc": {
+    "message": "WebDAV로 GogoTab 백업을 주기적으로 업로드합니다. Chrome이 실행 중이어야 하며 서버가 WebDAV PUT을 지원해야 합니다."
+  },
+  "webdavDialogDesc": {
+    "message": "WebDAV 폴더 정보를 입력합니다. URL은 필수, 사용자 이름과 비밀번호는 선택 사항입니다."
+  },
+  "webdavDialogEdit": {
+    "message": "자동 백업 설정"
+  },
+  "webdavDialogEnable": {
+    "message": "자동 백업 활성화"
+  },
+  "webdavDialogTitle": {
+    "message": "자동 백업 설정"
+  },
+  "webdavDisabledToast": {
+    "message": "자동 백업을 껐습니다"
+  },
+  "webdavEdit": {
+    "message": "편집"
+  },
+  "webdavEnable": {
+    "message": "자동 백업 활성화"
+  },
+  "webdavEnabledToast": {
+    "message": "자동 백업을 활성화했습니다"
+  },
+  "webdavIntervalAria": {
+    "message": "백업 간격(시간)"
+  },
+  "webdavIntervalInvalid": {
+    "message": "{min}~{max} 사이의 정수 시간을 입력하세요"
+  },
+  "webdavIntervalLabel": {
+    "message": "백업 간격"
+  },
+  "webdavPasswordLabel": {
+    "message": "비밀번호(선택)"
+  },
+  "webdavPermissionDenied": {
+    "message": "이 WebDAV URL에 대한 접근이 허용되지 않아 설정을 저장하지 않았습니다"
+  },
+  "webdavSaveChanges": {
+    "message": "변경 사항 저장"
+  },
+  "webdavSaveEnable": {
+    "message": "저장하고 활성화"
+  },
+  "webdavSavedToast": {
+    "message": "WebDAV 설정을 저장했습니다"
+  },
+  "webdavTitle": {
+    "message": "자동 백업"
+  },
+  "webdavUrlLabel": {
+    "message": "주소(필수)"
+  },
+  "webdavUrlRequired": {
+    "message": "주소는 필수입니다. WebDAV URL을 입력하세요."
+  },
+  "webdavUsernameLabel": {
+    "message": "사용자 이름(선택)"
+  },
+  "wechat": {
+    "message": "WeChat"
+  },
+  "wechatQrAlt": {
+    "message": "WeChat 결제 QR 코드"
+  }
+}

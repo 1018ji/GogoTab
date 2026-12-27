@@ -1,0 +1,779 @@
+{
+  "actionDefaultTitle": {
+    "message": "GogoTab：現在のタブを収納"
+  },
+  "actionOpenHome": {
+    "message": "ホームを開く"
+  },
+  "actionStashCurrent": {
+    "message": "現在のタブを収納"
+  },
+  "actionStashWindow": {
+    "message": "現在のウィンドウを収納"
+  },
+  "actionTitleOpen": {
+    "message": "GogoTab：ホームを開く"
+  },
+  "actionTitleStash": {
+    "message": "GogoTab：このウィンドウを収納"
+  },
+  "actionTitleStashCurrent": {
+    "message": "GogoTab：現在のタブを収納"
+  },
+  "actionTitleStashed": {
+    "message": "GogoTab：{count} 個のタブを収納しました"
+  },
+  "alipay": {
+    "message": "Alipay"
+  },
+  "alipayQrAlt": {
+    "message": "Alipay 支払い用 QR コード"
+  },
+  "backToList": {
+    "message": "タブ一覧に戻る"
+  },
+  "brandHomeAria": {
+    "message": "GogoTab ホーム"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "clearSearch": {
+    "message": "検索をクリア"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "closeEdit": {
+    "message": "編集を閉じる"
+  },
+  "closeSponsor": {
+    "message": "支援ダイアログを閉じる"
+  },
+  "collapseGroup": {
+    "message": "グループを折りたたむ"
+  },
+  "collapsedNote": {
+    "message": "折りたたみ済み · タブ {count} 個"
+  },
+  "commandOpenDashboard": {
+    "message": "タブ一覧を開く"
+  },
+  "commandStashWindow": {
+    "message": "現在のウィンドウのタブをすべて収納"
+  },
+  "confirmDeleteEntry": {
+    "message": "選択したタブ（{count} 個）を完全に削除しますか？この操作は元に戻せません。"
+  },
+  "confirmEmptyTrash": {
+    "message": "ゴミ箱を空にしますか？この操作は元に戻せません。"
+  },
+  "confirmResetSettings": {
+    "message": "設定を初期値に戻しますか？収納したタブは削除されません。"
+  },
+  "createdAt": {
+    "message": "作成: {date}"
+  },
+  "dataDeletedTab": {
+    "message": "削除されたタブ"
+  },
+  "dataImportedLinksTitle": {
+    "message": "インポートしたリンク"
+  },
+  "dataLegacyTrashTitle": {
+    "message": "旧バックアップのゴミ箱"
+  },
+  "dataLocalFile": {
+    "message": "ローカルファイル"
+  },
+  "dataUntitledGroup": {
+    "message": "無題のグループ"
+  },
+  "dataUntitledTab": {
+    "message": "無題のタブ"
+  },
+  "deleteForever": {
+    "message": "完全に削除（元に戻せません）"
+  },
+  "deleteForeverButton": {
+    "message": "完全に削除"
+  },
+  "deleteGroup": {
+    "message": "グループを削除"
+  },
+  "deleteTab": {
+    "message": "この URL を削除"
+  },
+  "deletedForever": {
+    "message": "完全に削除しました"
+  },
+  "dragHint": {
+    "message": "ドラッグして移動または並べ替え"
+  },
+  "editTabDesc": {
+    "message": "タイトルまたは URL を変更します。保存すると一覧がすぐに更新されます。"
+  },
+  "editTabTitle": {
+    "message": "タブを編集"
+  },
+  "editTabTooltip": {
+    "message": "タイトルと URL を編集"
+  },
+  "editUrlInvalid": {
+    "message": "有効な URL（http://、https://、file://、ftp://）を入力してください"
+  },
+  "editUrlRequired": {
+    "message": "URL を入力してください"
+  },
+  "emptiedTrash": {
+    "message": "ゴミ箱を空にしました — {entries} 件 · タブ {tabs} 個"
+  },
+  "emptyStateTitle": {
+    "message": "まだ何もありません。タブは収納されていません"
+  },
+  "emptyTrash": {
+    "message": "ゴミ箱を空にする"
+  },
+  "errBackgroundNoResponse": {
+    "message": "拡張機能のバックグラウンドが応答しません。このページを再読み込みして、もう一度お試しください。"
+  },
+  "errBackgroundUnavailable": {
+    "message": "拡張機能のバックグラウンドに接続できません。拡張機能を再読み込みして、もう一度お試しください。"
+  },
+  "errBackupMissingGroups": {
+    "message": "バックアップファイルに groups 配列がありません"
+  },
+  "errBackupNoTabs": {
+    "message": "バックアップにインポートできるウェブタブがありません"
+  },
+  "errCurrentWindowMissing": {
+    "message": "現在のウィンドウが見つかりません"
+  },
+  "errEditTabNotFound": {
+    "message": "編集するタブが見つかりません"
+  },
+  "errFileEmpty": {
+    "message": "ファイルは空です"
+  },
+  "errGroupGone": {
+    "message": "このグループはもう存在しません"
+  },
+  "errGroupNotFound": {
+    "message": "グループが見つかりません"
+  },
+  "errInvalidImportPayload": {
+    "message": "インポートデータが無効です"
+  },
+  "errInvalidUrl": {
+    "message": "有効な URL（http://、https://、file://、ftp://）を入力してください"
+  },
+  "errJsonParse": {
+    "message": "JSON の解析に失敗しました: {detail}"
+  },
+  "errLandingTabMissing": {
+    "message": "一覧を表示するタブが見つかりません"
+  },
+  "errLegacyMissingItems": {
+    "message": "有効な旧ローカルバックアップではありません（items 配列がありません）"
+  },
+  "errLegacyMissingRoot": {
+    "message": "有効な旧ローカルバックアップではありません（root ノードがありません）"
+  },
+  "errMoveGroupNotFound": {
+    "message": "移動するグループが見つかりません"
+  },
+  "errMoveTabNotFound": {
+    "message": "移動するタブが見つかりません"
+  },
+  "errNoUrlsInText": {
+    "message": "テキスト内にインポートできる URL が見つかりません"
+  },
+  "errOpenWindow": {
+    "message": "新しいウィンドウを開けませんでした: {detail}"
+  },
+  "errOperationFailed": {
+    "message": "操作に失敗しました"
+  },
+  "errTabGone": {
+    "message": "このタブは一覧にありません"
+  },
+  "errTabNotFound": {
+    "message": "タブが見つかりません"
+  },
+  "errTrashEntryNotFound": {
+    "message": "ゴミ箱の項目が見つかりません"
+  },
+  "errUnknownBackup": {
+    "message": "バックアップ形式を認識できません"
+  },
+  "errUnknownJsonBackup": {
+    "message": "JSON バックアップ形式を認識できません（GogoTab バックアップまたは旧ローカルバックアップが必要です）"
+  },
+  "errUnknownOperation": {
+    "message": "不明な操作です: {type}"
+  },
+  "errUrlNotRestorable": {
+    "message": "この URL は拡張機能から復元できません"
+  },
+  "errWebdavAuthStatus": {
+    "message": "WebDAV 認証に失敗しました。ユーザー名とパスワードを確認してください（HTTP {status}{detail}）"
+  },
+  "errWebdavConnect": {
+    "message": "WebDAV サーバーに接続できませんでした: {detail}"
+  },
+  "errWebdavCredentialsInUrl": {
+    "message": "URL にユーザー名やパスワードを入れず、それぞれの欄に入力してください"
+  },
+  "errWebdavMissingUrl": {
+    "message": "WebDAV URL を入力してください"
+  },
+  "errWebdavMissingUrlConfig": {
+    "message": "先に WebDAV URL を入力してください"
+  },
+  "errWebdavNotFoundStatus": {
+    "message": "WebDAV URL が見つかりません（HTTP {status}{detail}）"
+  },
+  "errWebdavPermissionMissing": {
+    "message": "この WebDAV URL へのアクセスが許可されていません。設定ページでもう一度保存し、アクセスを許可してください"
+  },
+  "errWebdavProtocol": {
+    "message": "WebDAV URL は http:// または https:// で始まる必要があります"
+  },
+  "errWebdavQuery": {
+    "message": "WebDAV URL に ? や # のパラメータは付けず、フォルダーの URL を入力してください"
+  },
+  "errWebdavRemoteDirStatus": {
+    "message": "WebDAV のリモートフォルダーがありません（HTTP {status}{detail}）"
+  },
+  "errWebdavUploadFailedStatus": {
+    "message": "WebDAV へのアップロードに失敗しました（HTTP {status}{detail}）"
+  },
+  "errWebdavUrlFormat": {
+    "message": "WebDAV URL の形式が正しくありません"
+  },
+  "every": {
+    "message": "毎"
+  },
+  "expandGroup": {
+    "message": "グループを展開"
+  },
+  "exportButton": {
+    "message": "バックアップをエクスポート"
+  },
+  "exportDesc": {
+    "message": "バックアップにはすべてのグループ、固定・ロックの状態、ゴミ箱の項目が含まれます。ファイルはこのパソコンにのみダウンロードされます。"
+  },
+  "exportTitle": {
+    "message": "バックアップをエクスポート"
+  },
+  "exportedBackup": {
+    "message": "バックアップをエクスポートしました — グループ {groups} 個 · タブ {tabs} 個"
+  },
+  "extDescription": {
+    "message": "ワンクリックでタブを収納してメモリを解放。グループ整理、検索、固定・ロック、ゴミ箱、バックアップの書き出し・読み込み、WebDAV 自動バックアップに対応。"
+  },
+  "fieldTitle": {
+    "message": "タイトル"
+  },
+  "fieldUrl": {
+    "message": "URL"
+  },
+  "groupCreated": {
+    "message": "新しいグループを作成しました"
+  },
+  "groupNameAria": {
+    "message": "グループ名"
+  },
+  "groupNamePlaceholder": {
+    "message": "グループ名を入力"
+  },
+  "groupsAria": {
+    "message": "収納したタブのグループ"
+  },
+  "hidePassword": {
+    "message": "パスワードを非表示"
+  },
+  "hours": {
+    "message": "時間"
+  },
+  "importAddedTrash": {
+    "message": "、ゴミ箱に {entries} 件追加"
+  },
+  "importBackup": {
+    "message": "バックアップをインポート"
+  },
+  "importClear": {
+    "message": "選択をクリア"
+  },
+  "importConfirm": {
+    "message": "インポート"
+  },
+  "importConfirmReplace": {
+    "message": "現在の一覧を置き換えると、すべてのグループとゴミ箱が削除されます。続けますか？"
+  },
+  "importDesc": {
+    "message": "以前に保存したタブを GogoTab にインポートするか、GogoTab のバックアップを復元します。"
+  },
+  "importFileTooLarge": {
+    "message": "ファイルが 25 MB を超えています。他のファイルではなく、タブのバックアップを選択してください。"
+  },
+  "importHintHtml": {
+    "message": "対応形式: GogoTab バックアップ JSON、旧ローカルバックアップ JSON（<code>items</code> と <code>root</code> を含む）、<code>groups</code> 配列のあるタブ JSON、1 行に 1 つの URL を書いた .txt ファイル。"
+  },
+  "importMergeDesc": {
+    "message": "既存の一覧を保持し、すでにある URL はスキップします。"
+  },
+  "importMergeTitle": {
+    "message": "マージ"
+  },
+  "importMerged": {
+    "message": "マージしました — グループ {groups} 個 · タブ {tabs} 個を追加"
+  },
+  "importNothingNew": {
+    "message": "。新しいグループは追加されませんでした。タブはすでに一覧にある可能性があります。"
+  },
+  "importReadFailed": {
+    "message": "ファイルを読み込めませんでした: {detail}"
+  },
+  "importReplaceDesc": {
+    "message": "インポート前に現在のグループとゴミ箱を空にします。設定は保持されます。"
+  },
+  "importReplaceTitle": {
+    "message": "現在の一覧を置き換える"
+  },
+  "importReplaced": {
+    "message": "一覧を置き換えてインポートしました — グループ {groups} 個 · タブ {tabs} 個"
+  },
+  "importSkippedDuplicates": {
+    "message": "、既存の URL {count} 件をスキップ"
+  },
+  "importStepFile": {
+    "message": "バックアップファイルを選択"
+  },
+  "importStepMode": {
+    "message": "インポート方法を選択"
+  },
+  "importTitle": {
+    "message": "バックアップをインポート"
+  },
+  "languageAuto": {
+    "message": "自動（ブラウザーに従う）"
+  },
+  "languageDesc": {
+    "message": "既定ではブラウザーの言語に従います。一致する言語がない場合は英語を使用します。"
+  },
+  "languageTitle": {
+    "message": "表示言語"
+  },
+  "lastBackupAt": {
+    "message": "前回のバックアップ: {time}"
+  },
+  "lastBackupFailed": {
+    "message": "前回のバックアップに失敗しました: {detail}"
+  },
+  "lastBackupNever": {
+    "message": "前回のバックアップ: 未実行"
+  },
+  "loadDataFailed": {
+    "message": "データの読み込みに失敗しました: {detail}。このページを閉じて開き直してください。"
+  },
+  "loadSettingsFailed": {
+    "message": "設定の読み込みに失敗しました: {detail}。このページを再読み込みしてください。"
+  },
+  "loadingData": {
+    "message": "ローカルデータを読み込み中…"
+  },
+  "lockGroup": {
+    "message": "グループをロック"
+  },
+  "locked": {
+    "message": "ロック済み"
+  },
+  "lockedToast": {
+    "message": "ロックしました：このグループを復元しても項目は一覧に残ります"
+  },
+  "maxHundred": {
+    "message": "最新の 100 件まで保持"
+  },
+  "menuStashOtherWindows": {
+    "message": "他のウィンドウのタブをすべて収納"
+  },
+  "menuStashTab": {
+    "message": "現在のタブを収納"
+  },
+  "menuStashWindow": {
+    "message": "このウィンドウのタブをすべて収納"
+  },
+  "movedTabToTrash": {
+    "message": "タブをゴミ箱に移動しました"
+  },
+  "movedTabsToTrash": {
+    "message": "タブ {count} 個をゴミ箱に移動しました"
+  },
+  "noRestorableTabs": {
+    "message": "このグループに復元できるタブはありません"
+  },
+  "noResultsDefault": {
+    "message": "短いキーワードを試すか、URL を確認してください。"
+  },
+  "noResultsQuery": {
+    "message": "タイトル、URL、グループ名に「{query}」を含む収納済みタブはありません。"
+  },
+  "noResultsTitle": {
+    "message": "一致するタブはありません"
+  },
+  "optionsAria": {
+    "message": "設定、インポート、エクスポート"
+  },
+  "optionsStats": {
+    "message": "現在の一覧: グループ {groups} 個 · タブ {tabs} 個、ゴミ箱: {entries} 件 · タブ {trashTabs} 個"
+  },
+  "overviewEmpty": {
+    "message": "まだタブは収納されていません。"
+  },
+  "overviewStats": {
+    "message": "グループ {groups} 個 · タブ {tabs} 個 · タイトルをクリックして復元、ドラッグで整理"
+  },
+  "pageTitleDashboard": {
+    "message": "GogoTab タブ収納"
+  },
+  "pageTitleDashboardCount": {
+    "message": "GogoTab · タブ {count} 個"
+  },
+  "pageTitleOptions": {
+    "message": "GogoTab の設定"
+  },
+  "pinTab": {
+    "message": "この URL を固定"
+  },
+  "pinnedCount": {
+    "message": "固定: {count}"
+  },
+  "pinnedToast": {
+    "message": "固定しました：復元後も一覧に残ります"
+  },
+  "prefsDesc": {
+    "message": "変更はすぐに保存されます。"
+  },
+  "prefsTitle": {
+    "message": "ユーザー設定"
+  },
+  "previewMoreGroups": {
+    "message": "…ほか {count} グループ"
+  },
+  "previewNoGroups": {
+    "message": "一覧に追加するグループはありません"
+  },
+  "previewSkipped": {
+    "message": "復元できない URL を {count} 件スキップしました。ブラウザーのページ、拡張機能のページ、形式が正しくない URL が含まれます。"
+  },
+  "previewSummary": {
+    "message": "グループ {groups} 個 · タブ {tabs} 個"
+  },
+  "previewTrashSummary": {
+    "message": " · ゴミ箱 {entries} 件 / タブ {tabs} 個"
+  },
+  "renameGroupTitle": {
+    "message": "クリックしてグループ名を変更"
+  },
+  "resetButton": {
+    "message": "初期値に戻す"
+  },
+  "resetDesc": {
+    "message": "上の設定だけを初期値に戻します。収納したタブは削除されません。"
+  },
+  "resetDoneToast": {
+    "message": "設定を初期値に戻しました"
+  },
+  "resetTitle": {
+    "message": "設定を初期値に戻す"
+  },
+  "restore": {
+    "message": "復元"
+  },
+  "restoreGroup": {
+    "message": "グループを復元"
+  },
+  "restoreToList": {
+    "message": "一覧に復元"
+  },
+  "restoredCount": {
+    "message": "タブ {count} 個を復元しました"
+  },
+  "restoredGroupCleared": {
+    "message": "タブを復元しましたが、このグループは空になりました"
+  },
+  "restoredKeptSuffix": {
+    "message": "。固定またはロックされた {count} 件は一覧に残ります"
+  },
+  "restoredLocked": {
+    "message": "タブを復元しましたが、グループがロックされているため、項目は一覧に残ります"
+  },
+  "restoredPinned": {
+    "message": "タブを復元しました。固定された項目は一覧に残ります"
+  },
+  "restoredTab": {
+    "message": "タブを復元しました"
+  },
+  "restoredToList": {
+    "message": "一覧に復元しました · タブ {count} 個"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "savedToast": {
+    "message": "保存しました"
+  },
+  "searchAria": {
+    "message": "収納したタブを検索"
+  },
+  "searchMatch": {
+    "message": "「{query}」の検索結果: {tabs} 件一致、{groups} グループ"
+  },
+  "searchNoMatch": {
+    "message": "「{query}」の検索: 一致なし"
+  },
+  "searchPlaceholder": {
+    "message": "タイトルまたは URL を検索…"
+  },
+  "setBackgroundDesc": {
+    "message": "復元しても一覧ページに留まるので、複数のタブを続けて復元できます。"
+  },
+  "setBackgroundTitle": {
+    "message": "タブをバックグラウンドで復元"
+  },
+  "setDedupeDesc": {
+    "message": "一覧にすでにある URL は追加しません。"
+  },
+  "setDedupeTitle": {
+    "message": "収納時に重複した URL をスキップ"
+  },
+  "setIconActionDesc": {
+    "message": "既定では現在のタブだけを収納します。ウィンドウ全体を収納したり、一覧を開いたりするように変更できます。"
+  },
+  "setIconActionTitle": {
+    "message": "ツールバーのアイコンをクリックしたとき"
+  },
+  "setNewWindowDesc": {
+    "message": "オフにすると、グループは現在のウィンドウで開きます。"
+  },
+  "setNewWindowTitle": {
+    "message": "グループを復元するときに新しいウィンドウで開く"
+  },
+  "setSkipPinnedDesc": {
+    "message": "ブラウザーで固定されているタブはそのままにして、収納しません。"
+  },
+  "setSkipPinnedTitle": {
+    "message": "収納時に固定タブをスキップ"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "shortcutOpenPage": {
+    "message": "このページを開く"
+  },
+  "shortcutStashWindow": {
+    "message": "このウィンドウを収納"
+  },
+  "shortcuts": {
+    "message": "ショートカット"
+  },
+  "showPassword": {
+    "message": "パスワードを表示"
+  },
+  "sourceGogoTabBackup": {
+    "message": "GogoTab バックアップ"
+  },
+  "sourceGogoTabLegacyBackup": {
+    "message": "GogoTab バックアップ（旧形式）"
+  },
+  "sourceGroupsJson": {
+    "message": "グループ JSON"
+  },
+  "sourceJsonBackup": {
+    "message": "JSON バックアップ"
+  },
+  "sourceLegacyLocalBackup": {
+    "message": "旧ローカルバックアップ"
+  },
+  "sourceRepo": {
+    "message": "GogoTab ソースリポジトリ"
+  },
+  "sourceUrlText": {
+    "message": "URL テキスト"
+  },
+  "sponsor": {
+    "message": "支援"
+  },
+  "sponsorSub": {
+    "message": "この拡張機能が役に立ったら、作者にコーヒーをごちそうしてください。"
+  },
+  "sponsorTitle": {
+    "message": "GogoTab を支援"
+  },
+  "tabUpdated": {
+    "message": "タブを更新しました"
+  },
+  "tabsCount": {
+    "message": "タブ: {count} 個"
+  },
+  "titlePlaceholder": {
+    "message": "空欄にするとサイトのドメインを使用"
+  },
+  "trash": {
+    "message": "ゴミ箱"
+  },
+  "trashCloseAria": {
+    "message": "ゴミ箱を閉じる"
+  },
+  "trashCount": {
+    "message": "項目: {count} 件 · 最新の 100 件まで保持"
+  },
+  "trashDialogDesc": {
+    "message": "削除したグループとタブはまずここに保存され、一覧に復元できます。ゴミ箱を空にするか完全に削除すると元に戻せません。"
+  },
+  "trashEmptyDesc": {
+    "message": "削除したグループとタブがここに表示され、いつでも復元できます。"
+  },
+  "trashEmptyTitle": {
+    "message": "ゴミ箱は空です"
+  },
+  "trashGroupSuffix": {
+    "message": " · グループ"
+  },
+  "trashMeta": {
+    "message": "タブ: {count} 個 · 削除: {date}"
+  },
+  "undo": {
+    "message": "元に戻す"
+  },
+  "undoDelete": {
+    "message": "削除を元に戻しました"
+  },
+  "unlockGroup": {
+    "message": "グループのロックを解除"
+  },
+  "unlockedToast": {
+    "message": "ロックを解除しました：このグループを復元すると項目は一覧から削除されます"
+  },
+  "unpinTab": {
+    "message": "この URL の固定を解除"
+  },
+  "unpinnedToast": {
+    "message": "固定を解除しました"
+  },
+  "urlDisplayDesc": {
+    "message": "一覧のタブタイトルの下に表示する URL の形式を選びます。"
+  },
+  "urlDisplayTitle": {
+    "message": "URL の表示"
+  },
+  "urlDomain": {
+    "message": "ドメインのみ"
+  },
+  "urlDomainTitle": {
+    "message": "ドメインのみ表示"
+  },
+  "urlFull": {
+    "message": "完全"
+  },
+  "urlFullTitle": {
+    "message": "完全な URL を表示し、必要に応じて折り返す"
+  },
+  "urlNone": {
+    "message": "なし"
+  },
+  "urlNoneTitle": {
+    "message": "タイトルのみ表示し、URL は表示しない"
+  },
+  "urlTruncated": {
+    "message": "省略"
+  },
+  "urlTruncatedTitle": {
+    "message": "長い URL を省略"
+  },
+  "versionCommit": {
+    "message": "バージョン {version} のコミットを表示（{commit}）"
+  },
+  "viewGithubAria": {
+    "message": "GitHub で GogoTab リポジトリを開く（新しいタブ）"
+  },
+  "webdavBackedUp": {
+    "message": "WebDAV にバックアップしました: {fileName}"
+  },
+  "webdavBackupNow": {
+    "message": "今すぐバックアップ"
+  },
+  "webdavConfigReadFailed": {
+    "message": "WebDAV 設定を読み込めませんでした: {detail}"
+  },
+  "webdavDesc": {
+    "message": "定期的に WebDAV へ GogoTab バックアップをアップロードします。Chrome を起動しておく必要があり、サーバーは WebDAV の PUT に対応している必要があります。"
+  },
+  "webdavDialogDesc": {
+    "message": "WebDAV フォルダーの情報を入力します。URL は必須、ユーザー名とパスワードは任意です。"
+  },
+  "webdavDialogEdit": {
+    "message": "自動バックアップの設定"
+  },
+  "webdavDialogEnable": {
+    "message": "自動バックアップを有効にする"
+  },
+  "webdavDialogTitle": {
+    "message": "自動バックアップの設定"
+  },
+  "webdavDisabledToast": {
+    "message": "自動バックアップをオフにしました"
+  },
+  "webdavEdit": {
+    "message": "編集"
+  },
+  "webdavEnable": {
+    "message": "自動バックアップを有効にする"
+  },
+  "webdavEnabledToast": {
+    "message": "自動バックアップを有効にしました"
+  },
+  "webdavIntervalAria": {
+    "message": "バックアップ間隔（時間）"
+  },
+  "webdavIntervalInvalid": {
+    "message": "{min}～{max} の整数で時間を入力してください"
+  },
+  "webdavIntervalLabel": {
+    "message": "バックアップ間隔"
+  },
+  "webdavPasswordLabel": {
+    "message": "パスワード（任意）"
+  },
+  "webdavPermissionDenied": {
+    "message": "この WebDAV URL へのアクセスが許可されなかったため、設定は保存されませんでした"
+  },
+  "webdavSaveChanges": {
+    "message": "変更を保存"
+  },
+  "webdavSaveEnable": {
+    "message": "保存して有効にする"
+  },
+  "webdavSavedToast": {
+    "message": "WebDAV 設定を保存しました"
+  },
+  "webdavTitle": {
+    "message": "自動バックアップ"
+  },
+  "webdavUrlLabel": {
+    "message": "URL（必須）"
+  },
+  "webdavUrlRequired": {
+    "message": "URL を入力してください。WebDAV の URL が必要です。"
+  },
+  "webdavUsernameLabel": {
+    "message": "ユーザー名（任意）"
+  },
+  "wechat": {
+    "message": "WeChat"
+  },
+  "wechatQrAlt": {
+    "message": "WeChat 支払い用 QR コード"
+  }
+}

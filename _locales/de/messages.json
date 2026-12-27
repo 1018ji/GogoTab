@@ -1,0 +1,779 @@
+{
+  "actionDefaultTitle": {
+    "message": "GogoTab: Aktuellen Tab ablegen"
+  },
+  "actionOpenHome": {
+    "message": "Startseite öffnen"
+  },
+  "actionStashCurrent": {
+    "message": "Aktuellen Tab ablegen"
+  },
+  "actionStashWindow": {
+    "message": "Aktuelles Fenster ablegen"
+  },
+  "actionTitleOpen": {
+    "message": "GogoTab: Übersicht öffnen"
+  },
+  "actionTitleStash": {
+    "message": "GogoTab: Dieses Fenster ablegen"
+  },
+  "actionTitleStashCurrent": {
+    "message": "GogoTab: Aktuellen Tab ablegen"
+  },
+  "actionTitleStashed": {
+    "message": "GogoTab: {count} Tabs abgelegt"
+  },
+  "alipay": {
+    "message": "Alipay"
+  },
+  "alipayQrAlt": {
+    "message": "Alipay-Zahlungs-QR-Code"
+  },
+  "backToList": {
+    "message": "Zur Tab-Liste"
+  },
+  "brandHomeAria": {
+    "message": "GogoTab-Startseite"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "clearSearch": {
+    "message": "Suche löschen"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "closeEdit": {
+    "message": "Bearbeiten schließen"
+  },
+  "closeSponsor": {
+    "message": "Unterstützungsdialog schließen"
+  },
+  "collapseGroup": {
+    "message": "Gruppe einklappen"
+  },
+  "collapsedNote": {
+    "message": "Eingeklappt · Tabs: {count}"
+  },
+  "commandOpenDashboard": {
+    "message": "Tab-Liste öffnen"
+  },
+  "commandStashWindow": {
+    "message": "Alle Tabs in diesem Fenster ablegen"
+  },
+  "confirmDeleteEntry": {
+    "message": "Ausgewählte Tabs ({count}) endgültig löschen? Das lässt sich nicht rückgängig machen."
+  },
+  "confirmEmptyTrash": {
+    "message": "Papierkorb leeren? Das lässt sich nicht rückgängig machen."
+  },
+  "confirmResetSettings": {
+    "message": "Einstellungen auf Standard zurücksetzen? Abgelegte Tabs werden nicht gelöscht."
+  },
+  "createdAt": {
+    "message": "Erstellt: {date}"
+  },
+  "dataDeletedTab": {
+    "message": "Gelöschter Tab"
+  },
+  "dataImportedLinksTitle": {
+    "message": "Importierte Links"
+  },
+  "dataLegacyTrashTitle": {
+    "message": "Papierkorb alter Backups"
+  },
+  "dataLocalFile": {
+    "message": "Lokale Datei"
+  },
+  "dataUntitledGroup": {
+    "message": "Unbenannte Gruppe"
+  },
+  "dataUntitledTab": {
+    "message": "Unbenannter Tab"
+  },
+  "deleteForever": {
+    "message": "Endgültig löschen; nicht rückgängig zu machen"
+  },
+  "deleteForeverButton": {
+    "message": "Endgültig löschen"
+  },
+  "deleteGroup": {
+    "message": "Gruppe löschen"
+  },
+  "deleteTab": {
+    "message": "Diese URL löschen"
+  },
+  "deletedForever": {
+    "message": "Endgültig gelöscht"
+  },
+  "dragHint": {
+    "message": "Zum Verschieben oder Sortieren ziehen"
+  },
+  "editTabDesc": {
+    "message": "Titel oder URL ändern. Speichern aktualisiert die Liste sofort."
+  },
+  "editTabTitle": {
+    "message": "Tab bearbeiten"
+  },
+  "editTabTooltip": {
+    "message": "Titel und URL bearbeiten"
+  },
+  "editUrlInvalid": {
+    "message": "Gib eine gültige URL ein (http://, https://, file:// oder ftp://)"
+  },
+  "editUrlRequired": {
+    "message": "Gib eine URL ein"
+  },
+  "emptiedTrash": {
+    "message": "Papierkorb geleert — Einträge: {entries} · Tabs: {tabs}"
+  },
+  "emptyStateTitle": {
+    "message": "Alles sauber — noch keine Tabs abgelegt"
+  },
+  "emptyTrash": {
+    "message": "Papierkorb leeren"
+  },
+  "errBackgroundNoResponse": {
+    "message": "Der Hintergrunddienst der Erweiterung antwortet nicht. Lade diese Seite neu und versuche es erneut."
+  },
+  "errBackgroundUnavailable": {
+    "message": "Der Hintergrunddienst der Erweiterung ist nicht erreichbar. Lade die Erweiterung neu und versuche es erneut."
+  },
+  "errBackupMissingGroups": {
+    "message": "Dem Backup fehlt ein groups-Array"
+  },
+  "errBackupNoTabs": {
+    "message": "Das Backup enthält keine importierbaren Web-Tabs"
+  },
+  "errCurrentWindowMissing": {
+    "message": "Aktuelles Fenster wurde nicht gefunden"
+  },
+  "errEditTabNotFound": {
+    "message": "Der zu bearbeitende Tab wurde nicht gefunden"
+  },
+  "errFileEmpty": {
+    "message": "Die Datei ist leer"
+  },
+  "errGroupGone": {
+    "message": "Diese Gruppe existiert nicht mehr"
+  },
+  "errGroupNotFound": {
+    "message": "Gruppe wurde nicht gefunden"
+  },
+  "errInvalidImportPayload": {
+    "message": "Die importierten Daten sind ungültig"
+  },
+  "errInvalidUrl": {
+    "message": "Gib eine gültige URL ein (http://, https://, file:// oder ftp://)"
+  },
+  "errJsonParse": {
+    "message": "JSON konnte nicht analysiert werden: {detail}"
+  },
+  "errLandingTabMissing": {
+    "message": "Kein Tab zum Anzeigen der Liste gefunden"
+  },
+  "errLegacyMissingItems": {
+    "message": "Kein gültiges altes lokales Backup (items-Array fehlt)"
+  },
+  "errLegacyMissingRoot": {
+    "message": "Kein gültiges altes lokales Backup (root-Knoten fehlt)"
+  },
+  "errMoveGroupNotFound": {
+    "message": "Die zu verschiebende Gruppe wurde nicht gefunden"
+  },
+  "errMoveTabNotFound": {
+    "message": "Der zu verschiebende Tab wurde nicht gefunden"
+  },
+  "errNoUrlsInText": {
+    "message": "Im Text wurden keine importierbaren URLs gefunden"
+  },
+  "errOpenWindow": {
+    "message": "Neues Fenster konnte nicht geöffnet werden: {detail}"
+  },
+  "errOperationFailed": {
+    "message": "Vorgang fehlgeschlagen"
+  },
+  "errTabGone": {
+    "message": "Dieser Tab ist nicht mehr in der Liste"
+  },
+  "errTabNotFound": {
+    "message": "Tab wurde nicht gefunden"
+  },
+  "errTrashEntryNotFound": {
+    "message": "Papierkorbeintrag wurde nicht gefunden"
+  },
+  "errUnknownBackup": {
+    "message": "Backup-Format nicht erkannt"
+  },
+  "errUnknownJsonBackup": {
+    "message": "JSON-Backup-Format nicht erkannt (GogoTab- oder altes lokales Backup erwartet)"
+  },
+  "errUnknownOperation": {
+    "message": "Unbekannte Aktion: {type}"
+  },
+  "errUrlNotRestorable": {
+    "message": "Diese URL kann von der Erweiterung nicht wiederhergestellt werden"
+  },
+  "errWebdavAuthStatus": {
+    "message": "WebDAV-Anmeldung fehlgeschlagen; Benutzername und Passwort prüfen (HTTP {status}{detail})"
+  },
+  "errWebdavConnect": {
+    "message": "Keine Verbindung zum WebDAV-Server möglich: {detail}"
+  },
+  "errWebdavCredentialsInUrl": {
+    "message": "Benutzername und Passwort nicht in die URL schreiben, sondern in die vorgesehenen Felder eintragen"
+  },
+  "errWebdavMissingUrl": {
+    "message": "Gib eine WebDAV-URL ein"
+  },
+  "errWebdavMissingUrlConfig": {
+    "message": "Gib zuerst eine WebDAV-URL ein"
+  },
+  "errWebdavNotFoundStatus": {
+    "message": "WebDAV-URL nicht gefunden (HTTP {status}{detail})"
+  },
+  "errWebdavPermissionMissing": {
+    "message": "Kein Zugriff auf diese WebDAV-URL erlaubt. Einstellungen erneut speichern und Zugriff zulassen."
+  },
+  "errWebdavProtocol": {
+    "message": "Die WebDAV-URL muss mit http:// oder https:// beginnen"
+  },
+  "errWebdavQuery": {
+    "message": "Die WebDAV-URL darf keine ?- oder #-Parameter enthalten; gib die Ordner-URL ein"
+  },
+  "errWebdavRemoteDirStatus": {
+    "message": "WebDAV-Remoteordner existiert nicht (HTTP {status}{detail})"
+  },
+  "errWebdavUploadFailedStatus": {
+    "message": "WebDAV-Upload fehlgeschlagen (HTTP {status}{detail})"
+  },
+  "errWebdavUrlFormat": {
+    "message": "Die WebDAV-URL ist ungültig"
+  },
+  "every": {
+    "message": "Alle"
+  },
+  "expandGroup": {
+    "message": "Gruppe ausklappen"
+  },
+  "exportButton": {
+    "message": "Backup exportieren"
+  },
+  "exportDesc": {
+    "message": "Das Backup enthält alle Gruppen, Anheft- und Sperrstatus sowie Papierkorbeinträge. Es wird nur auf diesen Computer heruntergeladen."
+  },
+  "exportTitle": {
+    "message": "Backup exportieren"
+  },
+  "exportedBackup": {
+    "message": "Backup exportiert — Gruppen: {groups}, Tabs: {tabs}"
+  },
+  "extDescription": {
+    "message": "Tabs ablegen, Speicher freigeben: Gruppen verwalten, suchen, anheften, sperren, Papierkorb, Import/Export und WebDAV-Backup."
+  },
+  "fieldTitle": {
+    "message": "Titel"
+  },
+  "fieldUrl": {
+    "message": "URL"
+  },
+  "groupCreated": {
+    "message": "Gruppe erstellt"
+  },
+  "groupNameAria": {
+    "message": "Gruppenname"
+  },
+  "groupNamePlaceholder": {
+    "message": "Dieser Gruppe einen Namen geben"
+  },
+  "groupsAria": {
+    "message": "Abgelegte Tab-Gruppen"
+  },
+  "hidePassword": {
+    "message": "Passwort ausblenden"
+  },
+  "hours": {
+    "message": "Stunden"
+  },
+  "importAddedTrash": {
+    "message": ", {entries} Einträge im Papierkorb ergänzt"
+  },
+  "importBackup": {
+    "message": "Backup importieren"
+  },
+  "importClear": {
+    "message": "Auswahl aufheben"
+  },
+  "importConfirm": {
+    "message": "Importieren"
+  },
+  "importConfirmReplace": {
+    "message": "Beim Ersetzen der aktuellen Liste werden alle Gruppen und der Papierkorb geleert. Fortfahren?"
+  },
+  "importDesc": {
+    "message": "Importiere zuvor gespeicherte Tabs oder stelle ein GogoTab-Backup wieder her."
+  },
+  "importFileTooLarge": {
+    "message": "Die Datei ist größer als 25 MB. Wähle ein Tab-Backup und keine andere Datei."
+  },
+  "importHintHtml": {
+    "message": "Unterstützt: GogoTab-Backup-JSON, altes lokales Backup-JSON (mit <code>items</code> und <code>root</code>), Tab-JSON mit einem <code>groups</code>-Array und .txt-Dateien mit einer URL pro Zeile."
+  },
+  "importMergeDesc": {
+    "message": "Bestehende Liste behalten und bereits vorhandene URLs überspringen."
+  },
+  "importMergeTitle": {
+    "message": "Zusammenführen"
+  },
+  "importMerged": {
+    "message": "Zusammengeführt — Gruppen hinzugefügt: {groups}, Tabs: {tabs}"
+  },
+  "importNothingNew": {
+    "message": ". Keine Gruppen hinzugefügt; diese Tabs sind vielleicht schon in der Liste."
+  },
+  "importReadFailed": {
+    "message": "Datei konnte nicht gelesen werden: {detail}"
+  },
+  "importReplaceDesc": {
+    "message": "Vor dem Import aktuelle Gruppen und den Papierkorb leeren. Einstellungen bleiben erhalten."
+  },
+  "importReplaceTitle": {
+    "message": "Aktuelle Liste ersetzen"
+  },
+  "importReplaced": {
+    "message": "Liste ersetzt und importiert — Gruppen: {groups}, Tabs: {tabs}"
+  },
+  "importSkippedDuplicates": {
+    "message": ", {count} vorhandene URLs übersprungen"
+  },
+  "importStepFile": {
+    "message": "Backup-Datei wählen"
+  },
+  "importStepMode": {
+    "message": "Importmethode wählen"
+  },
+  "importTitle": {
+    "message": "Backup importieren"
+  },
+  "languageAuto": {
+    "message": "Automatisch (Browsersprache)"
+  },
+  "languageDesc": {
+    "message": "Folgt standardmäßig der Browsersprache; wenn keine Sprache passt, wird Englisch verwendet."
+  },
+  "languageTitle": {
+    "message": "Sprache"
+  },
+  "lastBackupAt": {
+    "message": "Letztes Backup: {time}"
+  },
+  "lastBackupFailed": {
+    "message": "Letztes Backup fehlgeschlagen: {detail}"
+  },
+  "lastBackupNever": {
+    "message": "Letztes Backup: noch keines"
+  },
+  "loadDataFailed": {
+    "message": "Daten konnten nicht geladen werden: {detail}. Schließe diese Seite und öffne sie erneut."
+  },
+  "loadSettingsFailed": {
+    "message": "Einstellungen konnten nicht geladen werden: {detail}. Lade diese Seite neu."
+  },
+  "loadingData": {
+    "message": "Lokale Daten werden gelesen…"
+  },
+  "lockGroup": {
+    "message": "Gruppe sperren"
+  },
+  "locked": {
+    "message": "Gesperrt"
+  },
+  "lockedToast": {
+    "message": "Gesperrt: Einträge bleiben nach dem Wiederherstellen der Gruppe in der Liste"
+  },
+  "maxHundred": {
+    "message": "Die letzten 100 Einträge werden behalten"
+  },
+  "menuStashOtherWindows": {
+    "message": "Alle Tabs in anderen Fenstern ablegen"
+  },
+  "menuStashTab": {
+    "message": "Aktuellen Tab ablegen"
+  },
+  "menuStashWindow": {
+    "message": "Alle Tabs in diesem Fenster ablegen"
+  },
+  "movedTabToTrash": {
+    "message": "Tab in den Papierkorb verschoben"
+  },
+  "movedTabsToTrash": {
+    "message": "Tabs in den Papierkorb verschoben: {count}"
+  },
+  "noRestorableTabs": {
+    "message": "Diese Gruppe enthält keine wiederherstellbaren Tabs"
+  },
+  "noResultsDefault": {
+    "message": "Versuche einen kürzeren Begriff oder prüfe die URL."
+  },
+  "noResultsQuery": {
+    "message": "Kein abgelegter Tab hat einen Titel, eine URL oder einen Gruppennamen mit „{query}“."
+  },
+  "noResultsTitle": {
+    "message": "Keine passenden Tabs"
+  },
+  "optionsAria": {
+    "message": "Einstellungen, Import und Export"
+  },
+  "optionsStats": {
+    "message": "Aktuelle Liste: Gruppen {groups} · Tabs {tabs}; Papierkorb: Einträge {entries} · Tabs {trashTabs}"
+  },
+  "overviewEmpty": {
+    "message": "Noch keine Tabs abgelegt."
+  },
+  "overviewStats": {
+    "message": "Gruppen: {groups} · Tabs: {tabs} · Titel anklicken zum Wiederherstellen; ziehen zum Sortieren"
+  },
+  "pageTitleDashboard": {
+    "message": "GogoTab Tab-Ablage"
+  },
+  "pageTitleDashboardCount": {
+    "message": "GogoTab · Tabs ({count})"
+  },
+  "pageTitleOptions": {
+    "message": "GogoTab Einstellungen"
+  },
+  "pinTab": {
+    "message": "Diese URL anheften"
+  },
+  "pinnedCount": {
+    "message": "Angeheftet: {count}"
+  },
+  "pinnedToast": {
+    "message": "Angeheftet: bleibt nach dem Wiederherstellen in der Liste"
+  },
+  "prefsDesc": {
+    "message": "Änderungen werden sofort gespeichert."
+  },
+  "prefsTitle": {
+    "message": "Einstellungen"
+  },
+  "previewMoreGroups": {
+    "message": "… und {count} weitere"
+  },
+  "previewNoGroups": {
+    "message": "Keine Gruppen zum Hinzufügen"
+  },
+  "previewSkipped": {
+    "message": "Nicht wiederherstellbare URLs übersprungen: {count}. Dazu zählen Browserseiten, Erweiterungsseiten oder fehlerhafte URLs."
+  },
+  "previewSummary": {
+    "message": "Gruppen: {groups} · Tabs: {tabs}"
+  },
+  "previewTrashSummary": {
+    "message": " · Papierkorb: Einträge {entries} / Tabs {tabs}"
+  },
+  "renameGroupTitle": {
+    "message": "Klicken, um diese Gruppe umzubenennen"
+  },
+  "resetButton": {
+    "message": "Zurücksetzen"
+  },
+  "resetDesc": {
+    "message": "Setzt nur die Einstellungen oben zurück; abgelegte Tabs werden nicht gelöscht."
+  },
+  "resetDoneToast": {
+    "message": "Einstellungen auf Standard zurückgesetzt"
+  },
+  "resetTitle": {
+    "message": "Auf Standard zurücksetzen"
+  },
+  "restore": {
+    "message": "Wiederherstellen"
+  },
+  "restoreGroup": {
+    "message": "Gruppe wiederherstellen"
+  },
+  "restoreToList": {
+    "message": "In Liste wiederherstellen"
+  },
+  "restoredCount": {
+    "message": "Tabs wiederhergestellt: {count}"
+  },
+  "restoredGroupCleared": {
+    "message": "Tab wiederhergestellt; diese Gruppe ist jetzt leer"
+  },
+  "restoredKeptSuffix": {
+    "message": "; {count} angeheftete oder gesperrte Einträge bleiben in der Liste"
+  },
+  "restoredLocked": {
+    "message": "Tab wiederhergestellt; die Gruppe ist gesperrt, daher bleibt der Eintrag in der Liste"
+  },
+  "restoredPinned": {
+    "message": "Tab wiederhergestellt; angeheftete Einträge bleiben in der Liste"
+  },
+  "restoredTab": {
+    "message": "Tab wiederhergestellt"
+  },
+  "restoredToList": {
+    "message": "In Liste wiederhergestellt · Tabs: {count}"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "savedToast": {
+    "message": "Gespeichert"
+  },
+  "searchAria": {
+    "message": "Abgelegte Tabs durchsuchen"
+  },
+  "searchMatch": {
+    "message": "Suche „{query}“: Treffer {tabs}, Gruppen {groups}"
+  },
+  "searchNoMatch": {
+    "message": "Suche „{query}“: keine Treffer"
+  },
+  "searchPlaceholder": {
+    "message": "Titel oder URLs suchen…"
+  },
+  "setBackgroundDesc": {
+    "message": "Bleibt auf der Listenseite, damit mehrere Tabs nacheinander wiederhergestellt werden können."
+  },
+  "setBackgroundTitle": {
+    "message": "Wiederhergestellte Tabs im Hintergrund öffnen"
+  },
+  "setDedupeDesc": {
+    "message": "Eine URL wird nicht erneut hinzugefügt, wenn sie bereits in der Liste steht."
+  },
+  "setDedupeTitle": {
+    "message": "Doppelte URLs beim Ablegen überspringen"
+  },
+  "setIconActionDesc": {
+    "message": "Standardmäßig wird nur der aktuelle Tab abgelegt. Alternativ das ganze Fenster ablegen oder die Liste öffnen."
+  },
+  "setIconActionTitle": {
+    "message": "Beim Klick auf das Symbol in der Symbolleiste"
+  },
+  "setNewWindowDesc": {
+    "message": "Wenn deaktiviert, öffnen sich Gruppen im aktuellen Fenster."
+  },
+  "setNewWindowTitle": {
+    "message": "Wiederhergestellte Gruppen in neuem Fenster öffnen"
+  },
+  "setSkipPinnedDesc": {
+    "message": "Im Browser angeheftete Tabs bleiben an ihrem Platz und werden nicht abgelegt."
+  },
+  "setSkipPinnedTitle": {
+    "message": "Angeheftete Tabs beim Ablegen überspringen"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "shortcutOpenPage": {
+    "message": "Diese Seite öffnen"
+  },
+  "shortcutStashWindow": {
+    "message": "Dieses Fenster ablegen"
+  },
+  "shortcuts": {
+    "message": "Tastenkürzel"
+  },
+  "showPassword": {
+    "message": "Passwort anzeigen"
+  },
+  "sourceGogoTabBackup": {
+    "message": "GogoTab-Backup"
+  },
+  "sourceGogoTabLegacyBackup": {
+    "message": "GogoTab-Backup (altes Format)"
+  },
+  "sourceGroupsJson": {
+    "message": "Gruppen-JSON"
+  },
+  "sourceJsonBackup": {
+    "message": "JSON-Backup"
+  },
+  "sourceLegacyLocalBackup": {
+    "message": "Altes lokales Backup"
+  },
+  "sourceRepo": {
+    "message": "GogoTab-Quellcode-Repository"
+  },
+  "sourceUrlText": {
+    "message": "URL-Text"
+  },
+  "sponsor": {
+    "message": "Unterstützen"
+  },
+  "sponsorSub": {
+    "message": "Wenn dir GogoTab hilft, spendier dem Autor gern einen Kaffee."
+  },
+  "sponsorTitle": {
+    "message": "GogoTab unterstützen"
+  },
+  "tabUpdated": {
+    "message": "Tab aktualisiert"
+  },
+  "tabsCount": {
+    "message": "Tabs: {count}"
+  },
+  "titlePlaceholder": {
+    "message": "Leer lassen, um die Domain der Website zu verwenden"
+  },
+  "trash": {
+    "message": "Papierkorb"
+  },
+  "trashCloseAria": {
+    "message": "Papierkorb schließen"
+  },
+  "trashCount": {
+    "message": "Einträge: {count} · die letzten 100 werden behalten"
+  },
+  "trashDialogDesc": {
+    "message": "Gelöschte Gruppen und Tabs werden hier gesammelt und können in die Liste wiederhergestellt werden. Leeren oder endgültiges Löschen lässt sich nicht rückgängig machen."
+  },
+  "trashEmptyDesc": {
+    "message": "Gelöschte Gruppen und Tabs erscheinen hier und können jederzeit wiederhergestellt werden."
+  },
+  "trashEmptyTitle": {
+    "message": "Der Papierkorb ist leer"
+  },
+  "trashGroupSuffix": {
+    "message": " · Gruppe"
+  },
+  "trashMeta": {
+    "message": "Tabs: {count} · Gelöscht: {date}"
+  },
+  "undo": {
+    "message": "Rückgängig"
+  },
+  "undoDelete": {
+    "message": "Löschen rückgängig gemacht"
+  },
+  "unlockGroup": {
+    "message": "Gruppe entsperren"
+  },
+  "unlockedToast": {
+    "message": "Entsperrt: Einträge werden nach dem Wiederherstellen der Gruppe aus der Liste entfernt"
+  },
+  "unpinTab": {
+    "message": "Anheftung für diese URL aufheben"
+  },
+  "unpinnedToast": {
+    "message": "Anheftung aufgehoben"
+  },
+  "urlDisplayDesc": {
+    "message": "Wähle, wie URLs unter den Tab-Titeln in der Liste erscheinen."
+  },
+  "urlDisplayTitle": {
+    "message": "URL-Anzeige"
+  },
+  "urlDomain": {
+    "message": "Nur Domain"
+  },
+  "urlDomainTitle": {
+    "message": "Nur die Domain anzeigen"
+  },
+  "urlFull": {
+    "message": "Vollständig"
+  },
+  "urlFullTitle": {
+    "message": "Vollständige URL anzeigen, bei Bedarf umbrechen"
+  },
+  "urlNone": {
+    "message": "Keine"
+  },
+  "urlNoneTitle": {
+    "message": "Nur den Titel anzeigen, keine URL"
+  },
+  "urlTruncated": {
+    "message": "Gekürzt"
+  },
+  "urlTruncatedTitle": {
+    "message": "Lange URLs kürzen"
+  },
+  "versionCommit": {
+    "message": "Commit zu Version {version} anzeigen ({commit})"
+  },
+  "viewGithubAria": {
+    "message": "GogoTab-Repository auf GitHub öffnen (neuer Tab)"
+  },
+  "webdavBackedUp": {
+    "message": "Auf WebDAV gesichert: {fileName}"
+  },
+  "webdavBackupNow": {
+    "message": "Jetzt sichern"
+  },
+  "webdavConfigReadFailed": {
+    "message": "WebDAV-Einstellungen konnten nicht gelesen werden: {detail}"
+  },
+  "webdavDesc": {
+    "message": "Lädt GogoTab-Backups regelmäßig per WebDAV hoch. Chrome muss laufen und der Server muss WebDAV-PUT unterstützen."
+  },
+  "webdavDialogDesc": {
+    "message": "WebDAV-Ordnerdaten eingeben. URL ist erforderlich, Benutzername und Passwort sind optional."
+  },
+  "webdavDialogEdit": {
+    "message": "Einstellungen für automatisches Backup"
+  },
+  "webdavDialogEnable": {
+    "message": "Automatisches Backup aktivieren"
+  },
+  "webdavDialogTitle": {
+    "message": "Einstellungen für automatisches Backup"
+  },
+  "webdavDisabledToast": {
+    "message": "Automatisches Backup deaktiviert"
+  },
+  "webdavEdit": {
+    "message": "Bearbeiten"
+  },
+  "webdavEnable": {
+    "message": "Automatisches Backup aktivieren"
+  },
+  "webdavEnabledToast": {
+    "message": "Automatisches Backup aktiviert"
+  },
+  "webdavIntervalAria": {
+    "message": "Backup-Intervall in Stunden"
+  },
+  "webdavIntervalInvalid": {
+    "message": "Gib eine ganze Zahl zwischen {min} und {max} Stunden ein"
+  },
+  "webdavIntervalLabel": {
+    "message": "Backup-Intervall"
+  },
+  "webdavPasswordLabel": {
+    "message": "Passwort (optional)"
+  },
+  "webdavPermissionDenied": {
+    "message": "Kein Zugriff auf diese WebDAV-URL erlaubt. Einstellungen wurden nicht gespeichert."
+  },
+  "webdavSaveChanges": {
+    "message": "Änderungen speichern"
+  },
+  "webdavSaveEnable": {
+    "message": "Speichern und aktivieren"
+  },
+  "webdavSavedToast": {
+    "message": "WebDAV-Einstellungen gespeichert"
+  },
+  "webdavTitle": {
+    "message": "Automatisches Backup"
+  },
+  "webdavUrlLabel": {
+    "message": "URL (erforderlich)"
+  },
+  "webdavUrlRequired": {
+    "message": "URL ist erforderlich. Gib eine WebDAV-URL ein."
+  },
+  "webdavUsernameLabel": {
+    "message": "Benutzername (optional)"
+  },
+  "wechat": {
+    "message": "WeChat"
+  },
+  "wechatQrAlt": {
+    "message": "WeChat-Zahlungs-QR-Code"
+  }
+}

@@ -605,6 +605,9 @@ test('URL display preference defaults to full and accepts four modes', () => {
   assert.equal(invalid.settings.urlDisplay, 'full');
   const language = sanitizeState({ settings: { language: 'zh-CN' } }, NOW);
   assert.equal(language.settings.language, 'zh-CN');
+  for (const language of ['zh-TW', 'ja', 'de', 'ko']) {
+    assert.equal(sanitizeState({ settings: { language } }, NOW).settings.language, language);
+  }
   assert.equal(sanitizeState({ settings: { language: 'fr' } }, NOW).settings.language, 'auto');
   const olderLanguageDefault = sanitizeState({
     settings: { language: 'en' },

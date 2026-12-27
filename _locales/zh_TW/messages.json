@@ -1,0 +1,779 @@
+{
+  "actionDefaultTitle": {
+    "message": "GogoTab：收納目前分頁"
+  },
+  "actionOpenHome": {
+    "message": "開啟首頁"
+  },
+  "actionStashCurrent": {
+    "message": "收納目前分頁"
+  },
+  "actionStashWindow": {
+    "message": "收納目前視窗"
+  },
+  "actionTitleOpen": {
+    "message": "GogoTab：開啟首頁"
+  },
+  "actionTitleStash": {
+    "message": "GogoTab：收納目前視窗"
+  },
+  "actionTitleStashCurrent": {
+    "message": "GogoTab：收納目前分頁"
+  },
+  "actionTitleStashed": {
+    "message": "GogoTab：已收納 {count} 個分頁"
+  },
+  "alipay": {
+    "message": "支付寶"
+  },
+  "alipayQrAlt": {
+    "message": "支付寶收款碼"
+  },
+  "backToList": {
+    "message": "回到分頁清單"
+  },
+  "brandHomeAria": {
+    "message": "GogoTab 清單首頁"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "clearSearch": {
+    "message": "清除搜尋"
+  },
+  "close": {
+    "message": "關閉"
+  },
+  "closeEdit": {
+    "message": "關閉編輯"
+  },
+  "closeSponsor": {
+    "message": "關閉贊助視窗"
+  },
+  "collapseGroup": {
+    "message": "收合群組"
+  },
+  "collapsedNote": {
+    "message": "已收合 · {count} 個分頁"
+  },
+  "commandOpenDashboard": {
+    "message": "開啟分頁清單"
+  },
+  "commandStashWindow": {
+    "message": "收納目前視窗的全部分頁"
+  },
+  "confirmDeleteEntry": {
+    "message": "永久刪除這 {count} 個分頁後無法還原，確定繼續嗎？"
+  },
+  "confirmEmptyTrash": {
+    "message": "清空回收桶後無法還原，確定繼續嗎？"
+  },
+  "confirmResetSettings": {
+    "message": "重設為預設值？已收納的分頁不會被刪除。"
+  },
+  "createdAt": {
+    "message": "建立於 {date}"
+  },
+  "dataDeletedTab": {
+    "message": "已刪除的分頁"
+  },
+  "dataImportedLinksTitle": {
+    "message": "匯入的連結"
+  },
+  "dataLegacyTrashTitle": {
+    "message": "舊版備份的回收桶"
+  },
+  "dataLocalFile": {
+    "message": "本機檔案"
+  },
+  "dataUntitledGroup": {
+    "message": "未命名群組"
+  },
+  "dataUntitledTab": {
+    "message": "未命名分頁"
+  },
+  "deleteForever": {
+    "message": "永久刪除，無法還原"
+  },
+  "deleteForeverButton": {
+    "message": "永久刪除"
+  },
+  "deleteGroup": {
+    "message": "刪除目前群組"
+  },
+  "deleteTab": {
+    "message": "刪除目前網址"
+  },
+  "deletedForever": {
+    "message": "已永久刪除"
+  },
+  "dragHint": {
+    "message": "拖曳以移動或排序"
+  },
+  "editTabDesc": {
+    "message": "修改標題或網址，儲存後會立即更新清單。"
+  },
+  "editTabTitle": {
+    "message": "編輯分頁"
+  },
+  "editTabTooltip": {
+    "message": "編輯標題和網址"
+  },
+  "editUrlInvalid": {
+    "message": "請輸入有效的網址（支援 http://、https://、file://、ftp://）"
+  },
+  "editUrlRequired": {
+    "message": "請填寫網址"
+  },
+  "emptiedTrash": {
+    "message": "已清空回收桶（{entries} 筆 · {tabs} 個分頁）"
+  },
+  "emptyStateTitle": {
+    "message": "目前很清爽，還沒有收納任何分頁"
+  },
+  "emptyTrash": {
+    "message": "清空回收桶"
+  },
+  "errBackgroundNoResponse": {
+    "message": "擴充功能背景沒有回應，請重新整理本頁後再試"
+  },
+  "errBackgroundUnavailable": {
+    "message": "無法連線擴充功能背景，請重新載入擴充功能後再試"
+  },
+  "errBackupMissingGroups": {
+    "message": "備份檔案缺少 groups 陣列"
+  },
+  "errBackupNoTabs": {
+    "message": "備份裡沒有可匯入的網頁分頁"
+  },
+  "errCurrentWindowMissing": {
+    "message": "找不到目前視窗"
+  },
+  "errEditTabNotFound": {
+    "message": "找不到要編輯的分頁"
+  },
+  "errFileEmpty": {
+    "message": "檔案內容為空"
+  },
+  "errGroupGone": {
+    "message": "該群組已不存在"
+  },
+  "errGroupNotFound": {
+    "message": "找不到該群組"
+  },
+  "errInvalidImportPayload": {
+    "message": "匯入資料無效"
+  },
+  "errInvalidUrl": {
+    "message": "請輸入有效的網址（支援 http://、https://、file://、ftp://）"
+  },
+  "errJsonParse": {
+    "message": "JSON 解析失敗：{detail}"
+  },
+  "errLandingTabMissing": {
+    "message": "找不到用於展示清單的分頁"
+  },
+  "errLegacyMissingItems": {
+    "message": "這不是有效的舊版本機備份（缺少 items 陣列）"
+  },
+  "errLegacyMissingRoot": {
+    "message": "這不是有效的舊版本機備份（缺少 root 節點）"
+  },
+  "errMoveGroupNotFound": {
+    "message": "找不到要移動的群組"
+  },
+  "errMoveTabNotFound": {
+    "message": "找不到要移動的分頁"
+  },
+  "errNoUrlsInText": {
+    "message": "沒有在文字中找到可匯入的網址"
+  },
+  "errOpenWindow": {
+    "message": "無法開啟新視窗：{detail}"
+  },
+  "errOperationFailed": {
+    "message": "操作失敗"
+  },
+  "errTabGone": {
+    "message": "該分頁已不在清單中"
+  },
+  "errTabNotFound": {
+    "message": "找不到該分頁"
+  },
+  "errTrashEntryNotFound": {
+    "message": "找不到回收桶項目"
+  },
+  "errUnknownBackup": {
+    "message": "無法識別的備份格式"
+  },
+  "errUnknownJsonBackup": {
+    "message": "無法識別的 JSON 備份格式（需要 GogoTab 備份或舊版本機備份）"
+  },
+  "errUnknownOperation": {
+    "message": "未知操作：{type}"
+  },
+  "errUrlNotRestorable": {
+    "message": "這個網址無法由擴充功能還原"
+  },
+  "errWebdavAuthStatus": {
+    "message": "WebDAV 認證失敗，請檢查使用者名稱和密碼（HTTP {status}{detail}）"
+  },
+  "errWebdavConnect": {
+    "message": "無法連線 WebDAV 伺服器：{detail}"
+  },
+  "errWebdavCredentialsInUrl": {
+    "message": "請不要把帳號密碼寫在網址裡，分別填到使用者名稱和密碼框"
+  },
+  "errWebdavMissingUrl": {
+    "message": "請填寫 WebDAV 網址"
+  },
+  "errWebdavMissingUrlConfig": {
+    "message": "請先填寫 WebDAV 網址"
+  },
+  "errWebdavNotFoundStatus": {
+    "message": "WebDAV 網址不存在（HTTP {status}{detail}）"
+  },
+  "errWebdavPermissionMissing": {
+    "message": "尚未授權存取該 WebDAV 網址，請在設定頁重新儲存並允許存取"
+  },
+  "errWebdavProtocol": {
+    "message": "WebDAV 網址必須以 http:// 或 https:// 開頭"
+  },
+  "errWebdavQuery": {
+    "message": "WebDAV 網址不要帶 ? 或 # 參數，請填寫目錄網址"
+  },
+  "errWebdavRemoteDirStatus": {
+    "message": "WebDAV 遠端目錄不存在（HTTP {status}{detail}）"
+  },
+  "errWebdavUploadFailedStatus": {
+    "message": "WebDAV 上傳失敗（HTTP {status}{detail}）"
+  },
+  "errWebdavUrlFormat": {
+    "message": "WebDAV 網址格式不正確"
+  },
+  "every": {
+    "message": "每"
+  },
+  "expandGroup": {
+    "message": "展開群組"
+  },
+  "exportButton": {
+    "message": "匯出備份"
+  },
+  "exportDesc": {
+    "message": "備份包含所有群組、釘選和鎖定狀態及回收桶項目。檔案只會下載到你的電腦。"
+  },
+  "exportTitle": {
+    "message": "匯出備份"
+  },
+  "exportedBackup": {
+    "message": "已匯出備份：{groups} 個群組、{tabs} 個分頁"
+  },
+  "extDescription": {
+    "message": "一鍵收納分頁，釋放記憶體。支援群組整理、搜尋、釘選與鎖定、回收桶、備份匯入匯出和 WebDAV 自動備份。"
+  },
+  "fieldTitle": {
+    "message": "標題"
+  },
+  "fieldUrl": {
+    "message": "網址"
+  },
+  "groupCreated": {
+    "message": "已新增群組"
+  },
+  "groupNameAria": {
+    "message": "群組名稱"
+  },
+  "groupNamePlaceholder": {
+    "message": "為這個群組命名"
+  },
+  "groupsAria": {
+    "message": "已收納的分頁群組"
+  },
+  "hidePassword": {
+    "message": "隱藏密碼"
+  },
+  "hours": {
+    "message": "小時"
+  },
+  "importAddedTrash": {
+    "message": "，回收桶新增 {entries} 筆"
+  },
+  "importBackup": {
+    "message": "匯入備份"
+  },
+  "importClear": {
+    "message": "取消選擇"
+  },
+  "importConfirm": {
+    "message": "確認匯入"
+  },
+  "importConfirmReplace": {
+    "message": "取代現有清單會先清空目前所有群組和回收桶，確定繼續嗎？"
+  },
+  "importDesc": {
+    "message": "把以前收藏的分頁匯入 GogoTab，或者還原自己的 GogoTab 備份。"
+  },
+  "importFileTooLarge": {
+    "message": "檔案超過 25 MB，請確認選擇的是分頁備份而不是其他檔案。"
+  },
+  "importHintHtml": {
+    "message": "支援：GogoTab 備份 JSON、舊版本機備份 JSON（含 <code>items</code> 和 <code>root</code>）、帶 <code>groups</code> 的分頁 JSON，以及每行一個網址的 .txt 文字。"
+  },
+  "importMergeDesc": {
+    "message": "保留現有清單；已經存在的網址會跳過。"
+  },
+  "importMergeTitle": {
+    "message": "合併匯入"
+  },
+  "importMerged": {
+    "message": "已合併匯入：新增 {groups} 個群組、{tabs} 個分頁"
+  },
+  "importNothingNew": {
+    "message": "。沒有新增群組，可能這些分頁已經在清單裡了。"
+  },
+  "importReadFailed": {
+    "message": "讀取檔案失敗：{detail}"
+  },
+  "importReplaceDesc": {
+    "message": "匯入前清空現有的群組和回收桶。設定不會受到影響。"
+  },
+  "importReplaceTitle": {
+    "message": "取代現有清單"
+  },
+  "importReplaced": {
+    "message": "已取代並匯入 {groups} 個群組、{tabs} 個分頁"
+  },
+  "importSkippedDuplicates": {
+    "message": "，已跳過 {count} 個現有網址"
+  },
+  "importStepFile": {
+    "message": "選擇備份檔案"
+  },
+  "importStepMode": {
+    "message": "選擇匯入方式"
+  },
+  "importTitle": {
+    "message": "匯入備份"
+  },
+  "languageAuto": {
+    "message": "自動（跟隨瀏覽器）"
+  },
+  "languageDesc": {
+    "message": "預設跟隨瀏覽器語言；沒有符合的語言時使用英文。"
+  },
+  "languageTitle": {
+    "message": "介面語言"
+  },
+  "lastBackupAt": {
+    "message": "最近一次備份：{time}"
+  },
+  "lastBackupFailed": {
+    "message": "上次備份失敗：{detail}"
+  },
+  "lastBackupNever": {
+    "message": "最近一次備份：尚未備份"
+  },
+  "loadDataFailed": {
+    "message": "載入資料失敗：{detail}。請嘗試關閉並重新開啟本頁。"
+  },
+  "loadSettingsFailed": {
+    "message": "載入設定失敗：{detail}。請重新整理本頁重試。"
+  },
+  "loadingData": {
+    "message": "正在讀取本機資料…"
+  },
+  "lockGroup": {
+    "message": "鎖定目前群組"
+  },
+  "locked": {
+    "message": "已鎖定"
+  },
+  "lockedToast": {
+    "message": "已鎖定：還原本組後項目仍會保留"
+  },
+  "maxHundred": {
+    "message": "最多保留最近 100 筆"
+  },
+  "menuStashOtherWindows": {
+    "message": "收納其他視窗的全部分頁"
+  },
+  "menuStashTab": {
+    "message": "收納目前分頁"
+  },
+  "menuStashWindow": {
+    "message": "收納本視窗全部分頁"
+  },
+  "movedTabToTrash": {
+    "message": "已把分頁移入回收桶"
+  },
+  "movedTabsToTrash": {
+    "message": "已把 {count} 個分頁移入回收桶"
+  },
+  "noRestorableTabs": {
+    "message": "這個群組裡沒有可還原的分頁"
+  },
+  "noResultsDefault": {
+    "message": "試試更短的關鍵字，或檢查一下網址。"
+  },
+  "noResultsQuery": {
+    "message": "沒有標題、網址或群組名稱包含「{query}」的已收納分頁。"
+  },
+  "noResultsTitle": {
+    "message": "沒有找到符合的分頁"
+  },
+  "optionsAria": {
+    "message": "設定、匯入與匯出"
+  },
+  "optionsStats": {
+    "message": "目前清單：{groups} 個群組 · {tabs} 個分頁；回收桶：{entries} 筆 · {trashTabs} 個分頁"
+  },
+  "overviewEmpty": {
+    "message": "還沒有收納任何分頁。"
+  },
+  "overviewStats": {
+    "message": "共 {groups} 個群組、{tabs} 個分頁 · 點選標題還原，拖曳可整理"
+  },
+  "pageTitleDashboard": {
+    "message": "GogoTab 分頁收納"
+  },
+  "pageTitleDashboardCount": {
+    "message": "GogoTab · {count} 個分頁"
+  },
+  "pageTitleOptions": {
+    "message": "GogoTab 設定與資料"
+  },
+  "pinTab": {
+    "message": "釘選目前網址"
+  },
+  "pinnedCount": {
+    "message": "已釘選：{count}"
+  },
+  "pinnedToast": {
+    "message": "已釘選：還原後仍保留在清單中"
+  },
+  "prefsDesc": {
+    "message": "修改後會立即儲存，不需要點儲存按鈕。"
+  },
+  "prefsTitle": {
+    "message": "使用偏好"
+  },
+  "previewMoreGroups": {
+    "message": "… 還有 {count} 個群組"
+  },
+  "previewNoGroups": {
+    "message": "沒有要加入清單的群組"
+  },
+  "previewSkipped": {
+    "message": "已跳過 {count} 個無法還原的網址，包括瀏覽器內建頁、擴充功能頁或格式錯誤的網址。"
+  },
+  "previewSummary": {
+    "message": "{groups} 個群組 · {tabs} 個分頁"
+  },
+  "previewTrashSummary": {
+    "message": " · 回收桶 {entries} 筆 / {tabs} 個分頁"
+  },
+  "renameGroupTitle": {
+    "message": "點選重新命名群組"
+  },
+  "resetButton": {
+    "message": "重設為預設值"
+  },
+  "resetDesc": {
+    "message": "只重設上面的偏好，不會刪除任何已收納的分頁。"
+  },
+  "resetDoneToast": {
+    "message": "已重設為預設值"
+  },
+  "resetTitle": {
+    "message": "重設為預設值"
+  },
+  "restore": {
+    "message": "還原"
+  },
+  "restoreGroup": {
+    "message": "還原目前群組"
+  },
+  "restoreToList": {
+    "message": "還原到清單"
+  },
+  "restoredCount": {
+    "message": "已還原 {count} 個分頁"
+  },
+  "restoredGroupCleared": {
+    "message": "已還原分頁，這個群組已清空"
+  },
+  "restoredKeptSuffix": {
+    "message": "；{count} 個釘選或鎖定項目仍保留在清單中"
+  },
+  "restoredLocked": {
+    "message": "已還原分頁；群組已鎖定，項目仍保留在清單中"
+  },
+  "restoredPinned": {
+    "message": "已還原分頁；釘選的項目仍保留在清單中"
+  },
+  "restoredTab": {
+    "message": "已還原分頁"
+  },
+  "restoredToList": {
+    "message": "已還原 {count} 個分頁到清單"
+  },
+  "save": {
+    "message": "儲存"
+  },
+  "savedToast": {
+    "message": "已儲存"
+  },
+  "searchAria": {
+    "message": "搜尋已收納的分頁"
+  },
+  "searchMatch": {
+    "message": "搜尋「{query}」：符合 {tabs} 個分頁，共 {groups} 個群組"
+  },
+  "searchNoMatch": {
+    "message": "搜尋「{query}」：沒有符合結果"
+  },
+  "searchPlaceholder": {
+    "message": "搜尋標題或網址…"
+  },
+  "setBackgroundDesc": {
+    "message": "開啟後仍停留在清單頁，方便一次還原多個分頁。"
+  },
+  "setBackgroundTitle": {
+    "message": "單個還原時在背景開啟"
+  },
+  "setDedupeDesc": {
+    "message": "如果網址已經在這個清單裡，就不再次加入。"
+  },
+  "setDedupeTitle": {
+    "message": "收納時跳過重複網址"
+  },
+  "setIconActionDesc": {
+    "message": "預設只收納目前分頁；也可以改為收納目前視窗，或只開啟首頁。"
+  },
+  "setIconActionTitle": {
+    "message": "點選工具列圖示時"
+  },
+  "setNewWindowDesc": {
+    "message": "關閉後，整組分頁會在目前視窗開啟。"
+  },
+  "setNewWindowTitle": {
+    "message": "整組還原時在新視窗開啟"
+  },
+  "setSkipPinnedDesc": {
+    "message": "瀏覽器裡已經「釘選」的分頁會留在原位，不被收進清單。"
+  },
+  "setSkipPinnedTitle": {
+    "message": "收納時跳過釘選分頁"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "shortcutOpenPage": {
+    "message": "開啟本頁"
+  },
+  "shortcutStashWindow": {
+    "message": "收納目前視窗"
+  },
+  "shortcuts": {
+    "message": "快速鍵"
+  },
+  "showPassword": {
+    "message": "顯示密碼"
+  },
+  "sourceGogoTabBackup": {
+    "message": "GogoTab 備份"
+  },
+  "sourceGogoTabLegacyBackup": {
+    "message": "GogoTab 備份（舊格式）"
+  },
+  "sourceGroupsJson": {
+    "message": "群組 JSON"
+  },
+  "sourceJsonBackup": {
+    "message": "JSON 備份"
+  },
+  "sourceLegacyLocalBackup": {
+    "message": "舊版本機備份"
+  },
+  "sourceRepo": {
+    "message": "GogoTab 原始碼儲存庫"
+  },
+  "sourceUrlText": {
+    "message": "網址文字"
+  },
+  "sponsor": {
+    "message": "贊助"
+  },
+  "sponsorSub": {
+    "message": "如果這個擴充功能對你有幫助，歡迎請作者喝杯咖啡。"
+  },
+  "sponsorTitle": {
+    "message": "贊助 GogoTab"
+  },
+  "tabUpdated": {
+    "message": "已更新分頁"
+  },
+  "tabsCount": {
+    "message": "{count} 個分頁"
+  },
+  "titlePlaceholder": {
+    "message": "留空則使用網站網域"
+  },
+  "trash": {
+    "message": "回收桶"
+  },
+  "trashCloseAria": {
+    "message": "關閉回收桶"
+  },
+  "trashCount": {
+    "message": "共 {count} 筆 · 最多保留最近 100 筆"
+  },
+  "trashDialogDesc": {
+    "message": "刪除的群組和分頁會先放在這裡，之後可以還原到清單。清空或永久刪除後無法找回。"
+  },
+  "trashEmptyDesc": {
+    "message": "刪除的群組和分頁會出現在這裡，可以隨時還原。"
+  },
+  "trashEmptyTitle": {
+    "message": "回收桶是空的"
+  },
+  "trashGroupSuffix": {
+    "message": " · 群組"
+  },
+  "trashMeta": {
+    "message": "分頁：{count} · 刪除時間：{date}"
+  },
+  "undo": {
+    "message": "復原"
+  },
+  "undoDelete": {
+    "message": "已復原刪除動作"
+  },
+  "unlockGroup": {
+    "message": "解鎖目前群組"
+  },
+  "unlockedToast": {
+    "message": "已解鎖：還原本組後項目會從清單移除"
+  },
+  "unpinTab": {
+    "message": "取消釘選目前網址"
+  },
+  "unpinnedToast": {
+    "message": "已取消釘選"
+  },
+  "urlDisplayDesc": {
+    "message": "控制清單中每個分頁標題下方網址的顯示形式。"
+  },
+  "urlDisplayTitle": {
+    "message": "URL 顯示"
+  },
+  "urlDomain": {
+    "message": "僅網域"
+  },
+  "urlDomainTitle": {
+    "message": "只顯示網域"
+  },
+  "urlFull": {
+    "message": "完整"
+  },
+  "urlFullTitle": {
+    "message": "顯示完整網址，可換行"
+  },
+  "urlNone": {
+    "message": "無"
+  },
+  "urlNoneTitle": {
+    "message": "只顯示標題，不顯示網址"
+  },
+  "urlTruncated": {
+    "message": "縮短"
+  },
+  "urlTruncatedTitle": {
+    "message": "縮短過長的網址"
+  },
+  "versionCommit": {
+    "message": "檢視版本 {version} 對應的提交 {commit}"
+  },
+  "viewGithubAria": {
+    "message": "在 GitHub 開啟 GogoTab 原始碼儲存庫（新分頁）"
+  },
+  "webdavBackedUp": {
+    "message": "已備份到 WebDAV：{fileName}"
+  },
+  "webdavBackupNow": {
+    "message": "立即備份"
+  },
+  "webdavConfigReadFailed": {
+    "message": "讀取 WebDAV 設定失敗：{detail}"
+  },
+  "webdavDesc": {
+    "message": "透過 WebDAV 定時上傳 GogoTab 備份檔案。需要保持 Chrome 執行，且伺服器必須支援 WebDAV 的 PUT 上傳。"
+  },
+  "webdavDialogDesc": {
+    "message": "填寫 WebDAV 目錄資訊；網址必填，使用者名稱和密碼可選。"
+  },
+  "webdavDialogEdit": {
+    "message": "自動備份設定"
+  },
+  "webdavDialogEnable": {
+    "message": "啟用自動備份"
+  },
+  "webdavDialogTitle": {
+    "message": "自動備份設定"
+  },
+  "webdavDisabledToast": {
+    "message": "已關閉自動備份"
+  },
+  "webdavEdit": {
+    "message": "編輯"
+  },
+  "webdavEnable": {
+    "message": "啟用自動備份"
+  },
+  "webdavEnabledToast": {
+    "message": "已啟用自動備份"
+  },
+  "webdavIntervalAria": {
+    "message": "備份間隔（小時）"
+  },
+  "webdavIntervalInvalid": {
+    "message": "備份間隔請輸入 {min} 到 {max} 之間的整數小時"
+  },
+  "webdavIntervalLabel": {
+    "message": "備份間隔"
+  },
+  "webdavPasswordLabel": {
+    "message": "密碼（可選）"
+  },
+  "webdavPermissionDenied": {
+    "message": "未授權存取該 WebDAV 網址，設定未儲存"
+  },
+  "webdavSaveChanges": {
+    "message": "儲存變更"
+  },
+  "webdavSaveEnable": {
+    "message": "儲存並啟用"
+  },
+  "webdavSavedToast": {
+    "message": "WebDAV 設定已儲存"
+  },
+  "webdavTitle": {
+    "message": "自動備份"
+  },
+  "webdavUrlLabel": {
+    "message": "網址（必填）"
+  },
+  "webdavUrlRequired": {
+    "message": "網址為必填，請填寫 WebDAV 網址。"
+  },
+  "webdavUsernameLabel": {
+    "message": "使用者名稱（可選）"
+  },
+  "wechat": {
+    "message": "WeChat"
+  },
+  "wechatQrAlt": {
+    "message": "WeChat 收款碼"
+  }
+}

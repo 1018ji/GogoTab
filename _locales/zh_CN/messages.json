@@ -270,7 +270,7 @@
     "message": "已导出备份：{groups} 个分组、{tabs} 个标签页"
   },
   "extDescription": {
-    "message": "一键收纳当前窗口标签页，释放内存；支持分组、固定、锁定、搜索、回收站、备份导入导出和 WebDAV 自动备份。"
+    "message": "一键收纳标签页，释放内存。支持分组整理、搜索、固定与锁定、回收站、备份导入导出和 WebDAV 自动备份。"
   },
   "fieldTitle": {
     "message": "标题"
