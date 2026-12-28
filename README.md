@@ -11,11 +11,23 @@ GogoTab 是一个 Chrome 标签页收纳扩展。点击工具栏图标可收纳�
 <!-- VERSION_END -->
 
 <p align="center">
-  <img src="img/empty-state.png" width="420" alt="GogoTab 空列表首页（英文界面）" />
-  <img src="img/dashboard.png" width="420" alt="GogoTab 英文数据示例" />
+  <img src="img/dashboard.png" width="760" alt="GogoTab 英文界面：有数据的标签列表" />
+  <br />
+  <sub>标签列表</sub>
 </p>
 
-![GogoTab 英语设置页](img/options.png)
+<table width="100%" cellspacing="0" cellpadding="8">
+  <tr>
+    <td align="center" width="50%">
+      <img src="img/empty-state.png" width="340" alt="GogoTab 空列表首页（英文界面）" />
+      <br /><sub>空列表首页</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="img/options.png" width="340" alt="GogoTab 英语设置页" />
+      <br /><sub>设置页</sub>
+    </td>
+  </tr>
+</table>
 
 ## 安装
 
