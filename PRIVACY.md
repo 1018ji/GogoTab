@@ -1,115 +1,115 @@
-# GogoTab 隐私政策
+# GogoTab Privacy Policy
 
-生效日期：2026-12-25
+Effective date: December 25, 2026
 
-GogoTab（以下简称“本扩展”）是一款 Chrome 标签页收纳与恢复工具，由 1018ji 开发和维护。本政策说明本扩展如何处理与保护用户数据。
+GogoTab (the "Extension") is a Chrome tab organization and restoration tool developed and maintained by 1018ji. This policy explains how the Extension handles and protects user data.
 
-## 一、我们处理哪些数据
+## 1. Data We Process
 
-### 1. 标签页收纳数据（网络记录）
+### 1.1 Stashed tab data (web history)
 
-当你使用收纳功能或导入备份时，本扩展会在本机保存以下信息，用于生成和恢复标签页列表：
+When you use the stashing feature or import a backup, the Extension stores the following information locally to create and restore your tab list:
 
-- 已收纳标签页的标题、网址、创建时间和收纳时间；
-- 分组名称、分组创建与更新时间、折叠状态和锁定状态；
-- 标签页的固定状态；
-- 回收站中的分组和标签页条目，包括删除时间、原分组位置和原标签页位置。
+- Titles, URLs, creation times, and stash times of stashed tabs;
+- Group names, group creation and update times, collapsed state, and locked state;
+- Pinned state of tabs;
+- Trash entries for groups and tabs, including deletion times and original group and tab positions.
 
-本扩展**不会**读取网页正文、表单内容、输入记录、图片、音视频或网页内的其他内容，也没有向网页注入内容脚本。
+The Extension **does not** read page content, form data, input history, images, audio, video, or other content within web pages, and it does not inject content scripts into pages.
 
-### 2. 扩展设置
+### 1.2 Extension settings
 
-本扩展在本机保存你修改过的使用偏好，包括收纳去重、跳过固定标签页、整组恢复窗口方式、单条恢复前后台方式、工具栏图标点击行为、网址显示方式和备份设置。
+The Extension stores your preferences locally, including duplicate URL skipping, skipping pinned tabs, whether restored groups open in a new window, whether single restored tabs open in the background, toolbar icon click behavior, URL display format, and backup settings.
 
-### 3. WebDAV 配置（身份验证信息，仅在用户填写时）
+### 1.3 WebDAV configuration (authentication information, only when you provide it)
 
-如果你填写 WebDAV 自动备份配置，本扩展会在本机保存：
+If you configure WebDAV automatic backup, the Extension stores locally:
 
-- WebDAV 目录地址；
-- 可选的用户名和密码；
-- 备份间隔、是否启用自动备份、最近一次备份或尝试时间、最近一次错误信息和最近一次备份文件名。
+- The WebDAV directory URL;
+- Optional username and password;
+- Backup interval, whether automatic backup is enabled, the last backup or attempt time, the last error message, and the last backup filename.
 
-用户名和密码仅用于访问你自行填写的 WebDAV 服务器。
+Your username and password are used only to access the WebDAV server you configure.
 
-### 4. 我们不收集的数据
+### 1.4 Data we do not collect
 
-本扩展不收集个人身份信息、健康信息、财务和付款信息、个人通讯、位置信息或用户活动（点击、鼠标、键盘操作记录）；不接入广告、统计或用户画像服务。
+The Extension does not collect personally identifiable information, health information, financial or payment information, personal communications, location information, or user activity (clicks, mouse, or keyboard input). It does not include advertising, analytics, or user profiling services.
 
-## 二、数据用途与有限使用
+## 2. How We Use Data and Limited Use
 
-上述数据仅用于提供以下用户可见功能：
+The data above is used only to provide the following user-facing features:
 
-- 把标签页收纳为本地分组列表，并在稍后恢复；
-- 搜索、编辑、固定、锁定、拖动整理、折叠、删除和从回收站恢复；
-- 导入／导出你自己的备份；
-- 按你的配置执行 WebDAV 自动备份和手动备份。
+- Stashing tabs into local groups for later restoration;
+- Searching, editing, pinning, locking, drag-and-drop organizing, collapsing, deleting, and restoring from the trash;
+- Importing and exporting your own backups;
+- Running WebDAV automatic and manual backups according to your settings.
 
-本扩展对用户数据的使用遵循 Chrome Web Store 用户数据政策，包括 Limited Use（有限使用）要求。具体而言：
+The Extension's use of user data complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. Specifically:
 
-- 不将数据出售、出租或用于广告；
-- 不将数据用于信用评估、借贷或与本扩展功能无关的分析；
-- 不将数据用于确定信用状况或提供与用户利益相关的其他目的；
-- 除为提供上述功能所必需、获得用户同意、法律要求或政策允许的安全调查外，不向第三方披露数据；
-- 不将用户数据用于本政策未说明的新用途；如需变更用途，会先更新本政策并在必要时重新取得同意。
+- We do not sell, rent, or use data for advertising;
+- We do not use data for creditworthiness, lending, or analytics unrelated to the Extension's features;
+- We do not use data to determine creditworthiness or for other purposes related to user benefits;
+- We do not disclose data to third parties except as necessary to provide these features, with user consent, as required by law, or for security investigations permitted by policy;
+- We do not use user data for purposes not described in this policy. If uses change, we will update this policy and obtain consent again where required.
 
-## 三、数据保存在哪里
+## 3. Where Data Is Stored
 
-### 本机存储
+### Local storage
 
-默认情况下，所有收纳数据、设置和 WebDAV 配置只保存在当前 Chrome 用户的 `chrome.storage.local` 中，不会发送给开发者或任何第三方服务器。
+By default, all stashed data, settings, and WebDAV configuration are stored only in the current Chrome user's `chrome.storage.local` and are not sent to the developer or any third-party server.
 
-### 用户主动触发的 WebDAV 上传
+### WebDAV uploads triggered by you
 
-只有当你主动填写并保存 WebDAV 配置、启用自动备份或点击“立即备份”后，本扩展才会向**你指定的 WebDAV 服务器**上传备份 JSON 文件。
+Only after you actively save WebDAV configuration, enable automatic backup, or click "Back Up Now" will the Extension upload a backup JSON file to **the WebDAV server you specify**.
 
-上传内容包括：分组及其中的标签页标题、网址、创建时间、固定／锁定／折叠状态，以及回收站条目。备份不包含扩展设置和 WebDAV 账号密码。
+The upload includes groups and their tab titles, URLs, creation times, pinned/locked/collapsed state, and trash entries. Backups do not include Extension settings or WebDAV credentials.
 
-备份文件是未加密的 JSON。上传在传输层使用 HTTPS 时才会加密传输，使用普通 HTTP 时不会；WebDAV 用户名和密码通过 Basic Auth 请求头发送到你配置的服务器，Base64 编码不等于加密。请只使用你信任的 WebDAV 服务，并优先选择 HTTPS。该服务器由你选择和管理，其数据处理行为受你自己的配置及服务器提供方的政策约束，开发者无法访问该服务器上的备份。
+Backup files are unencrypted JSON. Data is encrypted in transit only when HTTPS is used; plain HTTP provides no transport encryption. WebDAV usernames and passwords are sent to your configured server in Basic Auth request headers, and Base64 encoding is not encryption. Use only WebDAV services you trust and prefer HTTPS. That server is selected and managed by you, and its handling of data is governed by your configuration and the server provider's policies. The developer cannot access backups stored on that server.
 
-### 导入与导出
+### Import and export
 
-导出的备份文件下载到你的本机，由你自行保管和决定是否分享。导入文件只在本机读取，不会上传给开发者。
+Exported backup files are downloaded to your local computer and are yours to keep and share. Imported files are read only locally and are not uploaded to the developer.
 
-## 四、第三方共享
+## 4. Third-Party Sharing
 
-- 本扩展不出售、不交易、不向无关第三方共享用户数据；
-- 本扩展不包含广告 SDK、分析 SDK 或统计埋点；
-- 列表顶栏的“GitHub”链接和“赞助”弹窗只在你主动点击时打开外部网页或本地收款码图片；打开 GitHub 页面时适用 GitHub 的隐私政策；
-- 网站图标由 Chrome 提供的内置图标接口显示，可能由浏览器按其自身机制请求网站图标，扩展不会取得你的浏览历史用于其他目的。
+- The Extension does not sell, trade, or share user data with unrelated third parties;
+- The Extension contains no advertising SDKs, analytics SDKs, or tracking beacons;
+- The "GitHub" link and the local sponsor dialog in the top bar open external pages or local payment QR images only when you actively click them. GitHub's privacy policy applies when you open GitHub pages;
+- Site icons are displayed through Chrome's built-in favicon API, which may request favicons according to Chrome's own behavior. The Extension does not obtain your browsing history for any other purpose.
 
-## 五、权限说明
+## 5. Permissions
 
-| 权限 | 用途 |
+| Permission | Purpose |
 | --- | --- |
-| `tabs` | 读取标签页标题和网址，收纳时关闭标签页，恢复时创建标签页 |
-| `storage`、`unlimitedStorage` | 在本机保存分组、标签页、回收站、设置和 WebDAV 配置 |
-| `contextMenus` | 在工具栏图标上提供收纳和打开列表的右键菜单 |
-| `favicon` | 通过 Chrome 本地图标接口显示网站图标 |
-| `alarms` | 在启用 WebDAV 自动备份时按设定间隔执行备份 |
-| 可选 HTTP/HTTPS 来源权限 | 仅在保存 WebDAV 配置时按你填写的服务器请求授权，用于上传备份 |
+| `tabs` | Read tab titles and URLs, close tabs when stashing, and create tabs when restoring |
+| `storage`, `unlimitedStorage` | Store groups, tabs, trash, settings, and WebDAV configuration locally |
+| `contextMenus` | Provide right-click menu actions for stashing and opening the list |
+| `favicon` | Display site icons through Chrome's local favicon API |
+| `alarms` | Run backups at the configured interval when WebDAV automatic backup is enabled |
+| Optional HTTP/HTTPS host permissions | Requested only for the server you enter when saving WebDAV configuration, used to upload backups |
 
-## 六、数据保存期限与删除方式
+## 6. Retention and Deletion
 
-- 本地数据会一直保存在当前 Chrome 用户配置中，直到你主动删除、清空回收站、移除相关分组或卸载扩展；
-- 你可以在扩展内清空回收站、删除分组或标签页，也可以清除扩展数据或卸载扩展来删除全部本地数据；
-- 回收站设计为最多保留最近 100 条记录，超出后会裁掉较旧条目；
-- 导出的备份文件及上传到你自行管理的 WebDAV 服务器上的备份由你保管和控制，删除扩展不会自动删除这些外部副本。
+- Local data remains in the current Chrome user profile until you delete it, empty the trash, remove groups, or uninstall the Extension;
+- You can empty the trash or delete groups and tabs within the Extension, or clear the Extension's data or uninstall it to remove all local data;
+- The trash is designed to keep at most the 100 most recent entries, removing older entries when the limit is exceeded;
+- Exported backup files and backups uploaded to a WebDAV server you manage are under your control. Uninstalling the Extension does not automatically delete these external copies.
 
-## 七、安全
+## 7. Security
 
-本扩展不加载远程代码，不向网页注入脚本，也不向开发者服务器上传数据。请妥善保管你的电脑、Chrome 配置、导出的备份文件以及 WebDAV 账号密码。如果使用 HTTP WebDAV 或不可信的 WebDAV 服务，数据传输和存储的安全性无法得到保证。
+The Extension does not load remote code, inject scripts into web pages, or upload data to the developer's servers. Keep your computer, Chrome profile, exported backups, and WebDAV credentials secure. When using HTTP WebDAV or an untrusted WebDAV service, data transmission and storage security cannot be guaranteed.
 
-## 八、未成年人
+## 8. Children
 
-本扩展不面向未满 14 周岁的儿童，也不会有意收集儿童的个人信息。
+The Extension is not directed to children under 14 and does not knowingly collect personal information from children.
 
-## 九、政策更新
+## 9. Policy Updates
 
-如本政策发生变更，会在此页面更新并修改生效日期。重大变更会在扩展或项目页面中提示。
+If this policy changes, it will be updated on this page with a new effective date. Significant changes will be noted in the Extension or on the project page.
 
-## 十、联系我们
+## 10. Contact
 
-如对本隐私政策或数据处理有疑问，请联系：
+For questions about this privacy policy or data handling:
 
-- 邮箱：hyy126126@126.com
-- 项目仓库：https://github.com/1018ji/GogoTab
+- Email: hyy126126@126.com
+- Repository: https://github.com/1018ji/GogoTab

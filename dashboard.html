@@ -37,34 +37,51 @@
             </button>
           </label>
           <a
-            class="btn btn-secondary"
+            class="btn btn-secondary btn-icon"
             href="https://github.com/1018ji/GogoTab"
             target="_blank"
             rel="noopener noreferrer"
             data-i18n-aria-label="viewGithubAria"
+            data-i18n-title="viewGithubAria"
             aria-label="在 GitHub 打开 GogoTab 开源仓库（新标签页）"
+            title="在 GitHub 打开 GogoTab 开源仓库（新标签页）"
           >
             <span class="ic" data-icon="github" aria-hidden="true"></span>
-            <span>GitHub</span>
           </a>
           <button
             id="btn-sponsor"
-            class="btn btn-secondary topbar-sponsor"
+            class="btn btn-secondary btn-icon topbar-sponsor"
             type="button"
             aria-haspopup="dialog"
             aria-controls="sponsor-dialog"
+            data-i18n-aria-label="sponsor"
+            data-i18n-title="sponsor"
+            aria-label="赞助"
+            title="赞助"
           >
             <span class="ic" data-icon="heart" aria-hidden="true"></span>
-            <span data-i18n="sponsor">赞助</span>
           </button>
-          <a class="btn btn-secondary" href="options.html" data-i18n-aria-label="optionsAria" aria-label="设置、导入与导出">
+          <a
+            class="btn btn-secondary btn-icon"
+            href="options.html"
+            data-i18n-aria-label="optionsAria"
+            data-i18n-title="settings"
+            aria-label="设置、导入与导出"
+            title="设置"
+          >
             <span class="ic" data-icon="settings"></span>
-            <span data-i18n="settings">设置</span>
           </a>
-          <button id="btn-trash" class="btn btn-secondary" type="button" data-i18n-aria-label="trash" aria-label="回收站">
+          <button
+            id="btn-trash"
+            class="btn btn-secondary btn-icon"
+            type="button"
+            data-i18n-aria-label="trash"
+            data-i18n-title="trash"
+            aria-label="回收站"
+            title="回收站"
+          >
             <span class="ic" data-icon="trash"></span>
-            <span data-i18n="trash">回收站</span>
-            <span id="trash-badge" class="count-chip soft" hidden>0</span>
+            <span id="trash-badge" class="count-chip soft topbar-badge" hidden>0</span>
           </button>
         </div>
       </header>

@@ -28,10 +28,7 @@ test('release staging copies runtime files and excludes README screenshots and d
   ];
   const excludedPaths = [
     'img/dashboard.png',
-    'img/edit-tab.png',
-    'img/search.png',
     'img/options.png',
-    'img/webdav.png',
     'img/empty-state.png',
     'README.md',
     'PRIVACY.md',

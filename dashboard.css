@@ -30,6 +30,18 @@
   color: var(--danger);
 }
 
+.top-actions .topbar-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: 1px solid var(--surface);
+  font-size: 10px;
+  pointer-events: none;
+}
+
 .searchbox {
   position: relative;
   display: flex;
@@ -331,8 +343,8 @@ main {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 6px 4px 6px 2px;
+  min-height: 44px;
+  padding: 4px 4px 4px 2px;
   border-radius: 9px;
   background: transparent;
   transition: background-color 0.12s ease, opacity 0.12s ease;
@@ -349,7 +361,7 @@ main {
 /* Dotted insertion slot shown while dragging a tab over a group. */
 .tab-drop-placeholder {
   flex: none;
-  height: 48px;
+  height: 44px;
   margin: 0;
   border: 2px dotted color-mix(in srgb, var(--focus) 82%, transparent);
   border-radius: 9px;
@@ -457,6 +469,14 @@ main {
   color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.search-hit {
+  padding: 1px 3px;
+  border-radius: 4px;
+  background: var(--highlight-bg);
+  color: var(--highlight-text);
+  font-weight: 650;
 }
 
 .tab-url-row {
@@ -1129,6 +1149,16 @@ main {
 @media (max-width: 620px) {
   .topbar {
     padding: 16px 14px 10px;
+  }
+
+  .top-actions {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .searchbox {
+    flex: 1 1 100px;
+    min-width: 0;
   }
 
   main {

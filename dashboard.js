@@ -9,6 +9,7 @@ import {
 } from './lib/model.js';
 import { hydrateStaticIcons, iconSpan } from './lib/icons.js';
 import { $, errorMessage, send } from './lib/ui.js';
+import { splitHighlight } from './lib/highlight.js';
 import { RELEASE } from './lib/version.js';
 import {
   missingShortcutCount,
@@ -52,6 +53,12 @@ function appendChildren(el, children) {
     if (Array.isArray(child)) appendChildren(el, child);
     else el.append(child.nodeType ? child : document.createTextNode(String(child)));
   }
+}
+
+function renderHighlightedText(text, query) {
+  return splitHighlight(text, query).map((part) => (
+    part.match ? node('mark', { class: 'search-hit' }, part.text) : part.text
+  ));
 }
 
 const els = {
@@ -425,15 +432,16 @@ function render() {
 
   // Groups
   const fragment = document.createDocumentFragment();
+  const query = view.query.trim();
   for (const item of visible.items) {
-    fragment.append(renderGroup(item.group, item.tabs, { searching: hasQuery }));
+    fragment.append(renderGroup(item.group, item.tabs, { searching: hasQuery, query }));
   }
   els.groups.replaceChildren(fragment);
 
   if (els.trashDialog.open) renderTrashDialog();
 }
 
-function renderGroup(group, tabsToShow, { searching }) {
+function renderGroup(group, tabsToShow, { searching, query = '' }) {
   const collapsed = group.collapsed && !searching;
   const pinnedCount = group.tabs.filter((tab) => tab.pinned).length;
   const editable = view.editingGroupId === group.id;
@@ -496,13 +504,15 @@ function renderGroup(group, tabsToShow, { searching }) {
     input.addEventListener('blur', () => void finish(true));
     titleRow = node('div', { class: 'group-title-row' }, input);
   } else {
+    const titleText = group.title
+      ? localizeDataLabel(group.title)
+      : t('dataUntitledGroup');
+    const titleContent = renderHighlightedText(titleText, query);
     const titleButton = node('button', {
       class: 'group-title-btn',
       type: 'button',
       title: t('renameGroupTitle')
-    }, group.title
-      ? localizeDataLabel(group.title)
-      : node('span', { class: 'untitled' }, t('dataUntitledGroup')));
+    }, group.title ? titleContent : node('span', { class: 'untitled' }, titleContent));
     titleButton.addEventListener('click', () => startRename(group.id));
     titleRow = node(
       'div',
@@ -592,13 +602,13 @@ function renderGroup(group, tabsToShow, { searching }) {
   }
 
   const list = node('ol', { class: 'tabs', 'aria-label': group.title || t('dataUntitledGroup') });
-  for (const tab of tabsToShow) list.append(renderTab(group, tab));
+  for (const tab of tabsToShow) list.append(renderTab(group, tab, { query }));
   attachDropTarget(card, list, group);
   card.append(list);
   return card;
 }
 
-function renderTab(group, tab) {
+function renderTab(group, tab, { query = '' } = {}) {
   const li = node('li', {
     class: `tab${tab.pinned ? ' pinned' : ''}`,
     dataset: { tabId: tab.id, groupId: group.id },
@@ -631,7 +641,7 @@ function renderTab(group, tab) {
   const titleButton = node('button', {
     class: 'tab-title',
     type: 'button'
-  }, tabTitle);
+  }, renderHighlightedText(tabTitle, query));
   titleButton.addEventListener('click', () => {
     void runButtonAction(titleButton, async () => {
       const result = await send('restoreTab', { groupId: group.id, tabId: tab.id });
@@ -649,7 +659,7 @@ function renderTab(group, tab) {
   const urlText = displayUrl(tab.url, urlDisplay);
   const urlRow = urlText
     ? node('div', { class: `tab-url-row${urlDisplay === 'full' ? ' is-full' : ''}` },
-      node('span', { class: 'tab-url' }, urlText))
+      node('span', { class: 'tab-url' }, renderHighlightedText(urlText, query)))
     : null;
   const main = node('div', { class: 'tab-main' }, titleButton, urlRow);
 
