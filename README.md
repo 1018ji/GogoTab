@@ -7,7 +7,7 @@ GogoTab 是一个 Chrome 标签页收纳扩展。点击工具栏图标可收纳�
 数据默认只保存在本机。界面支持 English、简体中文、繁體中文、日本語、Deutsch、한국어，默认跟随浏览器语言。个人及非商业使用免费，详见文末的[许可证](#许可证)。
 
 <!-- VERSION_START -->
-当前版本：[`v1.0.2+20261226.1489353`](https://github.com/1018ji/GogoTab/commit/14893530d65ab20ba0d01160c848dded69ad1585) · [下载最新版](https://github.com/1018ji/GogoTab/releases/latest) · [本次发布](https://github.com/1018ji/GogoTab/releases/tag/v1.0.2%2B20261226.1489353)
+当前版本：[`v1.0.3+20261228.051fa99`](https://github.com/1018ji/GogoTab/commit/051fa99a7a5751fe3eae5d523e709e8e2fc94db5) · [下载最新版](https://github.com/1018ji/GogoTab/releases/latest) · [本次发布](https://github.com/1018ji/GogoTab/releases/tag/v1.0.3%2B20261228.051fa99)
 <!-- VERSION_END -->
 
 <p align="center">
