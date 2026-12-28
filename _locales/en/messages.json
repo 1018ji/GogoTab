@@ -59,6 +59,9 @@
   "commandOpenDashboard": {
     "message": "Open tab list"
   },
+  "commandStashCurrent": {
+    "message": "Stash current tab"
+  },
   "commandStashWindow": {
     "message": "Stash all tabs in this window"
   },
@@ -317,9 +320,6 @@
   "importFileTooLarge": {
     "message": "The file is larger than 25 MB. Make sure you selected a tab backup, not another file."
   },
-  "importHintHtml": {
-    "message": "Supported: GogoTab backup JSON, legacy local backup JSON (with <code>items</code> and <code>root</code>), tab JSON with a <code>groups</code> array, and .txt files with one URL per line."
-  },
   "importMergeDesc": {
     "message": "Keep the existing list and skip URLs that are already there."
   },
@@ -425,9 +425,6 @@
   "optionsAria": {
     "message": "Settings, import and export"
   },
-  "optionsStats": {
-    "message": "Current list: groups {groups} · tabs {tabs}; Trash: items {entries} · tabs {trashTabs}"
-  },
   "overviewEmpty": {
     "message": "No tabs stashed yet."
   },
@@ -479,14 +476,8 @@
   "resetButton": {
     "message": "Reset defaults"
   },
-  "resetDesc": {
-    "message": "Resets the preferences above only; stashed tabs are not deleted."
-  },
   "resetDoneToast": {
     "message": "Settings reset to defaults"
-  },
-  "resetTitle": {
-    "message": "Reset to defaults"
   },
   "restore": {
     "message": "Restore"
@@ -536,6 +527,9 @@
   "searchPlaceholder": {
     "message": "Search titles or URLs…"
   },
+  "searchShortcutHint": {
+    "message": "Press / to search"
+  },
   "setBackgroundDesc": {
     "message": "Keeps you on the list page so you can restore several tabs in a row."
   },
@@ -569,11 +563,26 @@
   "settings": {
     "message": "Settings"
   },
+  "shortcutBound": {
+    "message": "Set"
+  },
   "shortcutOpenPage": {
     "message": "Open this page"
   },
+  "shortcutOpenSettings": {
+    "message": "Open Chrome shortcut settings"
+  },
+  "shortcutSettingsHint": {
+    "message": "In the page that opens, click the pencil next to a command, press your shortcut, then click outside the field to save it."
+  },
+  "shortcutSettingsIntro": {
+    "message": "These are the default shortcuts. If Chrome or another extension already uses one, it may remain unset."
+  },
   "shortcutStashWindow": {
     "message": "Stash this window"
+  },
+  "shortcutUnbound": {
+    "message": "Not set"
   },
   "shortcuts": {
     "message": "Shortcuts"

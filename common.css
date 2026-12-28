@@ -328,6 +328,65 @@ a {
   background: rgba(255, 255, 255, 0.26);
 }
 
+/* Shortcut badges shared by the dashboard and settings pages. */
+
+.shortcut-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.shortcut-op {
+  padding: 0 1px;
+  color: var(--faint);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 23px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
+  white-space: nowrap;
+}
+
+.shortcut-status {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.shortcut-status.is-bound {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.shortcut-status.is-unbound {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

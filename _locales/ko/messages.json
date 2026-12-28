@@ -59,6 +59,9 @@
   "commandOpenDashboard": {
     "message": "탭 목록 열기"
   },
+  "commandStashCurrent": {
+    "message": "현재 탭 보관"
+  },
   "commandStashWindow": {
     "message": "현재 창의 모든 탭 보관"
   },
@@ -317,9 +320,6 @@
   "importFileTooLarge": {
     "message": "파일이 25MB를 넘습니다. 다른 파일이 아닌 탭 백업을 선택하세요."
   },
-  "importHintHtml": {
-    "message": "지원 형식: GogoTab 백업 JSON, 이전 로컬 백업 JSON(<code>items</code> 및 <code>root</code> 포함), <code>groups</code> 배열이 있는 탭 JSON, 한 줄에 URL 하나씩 있는 .txt 파일."
-  },
   "importMergeDesc": {
     "message": "기존 목록을 유지하고 이미 있는 URL은 건너뜁니다."
   },
@@ -425,9 +425,6 @@
   "optionsAria": {
     "message": "설정, 가져오기 및 내보내기"
   },
-  "optionsStats": {
-    "message": "현재 목록: 그룹 {groups}개 · 탭 {tabs}개; 휴지통: 항목 {entries}개 · 탭 {trashTabs}개"
-  },
   "overviewEmpty": {
     "message": "아직 보관한 탭이 없습니다."
   },
@@ -479,14 +476,8 @@
   "resetButton": {
     "message": "기본값으로 되돌리기"
   },
-  "resetDesc": {
-    "message": "위의 설정만 기본값으로 되돌립니다. 보관한 탭은 삭제되지 않습니다."
-  },
   "resetDoneToast": {
     "message": "설정을 기본값으로 되돌렸습니다"
-  },
-  "resetTitle": {
-    "message": "기본값으로 되돌리기"
   },
   "restore": {
     "message": "복원"
@@ -536,6 +527,9 @@
   "searchPlaceholder": {
     "message": "제목 또는 URL 검색…"
   },
+  "searchShortcutHint": {
+    "message": "/ 키로 검색"
+  },
   "setBackgroundDesc": {
     "message": "복원해도 목록 페이지에 남아 여러 탭을 연이어 복원할 수 있습니다."
   },
@@ -569,11 +563,26 @@
   "settings": {
     "message": "설정"
   },
+  "shortcutBound": {
+    "message": "설정됨"
+  },
   "shortcutOpenPage": {
     "message": "이 페이지 열기"
   },
+  "shortcutOpenSettings": {
+    "message": "Chrome 단축키 설정 열기"
+  },
+  "shortcutSettingsHint": {
+    "message": "열린 페이지에서 명령 오른쪽의 연필 아이콘을 클릭하고 단축키를 누른 다음 입력란 바깥을 클릭하여 저장하세요."
+  },
+  "shortcutSettingsIntro": {
+    "message": "기본 단축키입니다. Chrome이나 다른 확장 프로그램과 충돌하면 자동으로 할당되지 않을 수 있습니다."
+  },
   "shortcutStashWindow": {
     "message": "이 창 보관"
+  },
+  "shortcutUnbound": {
+    "message": "설정되지 않음"
   },
   "shortcuts": {
     "message": "단축키"

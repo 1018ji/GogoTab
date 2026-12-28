@@ -59,6 +59,9 @@
   "commandOpenDashboard": {
     "message": "Tab-Liste öffnen"
   },
+  "commandStashCurrent": {
+    "message": "Aktuellen Tab ablegen"
+  },
   "commandStashWindow": {
     "message": "Alle Tabs in diesem Fenster ablegen"
   },
@@ -317,9 +320,6 @@
   "importFileTooLarge": {
     "message": "Die Datei ist größer als 25 MB. Wähle ein Tab-Backup und keine andere Datei."
   },
-  "importHintHtml": {
-    "message": "Unterstützt: GogoTab-Backup-JSON, altes lokales Backup-JSON (mit <code>items</code> und <code>root</code>), Tab-JSON mit einem <code>groups</code>-Array und .txt-Dateien mit einer URL pro Zeile."
-  },
   "importMergeDesc": {
     "message": "Bestehende Liste behalten und bereits vorhandene URLs überspringen."
   },
@@ -425,9 +425,6 @@
   "optionsAria": {
     "message": "Einstellungen, Import und Export"
   },
-  "optionsStats": {
-    "message": "Aktuelle Liste: Gruppen {groups} · Tabs {tabs}; Papierkorb: Einträge {entries} · Tabs {trashTabs}"
-  },
   "overviewEmpty": {
     "message": "Noch keine Tabs abgelegt."
   },
@@ -479,14 +476,8 @@
   "resetButton": {
     "message": "Zurücksetzen"
   },
-  "resetDesc": {
-    "message": "Setzt nur die Einstellungen oben zurück; abgelegte Tabs werden nicht gelöscht."
-  },
   "resetDoneToast": {
     "message": "Einstellungen auf Standard zurückgesetzt"
-  },
-  "resetTitle": {
-    "message": "Auf Standard zurücksetzen"
   },
   "restore": {
     "message": "Wiederherstellen"
@@ -536,6 +527,9 @@
   "searchPlaceholder": {
     "message": "Titel oder URLs suchen…"
   },
+  "searchShortcutHint": {
+    "message": "Mit / suchen"
+  },
   "setBackgroundDesc": {
     "message": "Bleibt auf der Listenseite, damit mehrere Tabs nacheinander wiederhergestellt werden können."
   },
@@ -569,11 +563,26 @@
   "settings": {
     "message": "Einstellungen"
   },
+  "shortcutBound": {
+    "message": "Festgelegt"
+  },
   "shortcutOpenPage": {
     "message": "Diese Seite öffnen"
   },
+  "shortcutOpenSettings": {
+    "message": "Chrome-Tastenkürzel öffnen"
+  },
+  "shortcutSettingsHint": {
+    "message": "Klicke auf der geöffneten Seite auf den Stift neben dem Befehl, drücke dein Tastenkürzel und klicke dann außerhalb des Feldes, um zu speichern."
+  },
+  "shortcutSettingsIntro": {
+    "message": "Dies sind die Standard-Tastenkürzel. Wenn Chrome oder eine andere Erweiterung sie bereits verwendet, werden sie möglicherweise nicht automatisch zugewiesen."
+  },
   "shortcutStashWindow": {
     "message": "Dieses Fenster ablegen"
+  },
+  "shortcutUnbound": {
+    "message": "Nicht festgelegt"
   },
   "shortcuts": {
     "message": "Tastenkürzel"

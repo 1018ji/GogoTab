@@ -11,6 +11,12 @@ import { hydrateStaticIcons, iconSpan } from './lib/icons.js';
 import { $, errorMessage, send } from './lib/ui.js';
 import { RELEASE } from './lib/version.js';
 import {
+  missingShortcutCount,
+  readShortcutStates,
+  openShortcutSettings,
+  renderShortcutList
+} from './lib/shortcuts.js';
+import {
   applyLanguageSetting,
   getLanguage,
   localizeDataLabel,
@@ -76,6 +82,14 @@ const els = {
   tabEditSave: $('tab-edit-save'),
   sponsorDialog: $('sponsor-dialog'),
   sponsorClose: $('sponsor-close'),
+  sponsorWechatTab: $('sponsor-wechat-tab'),
+  sponsorAlipayTab: $('sponsor-alipay-tab'),
+  sponsorWechatPanel: $('sponsor-wechat-panel'),
+  sponsorAlipayPanel: $('sponsor-alipay-panel'),
+  shortcutHint: $('shortcut-hint'),
+  shortcutList: $('shortcut-list'),
+  shortcutSettingsBtn: $('shortcut-settings-btn'),
+  shortcutSettingsHint: $('shortcut-settings-hint'),
   toast: $('toast'),
   toastText: $('toast-text'),
   toastAction: $('toast-action'),
@@ -85,7 +99,10 @@ const els = {
 const view = {
   state: null,
   query: '',
-  editingGroupId: null
+  editingGroupId: null,
+  shortcutsReady: false,
+  shortcutStates: {},
+  shortcutGuideRequested: false
 };
 
 let dragState = null;
@@ -308,7 +325,26 @@ async function submitTabEdit() {
 // Sponsor dialog
 // ---------------------------------------------------------------------------
 
+const sponsorMethods = [
+  ['wechat', els.sponsorWechatTab, els.sponsorWechatPanel],
+  ['alipay', els.sponsorAlipayTab, els.sponsorAlipayPanel]
+];
+
+function selectSponsorMethod(method = '') {
+  for (const [name, tab, panel] of sponsorMethods) {
+    const open = method === name;
+    tab.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  }
+}
+
+function toggleSponsorMethod(method) {
+  const tab = sponsorMethods.find(([name]) => name === method)[1];
+  selectSponsorMethod(tab.getAttribute('aria-expanded') === 'true' ? '' : method);
+}
+
 function openSponsorDialog() {
+  selectSponsorMethod('wechat');
   openModal(els.sponsorDialog);
 }
 
@@ -922,10 +958,74 @@ function clearSearch() {
   els.search.focus();
 }
 
+// ---------------------------------------------------------------------------
+// Keyboard shortcut labels and binding status
+// ---------------------------------------------------------------------------
+
+function renderShortcutRows() {
+  renderShortcutList(els.shortcutList, {
+    states: view.shortcutStates,
+    ready: view.shortcutsReady,
+    variant: 'hint'
+  });
+  const showGuide = view.shortcutsReady
+    && (missingShortcutCount(view.shortcutStates) > 0 || view.shortcutGuideRequested);
+  els.shortcutSettingsHint.hidden = !showGuide;
+  els.shortcutSettingsBtn.hidden = !view.shortcutsReady;
+}
+
+async function refreshShortcutStates() {
+  try {
+    view.shortcutStates = await readShortcutStates();
+    view.shortcutsReady = true;
+  } catch {
+    view.shortcutsReady = false;
+  }
+  renderShortcutRows();
+}
+
+function isTypingTarget(event) {
+  const target = event.target;
+  if (!(target instanceof Element)) return false;
+  return target.closest('input, textarea, select, [contenteditable="true"], dialog[open]') !== null;
+}
+
+function handleDashboardKeydown(event) {
+  if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+  const typing = isTypingTarget(event);
+  if (event.key === 'Escape' && (els.search.value || document.activeElement === els.search)) {
+    if (typing && event.target !== els.search) return;
+    if (els.search.value) {
+      event.preventDefault();
+      clearSearch();
+    } else {
+      els.search.blur();
+    }
+    return;
+  }
+  if (typing || event.key !== '/') return;
+  event.preventDefault();
+  els.search.focus();
+  els.search.select();
+}
+
 function wireEvents() {
   els.search.addEventListener('input', () => applySearch(els.search.value));
   els.searchClear.addEventListener('click', clearSearch);
   els.noResultsClear.addEventListener('click', clearSearch);
+  document.addEventListener('keydown', handleDashboardKeydown);
+  els.shortcutSettingsBtn.addEventListener('click', () => {
+    view.shortcutGuideRequested = true;
+    renderShortcutRows();
+    void openShortcutSettings().catch((error) => {
+      showToast(errorMessage(error), { tone: 'error' });
+    });
+  });
+  els.shortcutHint.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    view.shortcutGuideRequested = false;
+    renderShortcutRows();
+  });
 
   // Dropping a dragged tab anywhere outside a group card creates a new group.
   const groupsMain = els.groups.parentElement;
@@ -962,6 +1062,8 @@ function wireEvents() {
 
   els.btnSponsor.addEventListener('click', openSponsorDialog);
   els.sponsorClose.addEventListener('click', closeSponsorDialog);
+  els.sponsorWechatTab.addEventListener('click', () => toggleSponsorMethod('wechat'));
+  els.sponsorAlipayTab.addEventListener('click', () => toggleSponsorMethod('alipay'));
   closeModalOnBackdrop(els.sponsorDialog, closeSponsorDialog);
 
   els.tabEditForm.addEventListener('submit', (event) => {
@@ -987,11 +1089,19 @@ function wireEvents() {
     if (languageChanged) {
       localizeDocument();
       updateVersionTitle();
+      renderShortcutRows();
     }
     if (view.editingGroupId && !view.state.groups.some((group) => group.id === view.editingGroupId)) {
       view.editingGroupId = null;
     }
     render();
+  });
+
+  window.addEventListener('focus', () => {
+    void refreshShortcutStates();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') void refreshShortcutStates();
   });
 }
 
@@ -1001,6 +1111,7 @@ async function loadInitialState() {
     applyLanguageSetting(result.state.settings.language);
     localizeDocument();
     updateVersionTitle();
+    renderShortcutRows();
     view.state = result.state;
     hideErrorBanner();
     render();
@@ -1021,4 +1132,6 @@ els.appVersion.href = RELEASE.commitUrl;
 updateVersionTitle();
 hydrateStaticIcons();
 wireEvents();
+renderShortcutRows();
+void refreshShortcutStates();
 void loadInitialState();

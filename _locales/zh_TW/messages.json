@@ -59,6 +59,9 @@
   "commandOpenDashboard": {
     "message": "開啟分頁清單"
   },
+  "commandStashCurrent": {
+    "message": "收納目前分頁"
+  },
   "commandStashWindow": {
     "message": "收納目前視窗的全部分頁"
   },
@@ -317,9 +320,6 @@
   "importFileTooLarge": {
     "message": "檔案超過 25 MB，請確認選擇的是分頁備份而不是其他檔案。"
   },
-  "importHintHtml": {
-    "message": "支援：GogoTab 備份 JSON、舊版本機備份 JSON（含 <code>items</code> 和 <code>root</code>）、帶 <code>groups</code> 的分頁 JSON，以及每行一個網址的 .txt 文字。"
-  },
   "importMergeDesc": {
     "message": "保留現有清單；已經存在的網址會跳過。"
   },
@@ -425,9 +425,6 @@
   "optionsAria": {
     "message": "設定、匯入與匯出"
   },
-  "optionsStats": {
-    "message": "目前清單：{groups} 個群組 · {tabs} 個分頁；回收桶：{entries} 筆 · {trashTabs} 個分頁"
-  },
   "overviewEmpty": {
     "message": "還沒有收納任何分頁。"
   },
@@ -479,14 +476,8 @@
   "resetButton": {
     "message": "重設為預設值"
   },
-  "resetDesc": {
-    "message": "只重設上面的偏好，不會刪除任何已收納的分頁。"
-  },
   "resetDoneToast": {
     "message": "已重設為預設值"
-  },
-  "resetTitle": {
-    "message": "重設為預設值"
   },
   "restore": {
     "message": "還原"
@@ -536,6 +527,9 @@
   "searchPlaceholder": {
     "message": "搜尋標題或網址…"
   },
+  "searchShortcutHint": {
+    "message": "按 / 搜尋"
+  },
   "setBackgroundDesc": {
     "message": "開啟後仍停留在清單頁，方便一次還原多個分頁。"
   },
@@ -569,11 +563,26 @@
   "settings": {
     "message": "設定"
   },
+  "shortcutBound": {
+    "message": "已設定"
+  },
   "shortcutOpenPage": {
     "message": "開啟本頁"
   },
+  "shortcutOpenSettings": {
+    "message": "開啟 Chrome 快速鍵設定"
+  },
+  "shortcutSettingsHint": {
+    "message": "在開啟的頁面中，點選命令右側的鉛筆圖示，按下要使用的快速鍵，再點選輸入框外儲存。"
+  },
+  "shortcutSettingsIntro": {
+    "message": "以下是預設快速鍵。若與其他擴充功能或 Chrome 衝突，可能不會自動綁定。"
+  },
   "shortcutStashWindow": {
     "message": "收納目前視窗"
+  },
+  "shortcutUnbound": {
+    "message": "未設定"
   },
   "shortcuts": {
     "message": "快速鍵"

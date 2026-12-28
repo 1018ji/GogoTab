@@ -25,7 +25,7 @@ GogoTab 是一个 Chrome 标签页收纳扩展。点一下工具栏图标，把�
 3. 点击「加载已解压的扩展程序」，选择包含 `manifest.json` 的 `GogoTab/` 目录。
 4. 首次安装会自动打开列表页，可以把图标固定到工具栏。
 
-默认快捷键 `Alt/Option + Shift + 1` 打开列表，`Alt/Option + Shift + 2` 收纳当前窗口；可在 `chrome://extensions/shortcuts` 修改。
+默认快捷键：Mac 上是 `Command + Shift + 6 / 7 / 8`，Windows/Linux 上是 `Alt + Shift + 1 / 2 / 3`，依次打开列表、收纳当前窗口、收纳当前标签页。快捷键冲突或未绑定时，可以在 `chrome://extensions/shortcuts` 设置。
 
 ## 使用
 
@@ -61,6 +61,8 @@ node --test tests/*.test.mjs
 ## 赞助
 
 如果 GogoTab 对你有帮助，欢迎请作者喝杯咖啡。列表页顶栏的「赞助」也会弹出收款码。
+
+也可以通过 [PayPal](https://www.paypal.com/paypalme/1018ji) 赞助。
 
 | 微信 | 支付宝 |
 | :---: | :---: |

@@ -25,17 +25,16 @@
     <main class="options-main">
       <div id="error-banner" class="error-banner" role="alert" hidden></div>
 
-      <div class="stats-banner">
-        <span class="stats-icon"><span class="ic" data-icon="archive"></span></span>
-        <span id="stats-line" class="stats-line" data-i18n="loadingData">正在读取本地数据…</span>
-      </div>
-
       <section class="card section" aria-labelledby="prefs-title">
-        <div class="section-head">
+        <div class="section-head section-head-action">
           <div>
             <h2 id="prefs-title" data-i18n="prefsTitle">使用偏好</h2>
             <p data-i18n="prefsDesc">修改后会立即保存，不需要点保存按钮。</p>
           </div>
+          <button id="reset-settings" class="btn btn-secondary btn-reset" type="button">
+            <span class="ic" data-icon="restore"></span>
+            <span data-i18n="resetButton">恢复默认</span>
+          </button>
         </div>
 
         <div class="setting-list">
@@ -136,16 +135,25 @@
             </div>
           </div>
 
-          <div class="setting-row">
-            <span class="setting-text">
-              <span class="setting-title" data-i18n="resetTitle">恢复默认设置</span>
-              <span class="setting-desc" data-i18n="resetDesc">只重置上面的偏好，不会删除任何已收纳的标签页。</span>
-            </span>
-            <button id="reset-settings" class="btn btn-secondary btn-reset" type="button">
-              <span class="ic" data-icon="restore"></span>
-              <span data-i18n="resetButton">恢复默认</span>
-            </button>
+        </div>
+      </section>
+
+      <section class="card section" id="shortcut-settings" aria-labelledby="shortcut-settings-title">
+        <div class="section-head section-head-action shortcut-settings-head">
+          <div>
+            <h2 id="shortcut-settings-title" data-i18n="shortcuts">快捷键</h2>
+            <p data-i18n="shortcutSettingsIntro">以下是默认快捷键。如果与其他扩展或 Chrome 冲突，可能不会被自动绑定。</p>
           </div>
+          <button id="shortcut-settings-open" class="btn btn-secondary" type="button">
+            <span data-i18n="shortcutOpenSettings">打开 Chrome 快捷键设置</span>
+            <span class="ic" data-icon="external" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="section-body">
+          <div id="shortcut-settings-list" class="shortcut-settings-list"></div>
+          <p id="shortcut-settings-guide" class="shortcut-settings-guide" data-i18n="shortcutSettingsHint" hidden>
+            在打开的页面中，点击命令右侧的铅笔图标，按下你要用的快捷键，再点击输入框外保存。
+          </p>
         </div>
       </section>
 
@@ -166,10 +174,6 @@
               type="file"
               accept=".json,.txt,application/json,text/plain"
             />
-            <p class="hint" data-i18n-html="importHintHtml">
-              支持：GogoTab 备份 JSON、旧版本地备份 JSON（含 <code>items</code> 和
-              <code>root</code>）、带 <code>groups</code> 的标签页 JSON，以及每行一个网址的 .txt 文本。
-            </p>
           </div>
 
           <fieldset class="step-block mode-fieldset">

@@ -59,6 +59,9 @@
   "commandOpenDashboard": {
     "message": "打开标签列表"
   },
+  "commandStashCurrent": {
+    "message": "收纳当前标签页"
+  },
   "commandStashWindow": {
     "message": "收纳当前窗口的全部标签页"
   },
@@ -317,9 +320,6 @@
   "importFileTooLarge": {
     "message": "文件超过 25 MB，请确认选择的是标签页备份而不是其他文件。"
   },
-  "importHintHtml": {
-    "message": "支持：GogoTab 备份 JSON、旧版本地备份 JSON（含 <code>items</code> 和 <code>root</code>）、带 <code>groups</code> 的标签页 JSON，以及每行一个网址的 .txt 文本。"
-  },
   "importMergeDesc": {
     "message": "保留现有列表；已经存在的网址会跳过。"
   },
@@ -425,9 +425,6 @@
   "optionsAria": {
     "message": "设置、导入与导出"
   },
-  "optionsStats": {
-    "message": "当前列表：{groups} 个分组 · {tabs} 个标签页；回收站：{entries} 条 · {trashTabs} 个标签页"
-  },
   "overviewEmpty": {
     "message": "还没有收纳任何标签页。"
   },
@@ -435,7 +432,7 @@
     "message": "共 {groups} 个分组、{tabs} 个标签页 · 点击标题恢复，拖动可整理"
   },
   "pageTitleDashboard": {
-    "message": "GogoTab 标签收纳"
+    "message": "GogoTab 标签页收纳"
   },
   "pageTitleDashboardCount": {
     "message": "GogoTab · {count} 个标签页"
@@ -479,14 +476,8 @@
   "resetButton": {
     "message": "恢复默认"
   },
-  "resetDesc": {
-    "message": "只重置上面的偏好，不会删除任何已收纳的标签页。"
-  },
   "resetDoneToast": {
     "message": "已恢复默认设置"
-  },
-  "resetTitle": {
-    "message": "恢复默认设置"
   },
   "restore": {
     "message": "恢复"
@@ -536,6 +527,9 @@
   "searchPlaceholder": {
     "message": "搜索标题或网址…"
   },
+  "searchShortcutHint": {
+    "message": "按 / 搜索"
+  },
   "setBackgroundDesc": {
     "message": "打开后仍停留在列表页，方便一次恢复多个标签页。"
   },
@@ -569,11 +563,26 @@
   "settings": {
     "message": "设置"
   },
+  "shortcutBound": {
+    "message": "已设置"
+  },
   "shortcutOpenPage": {
     "message": "打开本页"
   },
+  "shortcutOpenSettings": {
+    "message": "打开 Chrome 快捷键设置"
+  },
+  "shortcutSettingsHint": {
+    "message": "在打开的页面中，点击命令右侧的铅笔图标，按下你要用的快捷键，再点击输入框外保存。"
+  },
+  "shortcutSettingsIntro": {
+    "message": "以下是默认快捷键。如果与其他扩展或 Chrome 冲突，可能不会被自动绑定。"
+  },
   "shortcutStashWindow": {
     "message": "收纳当前窗口"
+  },
+  "shortcutUnbound": {
+    "message": "未设置"
   },
   "shortcuts": {
     "message": "快捷键"

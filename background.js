@@ -706,6 +706,17 @@ async function handleStashWindowCommand(tab) {
   if (result.added === 0) await openDashboard({ windowId });
 }
 
+async function handleStashCurrentCommand(tab) {
+  const target = await resolveTargetTab(tab);
+  if (!target) return;
+  if (isDashboardUrl(target.url || target.pendingUrl || '')) {
+    await openDashboard({ windowId: target.windowId });
+    return;
+  }
+  const result = await withState((state) => stashSingleTabInternal(state, target));
+  if (result.added === 0) await openDashboard({ windowId: target.windowId ?? null });
+}
+
 async function handleMenuClick(info, tab) {
   const target = await resolveTargetTab(tab);
   switch (info.menuItemId) {
@@ -747,11 +758,14 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 });
 
 chrome.commands.onCommand.addListener((command, tab) => {
-  const run = command === 'open-dashboard'
-    ? openDashboard({ windowId: tab?.windowId ?? null })
-    : command === 'stash-window'
-      ? handleStashWindowCommand(tab)
-      : Promise.resolve();
+  let run = Promise.resolve();
+  if (command === 'open-dashboard') {
+    run = openDashboard({ windowId: tab?.windowId ?? null });
+  } else if (command === 'stash-window') {
+    run = handleStashWindowCommand(tab);
+  } else if (command === 'stash-current') {
+    run = handleStashCurrentCommand(tab);
+  }
   void run.catch((error) => console.error('GogoTab command failed', error));
 });
 

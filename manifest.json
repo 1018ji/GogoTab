@@ -45,15 +45,24 @@
   "commands": {
     "open-dashboard": {
       "suggested_key": {
-        "default": "Alt+Shift+1"
+        "default": "Alt+Shift+1",
+        "mac": "Command+Shift+6"
       },
       "description": "__MSG_commandOpenDashboard__"
     },
     "stash-window": {
       "suggested_key": {
-        "default": "Alt+Shift+2"
+        "default": "Alt+Shift+2",
+        "mac": "Command+Shift+7"
       },
       "description": "__MSG_commandStashWindow__"
+    },
+    "stash-current": {
+      "suggested_key": {
+        "default": "Alt+Shift+3",
+        "mac": "Command+Shift+8"
+      },
+      "description": "__MSG_commandStashCurrent__"
     }
   }
 }

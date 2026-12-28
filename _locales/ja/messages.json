@@ -59,6 +59,9 @@
   "commandOpenDashboard": {
     "message": "タブ一覧を開く"
   },
+  "commandStashCurrent": {
+    "message": "現在のタブを収納"
+  },
   "commandStashWindow": {
     "message": "現在のウィンドウのタブをすべて収納"
   },
@@ -317,9 +320,6 @@
   "importFileTooLarge": {
     "message": "ファイルが 25 MB を超えています。他のファイルではなく、タブのバックアップを選択してください。"
   },
-  "importHintHtml": {
-    "message": "対応形式: GogoTab バックアップ JSON、旧ローカルバックアップ JSON（<code>items</code> と <code>root</code> を含む）、<code>groups</code> 配列のあるタブ JSON、1 行に 1 つの URL を書いた .txt ファイル。"
-  },
   "importMergeDesc": {
     "message": "既存の一覧を保持し、すでにある URL はスキップします。"
   },
@@ -425,9 +425,6 @@
   "optionsAria": {
     "message": "設定、インポート、エクスポート"
   },
-  "optionsStats": {
-    "message": "現在の一覧: グループ {groups} 個 · タブ {tabs} 個、ゴミ箱: {entries} 件 · タブ {trashTabs} 個"
-  },
   "overviewEmpty": {
     "message": "まだタブは収納されていません。"
   },
@@ -479,14 +476,8 @@
   "resetButton": {
     "message": "初期値に戻す"
   },
-  "resetDesc": {
-    "message": "上の設定だけを初期値に戻します。収納したタブは削除されません。"
-  },
   "resetDoneToast": {
     "message": "設定を初期値に戻しました"
-  },
-  "resetTitle": {
-    "message": "設定を初期値に戻す"
   },
   "restore": {
     "message": "復元"
@@ -536,6 +527,9 @@
   "searchPlaceholder": {
     "message": "タイトルまたは URL を検索…"
   },
+  "searchShortcutHint": {
+    "message": "/ を押して検索"
+  },
   "setBackgroundDesc": {
     "message": "復元しても一覧ページに留まるので、複数のタブを続けて復元できます。"
   },
@@ -569,11 +563,26 @@
   "settings": {
     "message": "設定"
   },
+  "shortcutBound": {
+    "message": "設定済み"
+  },
   "shortcutOpenPage": {
     "message": "このページを開く"
   },
+  "shortcutOpenSettings": {
+    "message": "Chrome のショートカット設定を開く"
+  },
+  "shortcutSettingsHint": {
+    "message": "開いたページでコマンド右側の鉛筆アイコンをクリックし、使いたいショートカットを押してから入力欄の外をクリックして保存します。"
+  },
+  "shortcutSettingsIntro": {
+    "message": "以下は既定のショートカットです。Chrome や他の拡張機能と競合する場合、自動で割り当てられないことがあります。"
+  },
   "shortcutStashWindow": {
     "message": "このウィンドウを収納"
+  },
+  "shortcutUnbound": {
+    "message": "未設定"
   },
   "shortcuts": {
     "message": "ショートカット"

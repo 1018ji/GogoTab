@@ -2,12 +2,17 @@ import {
   DEFAULT_SETTINGS,
   STORAGE_KEY,
   countActiveTabs,
-  countTrashTabs,
   sanitizeState
 } from './lib/model.js';
 import { parseBackupText } from './lib/import.js';
 import { hydrateStaticIcons, setIcon } from './lib/icons.js';
 import { $, errorMessage, send } from './lib/ui.js';
+import {
+  missingShortcutCount,
+  openShortcutSettings,
+  readShortcutStates,
+  renderShortcutList
+} from './lib/shortcuts.js';
 import {
   applyLanguageSetting,
   localizeDataLabel,
@@ -27,7 +32,6 @@ import {
 
 const els = {
   errorBanner: $('error-banner'),
-  statsLine: $('stats-line'),
   setDedupe: $('set-dedupe'),
   setSkipPinned: $('set-skip-pinned'),
   setNewWindow: $('set-new-window'),
@@ -36,6 +40,9 @@ const els = {
   languageSelect: $('set-language'),
   urlDisplayInputs: [...document.querySelectorAll('input[name="url-display"]')],
   resetSettings: $('reset-settings'),
+  shortcutList: $('shortcut-settings-list'),
+  shortcutOpen: $('shortcut-settings-open'),
+  shortcutGuide: $('shortcut-settings-guide'),
   importSection: $('import'),
   importFile: $('import-file'),
   importError: $('import-error'),
@@ -77,6 +84,9 @@ let webdavConfig = sanitizeWebdavConfig();
 let webdavBusy = false;
 let webdavDialogMode = 'enable';
 let reloadRequested = false;
+let shortcutStates = {};
+let shortcutsReady = false;
+let shortcutGuideRequested = false;
 
 function showToast(message, { tone = 'info', duration = 4200 } = {}) {
   clearTimeout(toastTimer);
@@ -99,7 +109,10 @@ function requestReload() {
 
 function activateLanguage(setting) {
   const changed = applyLanguageSetting(setting);
-  if (changed) localizeDocument();
+  if (changed) {
+    localizeDocument();
+    renderShortcutSettings();
+  }
   return changed;
 }
 
@@ -116,17 +129,34 @@ function syncSettingsUI() {
   }
 }
 
-function renderStats() {
+function syncStatsDependentControls() {
   if (!state) return;
-  const active = countActiveTabs(state);
-  const trashTabs = countTrashTabs(state);
-  els.statsLine.textContent = t('optionsStats', {
-    groups: state.groups.length,
-    tabs: active,
-    entries: state.trash.length,
-    trashTabs
+  els.exportBackup.disabled = countActiveTabs(state) === 0 && state.trash.length === 0;
+}
+
+// ---------------------------------------------------------------------------
+// Shortcut settings and binding guidance
+// ---------------------------------------------------------------------------
+
+function renderShortcutSettings() {
+  renderShortcutList(els.shortcutList, {
+    states: shortcutStates,
+    ready: shortcutsReady,
+    variant: 'settings'
   });
-  els.exportBackup.disabled = active === 0 && state.trash.length === 0;
+  const showGuide = shortcutsReady
+    && (missingShortcutCount(shortcutStates) > 0 || shortcutGuideRequested);
+  els.shortcutGuide.hidden = !showGuide;
+}
+
+async function refreshShortcutSettings() {
+  try {
+    shortcutStates = await readShortcutStates();
+    shortcutsReady = true;
+  } catch {
+    shortcutsReady = false;
+  }
+  renderShortcutSettings();
 }
 
 async function saveSetting(key, value) {
@@ -350,7 +380,7 @@ async function exportBackup() {
   } catch (error) {
     showToast(errorMessage(error), { tone: 'error', duration: 7000 });
   } finally {
-    renderStats();
+    syncStatsDependentControls();
   }
 }
 
@@ -625,6 +655,13 @@ function wireEvents() {
     });
   }
   els.resetSettings.addEventListener('click', () => void resetSettings());
+  els.shortcutOpen.addEventListener('click', () => {
+    shortcutGuideRequested = true;
+    renderShortcutSettings();
+    void openShortcutSettings().catch((error) => {
+      showToast(errorMessage(error), { tone: 'error', duration: 7000 });
+    });
+  });
 
   els.importFile.addEventListener('change', () => {
     void handleImportFile(els.importFile.files?.[0] || null);
@@ -644,12 +681,18 @@ function wireEvents() {
         return;
       }
       syncSettingsUI();
-      renderStats();
+      syncStatsDependentControls();
     }
     if (changes[WEBDAV_CONFIG_KEY]) {
       webdavConfig = sanitizeWebdavConfig(changes[WEBDAV_CONFIG_KEY].newValue);
       renderWebdavStatus(webdavConfig);
     }
+  });
+  window.addEventListener('focus', () => {
+    void refreshShortcutSettings();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') void refreshShortcutSettings();
   });
 }
 
@@ -676,7 +719,7 @@ async function loadOptions() {
     settings = { ...state.settings };
     activateLanguage(settings.language);
     syncSettingsUI();
-    renderStats();
+    syncStatsDependentControls();
   } catch (error) {
     showErrorBanner(t('loadSettingsFailed', { detail: errorMessage(error) }));
   }
@@ -686,6 +729,8 @@ async function init() {
   localizeDocument();
   hydrateStaticIcons();
   wireEvents();
+  renderShortcutSettings();
+  void refreshShortcutSettings();
   await loadOptions();
   await loadWebdavSettings();
   if (location.hash === '#import') {
